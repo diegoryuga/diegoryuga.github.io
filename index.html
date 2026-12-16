@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091d">
+  <meta name="description" content="Diego Ryuga — personal website">
+  <title>Diego Ryuga | Personal Website</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+    :root{--bg:#0b0712;--panel:#171024;--purple:#a855f7;--violet:#7c3aed;--pink:#e879f9;--text:#f5efff;--muted:#b9a9ca}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 80% 15%,#54218b44,transparent 32%),radial-gradient(circle at 12% 80%,#35115d55,transparent 35%),#0b0712}
+    #particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:#a855f71a;filter:blur(45px);pointer-events:none;transform:translate(-50%,-50%);z-index:-1}
+    .nav{position:fixed;top:0;left:0;width:100%;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 8%;background:#0b0712b8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
+    .logo{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:2px;color:#fff;text-decoration:none}.logo span{color:var(--pink)}
+    .nav-links{display:flex;gap:26px}.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.25s}.nav-links a:hover{color:var(--pink)}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:130px 10% 70px;max-width:1400px;margin:auto}
+    .eyebrow{color:var(--pink);font-family:Orbitron,sans-serif;font-size:.78rem;letter-spacing:4px;margin-bottom:20px}
+    h1{font-family:Orbitron,sans-serif;font-size:clamp(2.5rem,6vw,5.6rem);line-height:1.12;letter-spacing:-2px}
+    h1 span{display:block;background:linear-gradient(90deg,#c084fc,#e879f9,#a78bfa);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 35px #a855f733}
+    .intro{max-width:520px;color:var(--muted);line-height:1.8;margin:24px 0 30px}
+    .buttons{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;transition:transform .25s,box-shadow .25s}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #a855f744}
+    .primary{background:linear-gradient(110deg,#7c3aed,#c026d3);color:white}.secondary{border:1px solid #a855f777;color:#e9d5ff}
+    .art-wrap{position:relative;display:grid;place-items:center;min-height:430px}
+    .orbit{position:absolute;width:min(390px,80vw);aspect-ratio:1;border:1px solid #c084fc55;border-radius:50%;box-shadow:0 0 55px #9333ea22,inset 0 0 55px #9333ea18;animation:spin 22s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;background:#e879f9;border-radius:50%;box-shadow:0 0 18px #e879f9}
+    .orbit:before{top:12%;left:18%}.orbit:after{bottom:12%;right:18%;background:#a78bfa}
+    .image-frame{width:min(340px,72vw);height:410px;display:grid;place-items:center;position:relative;z-index:1}
+    .image-frame img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 25px #a855f766);animation:float 4s ease-in-out infinite}
+    .image-placeholder{display:none;width:270px;height:340px;border:1px dashed #a855f788;border-radius:25px;color:#c4b5fd;text-align:center;padding:35px;align-content:center;line-height:1.7;background:#1b1028aa}
+    .section{padding:95px 10%;max-width:1200px;margin:auto}
+    .section h2{font-family:Orbitron,sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:18px}
+    .section h2 span{color:var(--pink)}
+    .about-card{padding:30px;border:1px solid #a855f733;border-radius:18px;background:linear-gradient(135deg,#211331bb,#130d1d);box-shadow:0 15px 60px #0004}
+    .about-card p{color:var(--muted);line-height:1.9}
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.tag{padding:9px 13px;border:1px solid #a855f755;border-radius:30px;color:#e9d5ff;font-size:.82rem;background:#a855f711}
+    .contact{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;padding:30px;border:1px solid #a855f733;border-radius:18px;background:#171024}
+    .contact p{color:var(--muted);margin-top:8px}
+    footer{text-align:center;color:#8f7ca4;padding:30px 15px;border-top:1px solid #ffffff10;font-size:.85rem}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:760px){.nav{padding:16px 5%}.nav-links{gap:13px}.nav-links a{font-size:.78rem}.hero{grid-template-columns:1fr;text-align:center;padding:125px 7% 50px}.intro{margin:20px auto 28px}.buttons{justify-content:center}.art-wrap{min-height:360px;grid-row:1}.image-frame{height:340px}.orbit{width:300px}.section{padding:70px 7%}}
+    @media(max-width:420px){.nav-links{gap:9px}.nav-links a{font-size:.7rem}.logo{font-size:.85rem}.image-frame{height:300px}}
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas><div class="cursor-glow" id="glow"></div>
+  <nav class="nav">
+    <a class="logo" href="#home">D<span>R</span>.</a>
+    <div class="nav-links"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">WELCOME TO MY WORLD</div>
+        <h1>I'm <span>Diego Ryuga</span></h1>
+        <p class="intro">A little corner of the internet that represents me. Explore, discover, and enjoy the purple atmosphere.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#about">Discover More</a>
+          <a class="btn secondary" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+      <div class="art-wrap reveal">
+        <div class="orbit"></div>
+        <div class="image-frame">
+          <img src="ryuga.png" alt="Ryuga character artwork" id="ryugaImage">
+          <div class="image-placeholder" id="imagePlaceholder">Add your transparent<br><strong>ryuga.png</strong><br>to this folder to show the character here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about">
+      <h2>About <span>Me</span></h2>
+      <div class="about-card">
+        <p>Hey! I'm Diego Ryuga. This is my personal website — a simple space with a dark purple style, glowing details, and a little animation. Feel free to explore.</p>
+        <div class="tags"><span class="tag">DIEGO RYUGA</span><span class="tag">DARK PURPLE</span><span class="tag">CREATIVE SPACE</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="contact">
+        <div><h2>Let's <span>Connect</span></h2><p>Thanks for visiting my personal website.</p></div>
+        <a class="btn primary" href="mailto:hello@example.com">Say Hello</a>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Diego Ryuga. Made with ✦</footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Show a helpful placeholder if ryuga.png is not in this folder
+    const ryugaImage = document.getElementById('ryugaImage');
+    ryugaImage.addEventListener('error', () => {
+      ryugaImage.style.display = 'none';
+      document.getElementById('imagePlaceholder').style.display = 'grid';
+    });
+
+    // Reveal sections as they enter the screen
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Soft cursor glow (desktop)
+    const glow = document.getElementById('glow');
+    window.addEventListener('pointermove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // Animated purple star particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({length: Math.min(65, Math.floor(innerWidth / 18))}, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        r: Math.random() * 1.8 + .5, speed: Math.random() * .35 + .12,
+        alpha: Math.random() * .55 + .2
+      }));
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles.forEach(p => {
+        p.y -= p.speed;
+        if (p.y < -5) { p.y = innerHeight + 5; p.x = Math.random() * innerWidth; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(203, 145, 255, ${p.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#a855f7';
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animateParticles();
+  </script>
+</body>
+</html>

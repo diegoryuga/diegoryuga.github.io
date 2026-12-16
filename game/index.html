@@ -27,10 +27,16 @@ canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;display:block;
 .hud-btn.hidden{display:none}
 .overlay{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:18px;background:#08040de8;touch-action:manipulation}
 .overlay.hidden{display:none}
-.panel{position:relative;z-index:11;width:100%;max-width:390px;max-height:100%;overflow-y:auto;text-align:center;padding:24px 20px;border:1px solid #bd70ff66;border-radius:22px;background:linear-gradient(145deg,#211331,#100a1b);box-shadow:0 0 55px #9333ea2e}
+.panel{position:relative;z-index:11;width:100%;max-width:390px;max-height:100%;overflow-y:auto;text-align:center;padding:22px 20px;border:1px solid #bd70ff66;border-radius:22px;background:linear-gradient(145deg,#211331,#100a1b);box-shadow:0 0 55px #9333ea2e}
 .kicker{font:700 9px Orbitron,sans-serif;letter-spacing:3.5px;color:var(--cyan)}
-h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;margin:10px 0 6px;background:linear-gradient(100deg,#fff,#d8a5ff 50%,#e879f9);color:transparent;-webkit-background-clip:text;background-clip:text}
-.subtitle{color:#c4b5d5;font-size:12px;line-height:1.55;margin:8px auto 14px;max-width:300px}
+h1{font:900 clamp(28px,8vw,40px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;margin:8px 0 6px;background:linear-gradient(100deg,#fff,#d8a5ff 50%,#e879f9);color:transparent;-webkit-background-clip:text;background-clip:text}
+.subtitle{color:#c4b5d5;font-size:12px;line-height:1.5;margin:6px auto 12px;max-width:300px}
+
+/* Rank Banner */
+.rank-banner{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;border:1px solid #c084fc55;background:#140b24;margin-bottom:12px;font:800 10px Orbitron,sans-serif;letter-spacing:1.5px}
+.rank-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rank-up-badge{display:none;margin:0 auto 10px;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#7c3aed33,#ec70f533);border:1px solid #ec70f588;color:#f5d0fe;font:800 10px Orbitron,sans-serif;letter-spacing:1.4px}
+.rank-up-badge.show{display:inline-block}
 
 /* Menu Tabs */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:12px;background:#0e0819;border:1px solid #c084fc33;margin-bottom:14px}
@@ -56,15 +62,21 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
 .skin-info strong{display:block;font:700 10px Orbitron,sans-serif}
 .skin-info small{display:block;font-size:9px;color:#bda7d5;margin-top:2px}
 
-/* Stats List */
+/* Stats & Rank List */
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .stat-box{padding:10px;border-radius:12px;background:#140c24;border:1px solid #c084fc33;text-align:center}
 .stat-box span{display:block;font-size:8px;letter-spacing:1.5px;color:#a78bfa;font-weight:700}
-.stat-box strong{display:block;font:800 16px Orbitron,sans-serif;margin-top:4px;color:#fff}
-.mission-box{padding:10px 12px;border-radius:12px;background:#140c24;border:1px solid #6ee7ff33;margin-bottom:14px}
+.stat-box strong{display:block;font:800 15px Orbitron,sans-serif;margin-top:4px;color:#fff}
+.mission-box{padding:10px 12px;border-radius:12px;background:#140c24;border:1px solid #6ee7ff33;margin-bottom:10px}
 .mission-top{display:flex;justify-content:space-between;font-size:10px;color:#e9d5ff;font-weight:600;margin-bottom:6px}
 .bar{height:6px;border-radius:99px;background:#090512;overflow:hidden}
 .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#6ee7ff,#e879f9);transition:width .25s}
+.rank-tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.rank-tier{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:10px;background:#120a20;border:1px solid #c084fc29;font-size:9px}
+.rank-tier b{font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:.6px}
+.rank-tier span{color:#9c8aad}
+.rank-tier.unlocked{border-color:#c084fc66;background:#1b0f30}
+.rank-tier.current{border-color:#6ee7ff;box-shadow:0 0 12px #6ee7ff24}
 
 /* Buttons */
 .btn-stack{display:grid;gap:8px;margin-top:6px}
@@ -76,8 +88,8 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
 
 .help{font-size:10px;color:#9c8aad;line-height:1.6;margin-top:12px;text-align:center}
 .result{font:800 32px Orbitron,sans-serif;color:#fff;margin:6px 0 4px}
-.bestline{font-size:11px;color:#c4b5d5;margin:4px 0 14px}
-.run-pills{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.bestline{font-size:11px;color:#c4b5d5;margin:4px 0 12px}
+.run-pills{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .pill{padding:5px 10px;border-radius:99px;font:700 9px Orbitron,sans-serif;background:#150d26;border:1px solid #c084fc44;color:#6ee7ff}
 
 .mobile-controls{position:absolute;z-index:2;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
@@ -91,7 +103,7 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
 <div id="gameShell">
   <canvas id="game"></canvas>
   <div class="hud">
-    <div class="brand">VOID RUNNER<small id="hudModeLabel">DIEGO RYUGA ARCADE</small></div>
+    <div class="brand">VOID RUNNER<small id="hudModeLabel">RANK: CADET</small></div>
     <div class="stats">
       <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
       <div class="stat"><label>BEST</label><strong id="best">0</strong></div>
@@ -110,6 +122,10 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
     <div class="panel">
       <div class="kicker">DIEGO RYUGA PRESENTS</div>
       <h1>VOID<br>RUNNER</h1>
+      <div class="rank-banner" id="menuRankBanner">
+        <span class="rank-dot" id="menuRankDot"></span>
+        <span id="menuRankText">RANK: CADET</span>
+      </div>
 
       <div class="tabs">
         <button class="tab active" data-tab="playTab" type="button">PLAY</button>
@@ -118,7 +134,7 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
       </div>
 
       <div class="tab-body active" id="playTab">
-        <p class="subtitle" style="text-align:center">Pilih kecepatan dimensi, hindari meteor, dan kumpulkan energi ungu.</p>
+        <p class="subtitle" style="text-align:center">Pilih kecepatan dimensi, hindari meteor, dan naikkan rank-mu.</p>
         <div class="section-label">SELECT MODE</div>
         <div class="mode-grid" id="modeGrid">
           <button class="mode-card" data-mode="zen" type="button"><strong>ZEN</strong><span>Santai • 0.8x</span></button>
@@ -137,15 +153,17 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
 
       <div class="tab-body" id="statsTab">
         <div class="stat-grid">
+          <div class="stat-box"><span>RANK</span><strong id="statRank">CADET</strong></div>
           <div class="stat-box"><span>BEST SCORE</span><strong id="statBest">0</strong></div>
           <div class="stat-box"><span>TOTAL ORBS</span><strong id="statOrbs">0</strong></div>
           <div class="stat-box"><span>TOTAL RUNS</span><strong id="statRuns">0</strong></div>
-          <div class="stat-box"><span>ACTIVE MODE</span><strong id="statMode">NORMAL</strong></div>
         </div>
         <div class="mission-box">
-          <div class="mission-top"><span id="missionTitle">Collector: 25 Orbs</span><span id="missionProg">0/25</span></div>
-          <div class="bar"><div class="bar-fill" id="missionBar"></div></div>
+          <div class="mission-top"><span id="rankProgressTitle">Next Rank: SCOUT</span><span id="rankProgressText">0/1.000</span></div>
+          <div class="bar"><div class="bar-fill" id="rankProgressBar"></div></div>
         </div>
+        <div class="section-label">RANK LADDER</div>
+        <div class="rank-tiers" id="rankTiers"></div>
         <button class="secondary" id="backToPlayBtn" type="button">BACK TO PLAY</button>
       </div>
     </div>
@@ -170,9 +188,11 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
     <div class="panel">
       <div class="kicker">RUN COMPLETE</div>
       <h1>GAME<br>OVER</h1>
+      <div class="rank-up-badge" id="rankUpBadge">★ RANK UP!</div>
       <div class="result" id="finalScore">0</div>
       <div class="bestline" id="newBest">BEST SCORE: 0</div>
       <div class="run-pills">
+        <span class="pill" id="runRankPill">RANK: CADET</span>
         <span class="pill" id="runModePill">MODE: NORMAL</span>
         <span class="pill" id="runOrbsPill">ORBS: 0</span>
       </div>
@@ -214,9 +234,30 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
   const endScreen = document.getElementById('endScreen');
   const finalScore = document.getElementById('finalScore');
   const newBest = document.getElementById('newBest');
+  const rankUpBadge = document.getElementById('rankUpBadge');
+  const runRankPill = document.getElementById('runRankPill');
   const runModePill = document.getElementById('runModePill');
   const runOrbsPill = document.getElementById('runOrbsPill');
   const hint = document.getElementById('hint');
+
+  const RANKS = [
+    { name: 'CADET',       minScore: 0,     color: '#cbd5e1' },
+    { name: 'SCOUT',       minScore: 1000,  color: '#6ee7ff' },
+    { name: 'VANGUARD',    minScore: 3000,  color: '#c084fc' },
+    { name: 'PHANTOM',     minScore: 7000,  color: '#f472b6' },
+    { name: 'NOVA ACE',    minScore: 15000, color: '#fbbf24' },
+    { name: 'VOID LEGEND', minScore: 30000, color: '#34d399' }
+  ];
+
+  function getRankInfo(pts) {
+    let idx = 0;
+    for (let i = 0; i < RANKS.length; i++) {
+      if (pts >= RANKS[i].minScore) idx = i;
+    }
+    const current = RANKS[idx];
+    const next = RANKS[idx + 1] || null;
+    return { index: idx, current, next };
+  }
 
   const MODES = {
     zen:    { name: 'ZEN',    speedMult: 0.78, spawnMult: 1.25, scoreMult: 0.8, shipSpeed: 330 },
@@ -377,6 +418,12 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
       tone(660*mult,.09,'sine',.3,220,sfxGain);
       setTimeout(()=>tone(990*mult,.15,'triangle',.25,260,sfxGain),55);
     }
+    if(kind==='rankup'){
+      tone(523.25,.1,'triangle',.25,80,sfxGain);
+      setTimeout(()=>tone(659.25,.1,'triangle',.25,90,sfxGain),80);
+      setTimeout(()=>tone(783.99,.12,'triangle',.25,110,sfxGain),160);
+      setTimeout(()=>tone(1046.5,.24,'sine',.26,140,sfxGain),240);
+    }
     if(kind==='crash'){
       kick(.38);
       tone(220,.34,'sawtooth',.32,-150,sfxGain,1800);
@@ -449,21 +496,49 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
       card.classList.toggle('active',card.dataset.mode===currentMode);
     });
     const m=MODES[currentMode];
-    hudModeLabel.textContent=`MODE: ${m.name}`;
-    document.getElementById('statMode').textContent=m.name;
+    const r=getRankInfo(best).current;
+    hudModeLabel.textContent=`${r.name} • ${m.name}`;
   }
 
   function refreshStatsUI(){
+    const rInfo=getRankInfo(best);
     bestEl.textContent=best.toLocaleString('id-ID');
+    document.getElementById('menuRankText').textContent=`RANK: ${rInfo.current.name}`;
+    document.getElementById('menuRankDot').style.background=rInfo.current.color;
+    document.getElementById('menuRankDot').style.boxShadow=`0 0 10px ${rInfo.current.color}`;
+
+    document.getElementById('statRank').textContent=rInfo.current.name;
+    document.getElementById('statRank').style.color=rInfo.current.color;
     document.getElementById('statBest').textContent=best.toLocaleString('id-ID');
     document.getElementById('statOrbs').textContent=totalOrbs.toLocaleString('id-ID');
     document.getElementById('statRuns').textContent=totalRuns.toLocaleString('id-ID');
-    const milestones=[25,100,250,500,1000];
-    const target=milestones.find(m=>totalOrbs<m)||1000;
-    const pct=Math.min(100,Math.round((totalOrbs/target)*100));
-    document.getElementById('missionTitle').textContent=`Collector: ${target} Orbs`;
-    document.getElementById('missionProg').textContent=`${Math.min(totalOrbs,target)}/${target}`;
-    document.getElementById('missionBar').style.width=`${pct}%`;
+
+    if (rInfo.next) {
+      const spanPts = Math.max(1, rInfo.next.minScore - rInfo.current.minScore);
+      const earnedPts = Math.max(0, best - rInfo.current.minScore);
+      const pct = Math.min(100, Math.round((earnedPts / spanPts) * 100));
+      document.getElementById('rankProgressTitle').textContent = `Next Rank: ${rInfo.next.name}`;
+      document.getElementById('rankProgressText').textContent = `${best.toLocaleString('id-ID')}/${rInfo.next.minScore.toLocaleString('id-ID')}`;
+      document.getElementById('rankProgressBar').style.width = `${pct}%`;
+    } else {
+      document.getElementById('rankProgressTitle').textContent = 'MAX RANK ACHIEVED';
+      document.getElementById('rankProgressText').textContent = 'LEGEND';
+      document.getElementById('rankProgressBar').style.width = '100%';
+    }
+
+    const tiersEl = document.getElementById('rankTiers');
+    tiersEl.innerHTML = RANKS.map((rk, idx) => {
+      const unlocked = best >= rk.minScore;
+      const isCurrent = idx === rInfo.index;
+      return `
+        <div class="rank-tier ${unlocked ? 'unlocked' : ''} ${isCurrent ? 'current' : ''}">
+          <b style="color:${unlocked ? rk.color : '#8b7a9e'}">${rk.name}</b>
+          <span>${rk.minScore === 0 ? 'START' : rk.minScore.toLocaleString('id-ID')}</span>
+        </div>
+      `;
+    }).join('');
+
+    updateModeUI();
   }
 
   function switchTab(tabId){
@@ -515,6 +590,7 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
   function start(){
     reset();
     running=true;paused=false;
+    rankUpBadge.classList.remove('show');
     startScreen.classList.add('hidden');
     pauseScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
@@ -557,21 +633,42 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
   }
 
   function finish(){
-    running=false;paused=false;stopMusic();playSound('crash');
+    running=false;paused=false;stopMusic();
     pauseBtn.classList.add('hidden');
     totalRuns++;
     writeStore('voidRunnerTotalRuns',totalRuns);
+    const prevRankIdx = getRankInfo(best).index;
     const final=Math.floor(score);
     finalScore.textContent=final.toLocaleString('id-ID');
     runModePill.textContent=`MODE: ${MODES[currentMode].name}`;
     runOrbsPill.textContent=`ORBS: ${runOrbs}`;
+
+    let rankedUp = false;
     if(final>best){
       best=final;
       writeStore('voidRunnerBest',best);
       newBest.textContent='NEW RECORD! BEST: '+best.toLocaleString('id-ID');
+      const newRankIdx = getRankInfo(best).index;
+      if (newRankIdx > prevRankIdx) {
+        rankedUp = true;
+      }
     }else{
       newBest.textContent='BEST SCORE: '+best.toLocaleString('id-ID');
     }
+
+    const rNow = getRankInfo(best).current;
+    runRankPill.textContent = `RANK: ${rNow.name}`;
+    runRankPill.style.color = rNow.color;
+
+    if (rankedUp) {
+      rankUpBadge.textContent = `★ RANK UP! → ${rNow.name}`;
+      rankUpBadge.classList.add('show');
+      playSound('rankup');
+    } else {
+      rankUpBadge.classList.remove('show');
+      playSound('crash');
+    }
+
     refreshStatsUI();
     endScreen.classList.remove('hidden');
   }
@@ -724,7 +821,6 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 Orbitron,sans-serif;letter-spacing:-1.5px;
 
   syncMuteUI();
   renderSkins();
-  updateModeUI();
   refreshStatsUI();
   resize();
   draw();

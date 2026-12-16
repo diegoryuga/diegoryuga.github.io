@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#10091d">
+<title>VOID RUNNER — Diego Ryuga</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090611;--panel:#171024;--purple:#a855f7;--pink:#ec70f5;--cyan:#6ee7ff;--white:#f8f2ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#32134f 0%,#10091d 45%,#07040c 100%)}
+#gameShell{position:relative;width:min(100vw,500px);height:min(100dvh,900px);min-height:480px;overflow:hidden;background:linear-gradient(180deg,#160b27 0%,#090611 72%);border:1px solid #bd70ff33;box-shadow:0 0 70px #8b35df22}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font:800 13px Orbitron,sans-serif;letter-spacing:2px;color:#e9d5ff;text-shadow:0 0 14px #c084fc}
+.brand small{display:block;margin-top:5px;font:600 9px Inter,sans-serif;letter-spacing:3px;color:#a78bfa}
+.stats{display:flex;gap:9px}
+.stat{min-width:76px;padding:8px 11px;border:1px solid #c084fc55;border-radius:11px;background:#120b20cc;text-align:center;backdrop-filter:blur(8px)}
+.stat label{display:block;font-size:8px;letter-spacing:2px;color:#bda7d5;font-weight:800}
+.stat strong{display:block;font:700 19px Orbitron,sans-serif;margin-top:4px}
+.overlay{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:24px;background:#08040dcc;backdrop-filter:blur(8px);transition:opacity .25s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.panel{width:100%;max-width:380px;text-align:center;padding:30px 24px;border:1px solid #bd70ff66;border-radius:22px;background:linear-gradient(145deg,#211331f2,#100a1bf5);box-shadow:0 0 55px #9333ea2a}
+.kicker{font:700 10px Orbitron,sans-serif;letter-spacing:4px;color:var(--cyan)}
+h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;margin:12px 0 8px;background:linear-gradient(100deg,#fff,#d8a5ff 50%,#e879f9);color:transparent;background-clip:text}
+.subtitle{color:#c4b5d5;font-size:13px;line-height:1.65;margin:12px auto 20px;max-width:290px}
+.primary{border:0;border-radius:12px;padding:14px 24px;width:100%;font:800 12px Orbitron,sans-serif;letter-spacing:2px;color:white;background:linear-gradient(100deg,#7c3aed,#c026d3);box-shadow:0 8px 26px #9333ea55;cursor:pointer;transition:transform .15s,filter .15s}
+.primary:active{transform:scale(.97);filter:brightness(1.15)}
+.help{font-size:10px;color:#9c8aad;line-height:1.7;margin-top:16px}
+.result{font:800 34px Orbitron,sans-serif;color:#fff;margin:8px}
+.bestline{font-size:11px;color:#c4b5d5;margin:8px 0 20px}
+.mobile-controls{position:absolute;z-index:3;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
+.control{width:68px;height:58px;border-radius:17px;border:1px solid #d8a5ff66;background:#1c1032aa;color:#f3e8ff;font-size:25px;display:grid;place-items:center;backdrop-filter:blur(8px);pointer-events:auto;touch-action:none;user-select:none}
+.control:active{background:#7136a8aa}
+.hint{position:absolute;z-index:2;bottom:92px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;color:#a78bfa88;pointer-events:none}
+@media(min-width:700px){#gameShell{height:min(94dvh,900px);border-radius:24px}.mobile-controls{bottom:18px}}
+</style>
+</head>
+<body>
+<div id="gameShell">
+  <canvas id="game"></canvas>
+  <div class="hud">
+    <div class="brand">VOID RUNNER<small>DIEGO RYUGA ARCADE</small></div>
+    <div class="stats">
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>BEST</label><strong id="best">0</strong></div>
+    </div>
+  </div>
+  <div class="hint" id="hint">MOVE • DODGE • COLLECT</div>
+  <div class="mobile-controls">
+    <div class="control" id="left" aria-label="Move left">◀</div>
+    <div class="control" id="right" aria-label="Move right">▶</div>
+  </div>
+  <div class="overlay" id="startScreen">
+    <div class="panel">
+      <div class="kicker">DIEGO RYUGA PRESENTS</div>
+      <h1>VOID<br>RUNNER</h1>
+      <p class="subtitle">Terbang menembus ruang ungu, hindari meteor, dan kumpulkan energi sebanyak mungkin. Berapa skor tertinggimu?</p>
+      <button class="primary" id="startBtn">START GAME</button>
+      <div class="help">PC: ← → atau A / D<br>HP: tahan tombol kiri dan kanan</div>
+    </div>
+  </div>
+  <div class="overlay hidden" id="endScreen">
+    <div class="panel">
+      <div class="kicker">RUN COMPLETE</div>
+      <h1>GAME<br>OVER</h1>
+      <div class="result" id="finalScore">0</div>
+      <div class="bestline" id="newBest">BEST SCORE: 0</div>
+      <button class="primary" id="restartBtn">PLAY AGAIN</button>
+      <div class="help">Tip: orb ungu memberi bonus skor.</div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const shell = document.getElementById('gameShell');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const startScreen = document.getElementById('startScreen');
+  const endScreen = document.getElementById('endScreen');
+  const finalScore = document.getElementById('finalScore');
+  const newBest = document.getElementById('newBest');
+  const hint = document.getElementById('hint');
+
+  let W=0,H=0,dpr=1,last=0,elapsed=0,score=0,best=Number(localStorage.getItem('voidRunnerBest')||0);
+  let running=false, keys={left:false,right:false}, obstacles=[], orbs=[], stars=[], particles=[];
+  let spawnRock=0,spawnOrb=0,shake=0;
+  const player={x:0,y:0,w:27,h:34,speed:340,trail:[]};
+
+  bestEl.textContent=best;
+  function resize(){
+    const rect=shell.getBoundingClientRect();
+    W=rect.width; H=rect.height; dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    player.y=H*.78;player.x=Math.min(Math.max(player.x,25),W-25);
+    stars=Array.from({length:Math.floor(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:20+Math.random()*45,a:.2+Math.random()*.7}));
+  }
+  function reset(){
+    score=0;elapsed=0;obstacles=[];orbs=[];particles=[];spawnRock=.5;spawnOrb=2;shake=0;
+    player.x=W/2;player.y=H*.78;player.trail=[];
+    scoreEl.textContent='0';hint.style.opacity=1;
+  }
+  function start(){reset();running=true;startScreen.classList.add('hidden');endScreen.classList.add('hidden');last=performance.now();requestAnimationFrame(loop);}
+  function finish(){
+    running=false;const final=Math.floor(score);finalScore.textContent=final.toLocaleString('id-ID');
+    if(final>best){best=final;localStorage.setItem('voidRunnerBest',best);bestEl.textContent=best;newBest.textContent='NEW RECORD! BEST: '+best;}
+    else newBest.textContent='BEST SCORE: '+best.toLocaleString('id-ID');
+    endScreen.classList.remove('hidden');
+  }
+  function circle(x,y,r,color,blur=0){ctx.save();ctx.shadowBlur=blur;ctx.shadowColor=color;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();}
+  function drawShip(x,y){
+    ctx.save();ctx.translate(x,y);
+    ctx.shadowBlur=22;ctx.shadowColor='#c084fc';
+    const g=ctx.createLinearGradient(0,-20,0,20);g.addColorStop(0,'#fff');g.addColorStop(.45,'#d8a5ff');g.addColorStop(1,'#7c3aed');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-21);ctx.lineTo(17,15);ctx.lineTo(0,9);ctx.lineTo(-17,15);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#6ee7ff';ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(5,5);ctx.lineTo(0,3);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+  function rockDraw(o){
+    ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);
+    ctx.shadowBlur=14;ctx.shadowColor='#ec70f5';
+    const g=ctx.createLinearGradient(-o.r,-o.r,o.r,o.r);g.addColorStop(0,'#c084fc');g.addColorStop(1,'#392052');
+    ctx.fillStyle=g;ctx.strokeStyle='#e9b7ff';ctx.lineWidth=1.2;
+    ctx.beginPath();for(let i=0;i<o.points.length;i++){const a=i/o.points.length*Math.PI*2;const rr=o.r*o.points[i];const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  function burst(x,y,color,n=10){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=40+Math.random()*170;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.5,max:.85,color,r:1+Math.random()*3});}}
+  function update(dt){
+    elapsed+=dt;score+=dt*(10+Math.min(elapsed*.8,35));scoreEl.textContent=Math.floor(score).toLocaleString('id-ID');
+    const direction=(keys.right?1:0)-(keys.left?1:0);
+    player.x=Math.max(22,Math.min(W-22,player.x+direction*player.speed*dt));
+    player.trail.push({x:player.x,y:player.y+18,life:.28});if(player.trail.length>18)player.trail.shift();
+    player.trail.forEach(p=>p.life-=dt);
+    const difficulty=1+Math.min(elapsed/45,1.8);
+    spawnRock-=dt;
+    if(spawnRock<=0){const r=13+Math.random()*14;obstacles.push({x:25+Math.random()*(W-50),y:-35,r,vy:(170+Math.random()*100)*difficulty,rot:Math.random()*6,spin:(Math.random()-.5)*2,points:Array.from({length:8},()=>.72+Math.random()*.3)});spawnRock=Math.max(.28,.85-Math.min(elapsed*.009,.48))+Math.random()*.35;}
+    spawnOrb-=dt;
+    if(spawnOrb<=0){orbs.push({x:24+Math.random()*(W-48),y:-20,r:8,vy:180+Math.min(elapsed*2,130),pulse:Math.random()*6});spawnOrb=2.1+Math.random()*1.5;}
+    obstacles.forEach(o=>{o.y+=o.vy*dt;o.rot+=o.spin*dt;});
+    orbs.forEach(o=>{o.y+=o.vy*dt;o.pulse+=dt*5;});
+    obstacles=obstacles.filter(o=>o.y<H+50);orbs=orbs.filter(o=>o.y<H+30);
+    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(Math.hypot(o.x-player.x,o.y-player.y)<o.r+13){burst(player.x,player.y,'#e879f9',24);shake=12;finish();return;}}
+    for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];if(Math.hypot(o.x-player.x,o.y-player.y)<o.r+17){score+=100;scoreEl.textContent=Math.floor(score).toLocaleString('id-ID');burst(o.x,o.y,'#6ee7ff',14);orbs.splice(i,1);}}
+    particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.vx*=.98;p.vy*=.98;});
+    particles=particles.filter(p=>p.life>0);
+    if(shake>0)shake=Math.max(0,shake-35*dt);
+  }
+  function draw(t){
+    ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+    ctx.clearRect(-20,-20,W+40,H+40);
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1b0d2d');bg.addColorStop(1,'#090611');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{s.y+=s.s*(running?1:.25)/60;if(s.y>H)s.y=0;ctx.globalAlpha=s.a;circle(s.x,s.y,s.r,'#e9d5ff');});ctx.globalAlpha=1;
+    // subtle vertical energy lanes
+    ctx.strokeStyle='#a855f70b';ctx.lineWidth=1;for(let x=0;x<W;x+=W/6){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    player.trail.forEach(p=>{if(p.life>0){ctx.globalAlpha=Math.max(0,p.life/.28)*.35;circle(p.x,p.y,4,'#c084fc',12);}});ctx.globalAlpha=1;
+    orbs.forEach(o=>{circle(o.x,o.y, o.r+Math.sin(o.pulse)*2,'#6ee7ff',20);circle(o.x,o.y,3,'#fff',8);});
+    obstacles.forEach(rockDraw);
+    particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/p.max);circle(p.x,p.y,p.r,p.color,8);});ctx.globalAlpha=1;
+    if(running)drawShip(player.x,player.y);
+    ctx.restore();
+  }
+  function loop(now){if(!running)return;const dt=Math.min((now-last)/1000,.033);last=now;update(dt);draw(now);if(running)requestAnimationFrame(loop);}
+  function frame(now){if(!running){draw(now);requestAnimationFrame(frame);}}
+  document.getElementById('startBtn').addEventListener('click',start);
+  document.getElementById('restartBtn').addEventListener('click',start);
+  window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if((e.key===' '||e.key==='Enter')&&!running)start();});
+  window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;});
+  function bindButton(id,key){const el=document.getElementById(id);const down=e=>{e.preventDefault();keys[key]=true;};const up=e=>{e.preventDefault();keys[key]=false;};el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);}
+  bindButton('left','left');bindButton('right','right');
+  window.addEventListener('blur',()=>{keys.left=false;keys.right=false;});
+  window.addEventListener('resize',resize);
+  resize();player.x=W/2;player.y=H*.78;draw(0);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -17,26 +17,26 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .brand{font:800 13px Orbitron,sans-serif;letter-spacing:2px;color:#e9d5ff;text-shadow:0 0 14px #c084fc}
 .brand small{display:block;margin-top:5px;font:600 9px Inter,sans-serif;letter-spacing:3px;color:#a78bfa}
 .stats{display:flex;gap:8px;align-items:stretch}
-.stat{min-width:72px;padding:8px 10px;border:1px solid #c084fc55;border-radius:11px;background:#120b20cc;text-align:center;backdrop-filter:blur(8px)}
+.stat{min-width:70px;padding:8px 9px;border:1px solid #c084fc55;border-radius:11px;background:#120b20cc;text-align:center;backdrop-filter:blur(8px)}
 .stat label{display:block;font-size:8px;letter-spacing:2px;color:#bda7d5;font-weight:800}
-.stat strong{display:block;font:700 18px Orbitron,sans-serif;margin-top:4px}
-.audio-btn{pointer-events:auto;width:42px;border:1px solid #c084fc66;border-radius:11px;background:#180e2bcc;color:#f3e8ff;font-size:16px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);transition:transform .12s,background .15s,border-color .15s}
+.stat strong{display:block;font:700 17px Orbitron,sans-serif;margin-top:4px}
+.audio-btn{pointer-events:auto;width:42px;border:1px solid #c084fc66;border-radius:11px;background:#180e2bcc;color:#f3e8ff;font-size:16px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);transition:transform .12s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
 .audio-btn:hover{border-color:#e879f9;background:#271544cc}
 .audio-btn:active{transform:scale(.94)}
-.audio-btn.muted{opacity:.6;border-color:#c084fc33;color:#bda7d5}
+.audio-btn.muted{opacity:.65;border-color:#c084fc33;color:#bda7d5}
 .overlay{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:24px;background:#08040dcc;backdrop-filter:blur(8px);transition:opacity .25s}
 .overlay.hidden{opacity:0;pointer-events:none}
 .panel{width:100%;max-width:380px;text-align:center;padding:30px 24px;border:1px solid #bd70ff66;border-radius:22px;background:linear-gradient(145deg,#211331f2,#100a1bf5);box-shadow:0 0 55px #9333ea2a}
 .kicker{font:700 10px Orbitron,sans-serif;letter-spacing:4px;color:var(--cyan)}
 h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;margin:12px 0 8px;background:linear-gradient(100deg,#fff,#d8a5ff 50%,#e879f9);color:transparent;background-clip:text}
 .subtitle{color:#c4b5d5;font-size:13px;line-height:1.65;margin:12px auto 20px;max-width:290px}
-.primary{border:0;border-radius:12px;padding:14px 24px;width:100%;font:800 12px Orbitron,sans-serif;letter-spacing:2px;color:white;background:linear-gradient(100deg,#7c3aed,#c026d3);box-shadow:0 8px 26px #9333ea55;cursor:pointer;transition:transform .15s,filter .15s}
+.primary{border:0;border-radius:12px;padding:14px 24px;width:100%;font:800 12px Orbitron,sans-serif;letter-spacing:2px;color:white;background:linear-gradient(100deg,#7c3aed,#c026d3);box-shadow:0 8px 26px #9333ea55;cursor:pointer;transition:transform .15s,filter .15s;-webkit-tap-highlight-color:transparent}
 .primary:active{transform:scale(.97);filter:brightness(1.15)}
 .help{font-size:10px;color:#9c8aad;line-height:1.7;margin-top:16px}
 .result{font:800 34px Orbitron,sans-serif;color:#fff;margin:8px}
 .bestline{font-size:11px;color:#c4b5d5;margin:8px 0 20px}
 .mobile-controls{position:absolute;z-index:3;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
-.control{width:68px;height:58px;border-radius:17px;touch-action:none;-webkit-user-select:none;user-select:none;border:1px solid #d8a5ff66;background:#1c1032aa;color:#f3e8ff;font-size:25px;display:grid;place-items:center;backdrop-filter:blur(8px);pointer-events:auto;touch-action:none;user-select:none}
+.control{width:68px;height:58px;border-radius:17px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border:1px solid #d8a5ff66;background:#1c1032aa;color:#f3e8ff;font-size:25px;display:grid;place-items:center;backdrop-filter:blur(8px);pointer-events:auto}
 .control:active{background:#7136a8aa}
 .hint{position:absolute;z-index:2;bottom:92px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;color:#a78bfa88;pointer-events:none}
 @media(min-width:700px){#gameShell{height:min(94dvh,900px);border-radius:24px}.mobile-controls{bottom:18px}}
@@ -64,7 +64,7 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
       <h1>VOID<br>RUNNER</h1>
       <p class="subtitle">Terbang menembus ruang ungu, hindari meteor, dan kumpulkan energi sebanyak mungkin. Berapa skor tertinggimu?</p>
       <button class="primary" id="startBtn">START GAME</button>
-      <div class="help">PC: ← → atau A / D • M: Mute<br>HP: tahan tombol kiri dan kanan</div>
+      <div class="help">PC: ← → atau A / D • M: Mute<br>HP: tahan tombol kiri dan kanan (pastikan mode hening mati)</div>
     </div>
   </div>
   <div class="overlay hidden" id="endScreen">
@@ -99,62 +99,89 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
 
   // Synthwave & SFX engine berbasis Web Audio API (tanpa file audio eksternal).
   let audioCtx=null, masterGain=null, musicGain=null, sfxGain=null, lpFilter=null;
-  let musicTimeout=null, musicStep=0, soundReady=false;
+  let musicTimeout=null, musicStep=0, soundReady=false, unlocking=false;
   let muted=localStorage.getItem('voidRunnerMuted')==='1';
 
   function syncMuteUI(){
     muteBtn.textContent=muted?'🔇':'🔊';
     muteBtn.classList.toggle('muted',muted);
     if(masterGain&&audioCtx){
-      masterGain.gain.setTargetAtTime(muted?0.0001:0.32,audioCtx.currentTime,0.02);
+      masterGain.gain.setTargetAtTime(muted?0.0001:0.65,audioCtx.currentTime,0.015);
     }
   }
 
-  function initAudio(){
-    if(soundReady) return;
+  function createGraph(){
+    if(soundReady) return true;
     const AudioContext=window.AudioContext||window.webkitAudioContext;
-    if(!AudioContext) return;
+    if(!AudioContext) return false;
     audioCtx=new AudioContext();
 
     masterGain=audioCtx.createGain();
-    masterGain.gain.value=muted?0.0001:0.32;
+    masterGain.gain.value=muted?0.0001:0.65;
 
     lpFilter=audioCtx.createBiquadFilter();
     lpFilter.type='lowpass';
-    lpFilter.frequency.value=2400;
-    lpFilter.Q.value=1.2;
+    lpFilter.frequency.value=3200;
+    lpFilter.Q.value=1.0;
 
     musicGain=audioCtx.createGain();
-    musicGain.gain.value=0.72;
+    musicGain.gain.value=0.85;
 
     sfxGain=audioCtx.createGain();
-    sfxGain.gain.value=0.95;
+    sfxGain.gain.value=1.0;
 
     musicGain.connect(lpFilter);
     lpFilter.connect(masterGain);
     sfxGain.connect(masterGain);
     masterGain.connect(audioCtx.destination);
     soundReady=true;
+    return true;
   }
 
-  function tone(freq,duration,type='sawtooth',volume=.12,slide=0,dest=musicGain,cutoff=0){
+  // Memainkan buffer senyap singkat membantu iOS Safari & Chrome Android membuka audio sinkron dengan gesture.
+  function playSilentUnlock(){
+    if(!audioCtx) return;
+    try{
+      const buf=audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+      const src=audioCtx.createBufferSource();
+      src.buffer=buf;
+      src.connect(masterGain||audioCtx.destination);
+      src.start(0);
+    }catch(_){}
+  }
+
+  async function unlockAudio(){
+    if(!createGraph()) return false;
+    playSilentUnlock();
+    if(audioCtx.state==='suspended'&&!unlocking){
+      unlocking=true;
+      try{
+        await audioCtx.resume();
+      }catch(_){}
+      unlocking=false;
+    }
+    return audioCtx.state==='running';
+  }
+
+  function tone(freq,duration,type='sawtooth',volume=.22,slide=0,dest=musicGain,cutoff=0){
     if(!soundReady||!audioCtx||muted) return;
+    if(audioCtx.state==='suspended') audioCtx.resume();
     const now=audioCtx.currentTime;
     const osc=audioCtx.createOscillator();
     const gain=audioCtx.createGain();
     osc.type=type;
     osc.frequency.setValueAtTime(freq,now);
-    if(slide) osc.frequency.exponentialRampToValueAtTime(Math.max(32,freq+slide),now+duration);
+    if(slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),now+duration);
 
-    gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.01);
+    gain.gain.setValueAtTime(.0002,now);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0005,volume),now+.008);
     gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
 
     if(cutoff>0){
       const filter=audioCtx.createBiquadFilter();
       filter.type='lowpass';
       filter.frequency.setValueAtTime(cutoff,now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(180,cutoff*.45),now+duration);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(240,cutoff*.5),now+duration);
       osc.connect(filter);
       filter.connect(gain);
     }else{
@@ -165,26 +192,26 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     osc.stop(now+duration+.03);
   }
 
-  function kick(vol=.18){
+  function kick(vol=.32){
     if(!soundReady||!audioCtx||muted) return;
     const now=audioCtx.currentTime;
     const osc=audioCtx.createOscillator();
     const gain=audioCtx.createGain();
     osc.type='sine';
-    osc.frequency.setValueAtTime(135,now);
-    osc.frequency.exponentialRampToValueAtTime(38,now+.12);
+    osc.frequency.setValueAtTime(165,now);
+    osc.frequency.exponentialRampToValueAtTime(52,now+.11);
     gain.gain.setValueAtTime(vol,now);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.14);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
     osc.connect(gain);
     gain.connect(musicGain);
     osc.start(now);
-    osc.stop(now+.15);
+    osc.stop(now+.14);
   }
 
-  function hat(vol=.03){
+  function hat(vol=.06){
     if(!soundReady||!audioCtx||muted) return;
     const now=audioCtx.currentTime;
-    const len=Math.floor(audioCtx.sampleRate*.035);
+    const len=Math.floor(audioCtx.sampleRate*.032);
     const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
     const data=buf.getChannelData(0);
     for(let i=0;i<len;i++) data[i]=(Math.random()*2-1)*(1-i/len);
@@ -193,10 +220,10 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     src.buffer=buf;
     const hp=audioCtx.createBiquadFilter();
     hp.type='highpass';
-    hp.frequency.value=6500;
+    hp.frequency.value=5500;
     const gain=audioCtx.createGain();
     gain.gain.setValueAtTime(vol,now);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.035);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.032);
 
     src.connect(hp);
     hp.connect(gain);
@@ -204,33 +231,33 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     src.start(now);
   }
 
-  function playSound(kind,pitchBoost=0){
+  function playSound(kind){
     if(!soundReady||muted) return;
     if(kind==='start'){
-      tone(330,.11,'triangle',.16,110,sfxGain);
-      setTimeout(()=>tone(440,.11,'triangle',.16,140,sfxGain),85);
-      setTimeout(()=>tone(659.25,.22,'sawtooth',.14,220,sfxGain,2600),170);
+      tone(392,.11,'triangle',.28,120,sfxGain);
+      setTimeout(()=>tone(523.25,.11,'triangle',.28,150,sfxGain),80);
+      setTimeout(()=>tone(783.99,.22,'sawtooth',.24,220,sfxGain,3200),160);
     }
     if(kind==='collect'){
       const mult=Math.pow(1.06,Math.min(combo,8));
-      tone(660*mult,.09,'sine',.18,220,sfxGain);
-      setTimeout(()=>tone(990*mult,.15,'triangle',.15,260,sfxGain),60);
+      tone(660*mult,.09,'sine',.3,220,sfxGain);
+      setTimeout(()=>tone(990*mult,.15,'triangle',.25,260,sfxGain),55);
     }
     if(kind==='crash'){
-      kick(.24);
-      tone(190,.36,'sawtooth',.22,-145,sfxGain,1400);
-      setTimeout(()=>tone(85,.45,'triangle',.18,-45,sfxGain),90);
+      kick(.38);
+      tone(220,.34,'sawtooth',.32,-150,sfxGain,1800);
+      setTimeout(()=>tone(110,.42,'triangle',.25,-45,sfxGain),85);
     }
   }
 
-  // Pola 16-step synthwave (D minor / A minor void vibe)
+  // Pola 16-step synthwave (frekuensi mid-bass ditinggikan agar jelas di speaker HP)
   const arpNotes=[
     220, 261.63, 329.63, 440,   220, 261.63, 329.63, 392,
     196, 246.94, 293.66, 392,   196, 246.94, 293.66, 349.23
   ];
   const bassNotes=[
-    55, 0, 55, 55,   55, 0, 65.41, 0,
-    49, 0, 49, 49,   49, 0, 58.27, 0
+    110, 0, 110, 110,   110, 0, 130.81, 0,
+    98, 0, 98, 98,      98, 0, 116.54, 0
   ];
 
   function scheduleMusicStep(){
@@ -241,21 +268,20 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     const arpFreq=arpNotes[step];
     const bassFreq=bassNotes[step];
 
-    // Buka filter sedikit seiring skor/waktu agar makin berenergi
     if(lpFilter){
-      const targetCutoff=Math.min(4200,1500+elapsed*32);
+      const targetCutoff=Math.min(4800,2200+elapsed*35);
       lpFilter.frequency.setTargetAtTime(targetCutoff,audioCtx.currentTime,.08);
     }
 
-    if(!muted){
-      if(step%4===0) kick(.14);
-      if(step%2===1) hat(.028);
+    if(!muted && audioCtx.state==='running'){
+      if(step%4===0) kick(.28);
+      if(step%2===1) hat(.055);
       if(bassFreq>0){
-        tone(bassFreq,.22,'sawtooth',.11,-6,musicGain,520);
+        tone(bassFreq,.22,'sawtooth',.18,-6,musicGain,900);
       }
       if(arpFreq>0){
-        tone(arpFreq,.15,'sawtooth',.052,12,musicGain,2400);
-        if(step%4===2) tone(arpFreq*2,.11,'sine',.03,0,musicGain);
+        tone(arpFreq,.15,'sawtooth',.11,12,musicGain,3000);
+        if(step%4===2) tone(arpFreq*2,.11,'sine',.06,0,musicGain);
       }
     }
 
@@ -275,12 +301,14 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     if(musicTimeout){clearTimeout(musicTimeout);musicTimeout=null;}
   }
 
-  function toggleMute(){
-    initAudio();
+  async function toggleMute(){
     muted=!muted;
     localStorage.setItem('voidRunnerMuted',muted?'1':'0');
-    if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+    await unlockAudio();
     syncMuteUI();
+    if(!muted && soundReady){
+      tone(587.33,.08,'triangle',.22,120,sfxGain);
+    }
   }
 
   syncMuteUI();
@@ -300,17 +328,17 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
     player.x=W/2;player.y=H*.78;player.trail=[];
     scoreEl.textContent='0';hint.style.opacity=1;
   }
-  function start(){
-    initAudio();
-    if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
-    playSound('start');
+  async function start(){
     reset();
     running=true;
-    startMusic();
     startScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
     last=performance.now();
     requestAnimationFrame(loop);
+    await unlockAudio();
+    syncMuteUI();
+    playSound('start');
+    startMusic();
   }
   function finish(){
     running=false;stopMusic();playSound('crash');
@@ -391,7 +419,7 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
   window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;});
   function bindButton(id,key){
     const el=document.getElementById(id);
-    const down=e=>{e.preventDefault();initAudio();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();keys[key]=true;try{el.setPointerCapture(e.pointerId);}catch(_){}};
+    const down=e=>{e.preventDefault();unlockAudio();keys[key]=true;try{el.setPointerCapture(e.pointerId);}catch(_){}};
     const up=e=>{e.preventDefault();keys[key]=false;};
     el.addEventListener('pointerdown',down);
     ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(type=>el.addEventListener(type,up));
@@ -399,6 +427,11 @@ h1{font:900 clamp(34px,9vw,48px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;ma
   }
   bindButton('left','left');bindButton('right','right');
   window.addEventListener('blur',()=>{keys.left=false;keys.right=false;});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && running && soundReady && !muted && audioCtx && audioCtx.state==='suspended'){
+      audioCtx.resume();
+    }
+  });
   // Block browser double-tap / pinch zoom gestures while playing on touch devices.
   shell.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
   shell.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});

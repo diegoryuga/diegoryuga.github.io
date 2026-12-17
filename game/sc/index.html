@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>STAR CATCHER</title>
 <style>
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -24,33 +23,50 @@ body {
   height: 100dvh;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d);
+  background: radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d);
 }
 header {
   display: flex;
   justify-content: space-around;
-  padding: 20px 10px;
+  align-items: center;
+  padding: 16px 10px;
   text-align: center;
+  gap: 8px;
 }
 .stat {
   background: #ffffff12;
   border: 1px solid #a94cff66;
   border-radius: 12px;
-  padding: 10px 18px;
-  min-width: 90px;
+  padding: 8px 10px;
+  min-width: 72px;
 }
 .stat small {
   color: #c99aff;
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
+  font-size: 10px;
 }
 .stat strong {
-  font-size: 23px;
+  font-size: 19px;
+}
+.audio-btn {
+  border: 1px solid #a94cff88;
+  background: #1b0930;
+  color: #fff;
+  border-radius: 12px;
+  width: 44px;
+  height: 48px;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.audio-btn.muted {
+  opacity: 0.55;
 }
 #arena {
   position: absolute;
-  inset: 100px 0 0;
+  inset: 96px 0 0;
   overflow: hidden;
 }
 .star {
@@ -64,10 +80,10 @@ header {
   touch-action: manipulation;
 }
 @keyframes pop {
-  from {transform: scale(0);}
-  to {transform: scale(1);}
+  from { transform: scale(0); }
+  to { transform: scale(1); }
 }
-#menu {
+.overlay {
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -78,40 +94,79 @@ header {
   text-align: center;
   padding: 25px;
 }
+.overlay.hidden {
+  display: none;
+}
 .panel {
   width: 100%;
-  max-width: 350px;
-  padding: 30px 20px;
+  max-width: 360px;
+  padding: 26px 20px;
   background: #1b0930;
   border: 1px solid #b45cff;
   border-radius: 22px;
   box-shadow: 0 0 35px #8e29ff55;
 }
 h1 {
-  font-size: 35px;
+  font-size: 32px;
   color: #d9a4ff;
   text-shadow: 0 0 18px #a52cff;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 p {
   color: #d7c3eb;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.name-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #b45cff;
+  background: #0e031c;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 12px;
+}
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff10;
+  border: 1px solid #a94cff55;
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+.switch-btn {
+  border: 1px solid #d9a4ff;
+  background: #2b0f4d;
+  color: #f3dcff;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
 }
 button.start {
+  width: 100%;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg,#8d25ff,#d04cff);
+  background: linear-gradient(90deg, #8d25ff, #d04cff);
   color: white;
   font-weight: bold;
-  font-size: 18px;
-  padding: 14px 35px;
+  font-size: 17px;
+  padding: 13px 24px;
   cursor: pointer;
   box-shadow: 0 0 20px #a52cff88;
 }
 #hint {
   position: absolute;
-  bottom: 25px;
+  bottom: 22px;
   width: 100%;
   text-align: center;
   color: #b99bd6;
@@ -133,20 +188,40 @@ button.start {
       <strong id="time">30</strong>
     </div>
     <div class="stat">
+      <small>KOIN</small>
+      <strong id="coins">0</strong>
+    </div>
+    <div class="stat">
       <small>BEST</small>
       <strong id="best">0</strong>
     </div>
+    <button class="audio-btn" id="audioBtn" type="button" aria-label="Toggle Sound" title="Mute / Unmute">🔊</button>
   </header>
 
   <div id="arena"></div>
-  <div id="hint">TAP BINTANG UNTUK MENDAPATKAN SKOR ⭐</div>
+  <div id="hint">TAP BINTANG UNTUK SKOR & +10 KOIN ⭐</div>
 
-  <div id="menu">
+  <!-- LAYAR AKUN -->
+  <div class="overlay" id="accountScreen">
     <div class="panel">
+      <h1>⭐ STAR CATCHER</h1>
+      <p>Belum punya akun? Masukkan nama kamu lalu langsung masuk.</p>
+      <input class="name-input" id="nameInput" type="text" maxlength="20" placeholder="Nama akun kamu..." autocomplete="off">
+      <button class="start" id="accountBtn" type="button">DAFTAR & MASUK</button>
+    </div>
+  </div>
+
+  <!-- MENU UTAMA / GAME OVER -->
+  <div class="overlay hidden" id="menu">
+    <div class="panel">
+      <div class="account-row">
+        <span id="pilotLabel">AKUN: -</span>
+        <button class="switch-btn" id="switchBtn" type="button">GANTI AKUN</button>
+      </div>
       <h1 id="title">⭐ STAR CATCHER</h1>
       <p id="description">
         Tangkap bintang sebanyak mungkin dalam 30 detik!<br>
-        Siap menguji kecepatanmu?
+        Tiap 1 bintang = +1 skor & +10 koin.
       </p>
       <button class="start" id="startBtn" onclick="startGame()">MULAI MAIN</button>
     </div>
@@ -155,21 +230,234 @@ button.start {
 </div>
 
 <script>
+// Opsional: isi databaseURL Firebase Realtime Database jika ingin simpan ke cloud
+const FIREBASE_DB_URL = "";
+
 const arena = document.getElementById("arena");
+const accountScreen = document.getElementById("accountScreen");
+const nameInput = document.getElementById("nameInput");
+const accountBtn = document.getElementById("accountBtn");
+const switchBtn = document.getElementById("switchBtn");
+const pilotLabel = document.getElementById("pilotLabel");
+const audioBtn = document.getElementById("audioBtn");
 const menu = document.getElementById("menu");
 const scoreText = document.getElementById("score");
 const timeText = document.getElementById("time");
+const coinsText = document.getElementById("coins");
 const bestText = document.getElementById("best");
+
+// --- AUDIO ENGINE (WEB AUDIO API) ---
+let audioCtx = null;
+let masterGain = null;
+let musicTimer = null;
+let musicStep = 0;
+let muted = localStorage.getItem("starMuted") === "1";
+
+function syncAudioButton() {
+  audioBtn.textContent = muted ? "🔇" : "🔊";
+  audioBtn.classList.toggle("muted", muted);
+  if (masterGain && audioCtx) {
+    masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.45, audioCtx.currentTime, 0.02);
+  }
+}
+
+async function ensureAudio() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return false;
+  if (!audioCtx) {
+    audioCtx = new AudioContext();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = muted ? 0.0001 : 0.45;
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") {
+    try { await audioCtx.resume(); } catch (_) {}
+  }
+  return audioCtx.state === "running";
+}
+
+function playNote(freq, dur, type = "sine", vol = 0.2, slide = 0) {
+  if (muted || !audioCtx || audioCtx.state !== "running") return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(50, freq + slide), now + dur);
+  gain.gain.setValueAtTime(0.0005, now);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+
+function playSfx(type, comboCount = 0) {
+  ensureAudio().then(ok => {
+    if (!ok || muted) return;
+    if (type === "click") {
+      playNote(580, 0.07, "triangle", 0.18, 120);
+    } else if (type === "start") {
+      playNote(440, 0.1, "triangle", 0.24, 90);
+      setTimeout(() => playNote(554.37, 0.1, "triangle", 0.24, 110), 75);
+      setTimeout(() => playNote(659.25, 0.18, "sine", 0.26, 150), 150);
+    } else if (type === "catch") {
+      const pitchMult = Math.pow(1.05, Math.min(comboCount, 10));
+      playNote(740 * pitchMult, 0.08, "sine", 0.28, 220);
+      setTimeout(() => playNote(1108.73 * pitchMult, 0.12, "triangle", 0.2, 180), 45);
+    } else if (type === "tick") {
+      playNote(880, 0.05, "square", 0.08, -60);
+    } else if (type === "gameover") {
+      playNote(392, 0.16, "sawtooth", 0.2, -90);
+      setTimeout(() => playNote(329.63, 0.18, "sawtooth", 0.2, -80), 140);
+      setTimeout(() => playNote(261.63, 0.3, "triangle", 0.24, -70), 280);
+    }
+  });
+}
+
+const bgmMelody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  493.88, 659.25, 783.99, 659.25,
+  523.25, 783.99, 1046.5, 783.99
+];
+const bgmBass = [
+  130.81, 0, 130.81, 0,
+  146.83, 0, 146.83, 0,
+  123.47, 0, 123.47, 0,
+  130.81, 0, 196.00, 0
+];
+
+function startBgm() {
+  stopBgm();
+  musicStep = 0;
+  ensureAudio().then(ok => {
+    if (!ok || !playing) return;
+    const tickBgm = () => {
+      if (!playing) return;
+      const idx = musicStep % bgmMelody.length;
+      if (!muted && audioCtx && audioCtx.state === "running") {
+        if (bgmBass[idx] > 0) playNote(bgmBass[idx], 0.22, "triangle", 0.15, 0);
+        playNote(bgmMelody[idx], 0.14, "sine", 0.11, 20);
+      }
+      musicStep++;
+      musicTimer = setTimeout(tickBgm, 190);
+    };
+    tickBgm();
+  });
+}
+
+function stopBgm() {
+  if (musicTimer) {
+    clearTimeout(musicTimer);
+    musicTimer = null;
+  }
+}
+
+audioBtn.addEventListener("click", () => {
+  muted = !muted;
+  localStorage.setItem("starMuted", muted ? "1" : "0");
+  syncAudioButton();
+  if (!muted) playSfx("click");
+});
+syncAudioButton();
+
+// --- ACCOUNT & STORAGE ---
+let activeName = localStorage.getItem("starAccountName") || "";
+let activeSlug = localStorage.getItem("starAccountSlug") || "";
 
 let score = 0;
 let time = 30;
+let combo = 0;
 let playing = false;
 let timer;
 let spawnTimer;
+let best = 0;
+let coins = 0;
 
-let best = Number(localStorage.getItem("starBest") || 0);
-bestText.textContent = best;
+function slugify(name) {
+  return String(name || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "player";
+}
 
+function keyFor(field) {
+  return `star_${activeSlug}_${field}`;
+}
+
+function loadUserData() {
+  best = Number(localStorage.getItem(keyFor("best")) || 0);
+  coins = Number(localStorage.getItem(keyFor("coins")) || 0);
+  bestText.textContent = best;
+  coinsText.textContent = coins;
+  pilotLabel.textContent = `AKUN: ${activeName.toUpperCase()}`;
+
+  if (FIREBASE_DB_URL && activeSlug) {
+    const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/starCatcher/${encodeURIComponent(activeSlug)}.json`;
+    fetch(url).then(r => r.ok ? r.json() : null).then(remote => {
+      if (!remote) return;
+      best = Math.max(best, Number(remote.best) || 0);
+      coins = Math.max(coins, Number(remote.coins) || 0);
+      localStorage.setItem(keyFor("best"), best);
+      localStorage.setItem(keyFor("coins"), coins);
+      bestText.textContent = best;
+      coinsText.textContent = coins;
+    }).catch(() => {});
+  }
+}
+
+function saveUserData() {
+  if (!activeSlug) return;
+  localStorage.setItem(keyFor("best"), best);
+  localStorage.setItem(keyFor("coins"), coins);
+  if (FIREBASE_DB_URL) {
+    const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/starCatcher/${encodeURIComponent(activeSlug)}.json`;
+    fetch(url, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: activeName, best, coins, updatedAt: Date.now() })
+    }).catch(() => {});
+  }
+}
+
+function loginWithName() {
+  const clean = nameInput.value.trim();
+  if (!clean) {
+    nameInput.focus();
+    return;
+  }
+  activeName = clean;
+  activeSlug = slugify(clean);
+  localStorage.setItem("starAccountName", activeName);
+  localStorage.setItem("starAccountSlug", activeSlug);
+  loadUserData();
+  accountScreen.classList.add("hidden");
+  menu.classList.remove("hidden");
+  playSfx("click");
+}
+
+accountBtn.addEventListener("click", loginWithName);
+nameInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") loginWithName();
+});
+switchBtn.addEventListener("click", () => {
+  playing = false;
+  stopBgm();
+  clearInterval(timer);
+  clearInterval(spawnTimer);
+  arena.innerHTML = "";
+  menu.classList.add("hidden");
+  nameInput.value = activeName;
+  accountScreen.classList.remove("hidden");
+  playSfx("click");
+});
+
+if (activeName && activeSlug) {
+  loadUserData();
+  accountScreen.classList.add("hidden");
+  menu.classList.remove("hidden");
+}
+
+// --- GAMEPLAY ---
 function spawnStar() {
   if (!playing) return;
 
@@ -186,7 +474,12 @@ function spawnStar() {
   star.onclick = function() {
     if (!playing) return;
     score += 1;
+    coins += 10;
+    combo += 1;
     scoreText.textContent = score;
+    coinsText.textContent = coins;
+    playSfx("catch", combo);
+    saveUserData();
     star.remove();
     spawnStar();
   };
@@ -194,19 +487,31 @@ function spawnStar() {
   arena.appendChild(star);
 
   setTimeout(() => {
-    if (star.isConnected) star.remove();
+    if (star.isConnected) {
+      combo = 0;
+      star.remove();
+    }
   }, 1500);
 }
 
 function startGame() {
+  if (!activeSlug) {
+    accountScreen.classList.remove("hidden");
+    menu.classList.add("hidden");
+    return;
+  }
   score = 0;
   time = 30;
+  combo = 0;
   playing = true;
 
   scoreText.textContent = score;
   timeText.textContent = time;
   arena.innerHTML = "";
-  menu.style.display = "none";
+  menu.classList.add("hidden");
+
+  playSfx("start");
+  startBgm();
 
   spawnStar();
   spawnTimer = setInterval(spawnStar, 650);
@@ -214,6 +519,7 @@ function startGame() {
   timer = setInterval(() => {
     time--;
     timeText.textContent = time;
+    if (time > 0 && time <= 5) playSfx("tick");
 
     if (time <= 0) endGame();
   }, 1000);
@@ -221,24 +527,26 @@ function startGame() {
 
 function endGame() {
   playing = false;
+  stopBgm();
   clearInterval(timer);
   clearInterval(spawnTimer);
   arena.innerHTML = "";
+  playSfx("gameover");
 
   if (score > best) {
     best = score;
-    localStorage.setItem("starBest", best);
     bestText.textContent = best;
   }
+  saveUserData();
 
   document.getElementById("title").textContent = "🎉 GAME OVER!";
   document.getElementById("description").innerHTML =
-    "Skor kamu: <b>" + score + "</b><br>" +
+    "Skor kamu: <b>" + score + "</b> • Total koin: <b>" + coins + "</b><br>" +
     "Rekor tertinggi: <b>" + best + "</b><br><br>" +
     (score >= 25 ? "Hebat! Refleksmu luar biasa!" : "Coba lagi dan pecahkan rekor!");
 
   document.getElementById("startBtn").textContent = "MAIN LAGI";
-  menu.style.display = "flex";
+  menu.classList.remove("hidden");
 }
 </script>
 </body>

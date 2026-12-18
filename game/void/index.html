@@ -321,10 +321,8 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 .gacha-result {
   min-height: 44px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   font-size: 13px;
   font-weight: bold;
   color: #fde047;
@@ -411,7 +409,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   margin-bottom: 6px;
 }
 
-/* POPUP ITEM GACHA ALA FOTO */
+/* POPUP ITEM GACHA BERHIASAN (TANPA LABEL TEKS) */
 .reward-modal {
   position: fixed;
   inset: 0;
@@ -419,79 +417,117 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(4, 2, 12, 0.78);
+  background: rgba(5, 2, 16, 0.84);
+  backdrop-filter: blur(5px);
   padding: 18px;
 }
 .reward-modal.hidden { display: none; }
 .reward-card {
+  position: relative;
   width: 100%;
-  max-width: 340px;
-  background: #ffffff;
-  color: #0f172a;
+  max-width: 330px;
+  background: linear-gradient(165deg, #1e0b3b 0%, #110722 65%, #09182c 100%);
+  color: #f8fafc;
+  border: 2px solid #c084fc;
   border-radius: 26px;
-  padding: 20px 16px;
+  padding: 24px 18px 20px;
   text-align: center;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.45), inset 0 0 24px rgba(103, 232, 249, 0.12);
+  overflow: hidden;
 }
-.reward-item-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 10px;
+.reward-card::before {
+  content: "✦  ✧  ✦";
+  display: block;
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: #fde047;
+  margin-bottom: 8px;
+  opacity: 0.9;
 }
-.cue-tag {
-  font-size: 13px;
+.reward-card::after {
+  content: "✦  ·  ✦";
+  display: block;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #67e8f9;
+  margin-top: 12px;
+  opacity: 0.75;
+}
+.reward-ribbon {
+  display: inline-block;
+  font-size: 10px;
   font-weight: 800;
-  color: #1e1b4b;
-  letter-spacing: 0.2px;
-  white-space: nowrap;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #9333ea, #06b6d4);
+  color: #ffffff;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.45);
 }
+.reward-stage {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.28) 0%, rgba(103, 232, 249, 0.08) 58%, transparent 75%);
+}
+.reward-spark {
+  position: absolute;
+  font-size: 13px;
+  color: #fde047;
+  pointer-events: none;
+}
+.reward-spark.s1 { top: 4px; left: 8px; color: #fde047; }
+.reward-spark.s2 { top: 8px; right: 6px; color: #67e8f9; }
+.reward-spark.s3 { bottom: 6px; left: 10px; color: #f472b6; }
+.reward-spark.s4 { bottom: 4px; right: 8px; color: #4ade80; }
 .reward-visual {
-  width: 66px;
-  height: 66px;
-  border-radius: 18px;
-  border: 2px solid #cbd5e1;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
   display: grid;
   place-items: center;
   font-size: 32px;
-  background: #f8fafc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 .reward-title {
   font-size: 18px;
   font-weight: 900;
-  color: #0f172a;
-  margin-bottom: 4px;
+  color: #fde047;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 10px rgba(250, 204, 21, 0.25);
 }
 .reward-sub {
   font-size: 12px;
-  color: #475569;
-  margin-bottom: 14px;
-}
-.reward-btn-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+  line-height: 1.4;
 }
 .reward-use-btn {
-  flex: 1;
-  padding: 13px 14px;
-  border: none;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #67e8f9;
   border-radius: 14px;
-  background: linear-gradient(90deg, #7c3aed, #6d28d9);
+  background: linear-gradient(90deg, #7e22ce, #06b6d4);
   color: #ffffff;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
 }
 .reward-ok-btn {
-  flex: 1;
-  padding: 13px 14px;
-  border: 1px solid #cbd5e1;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(192, 132, 252, 0.45);
   border-radius: 14px;
-  background: #f8fafc;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
@@ -619,21 +655,19 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   <!-- POPUP HADIAH ITEM GACHA -->
   <div class="reward-modal hidden" id="rewardModal">
     <div class="reward-card">
-      <div class="reward-item-row">
-        <span class="cue-tag">ITEM&gt;</span>
+      <div class="reward-ribbon" id="rewardRibbon">✨ HADIAH GACHA ✨</div>
+      <div class="reward-stage">
+        <span class="reward-spark s1">✦</span>
+        <span class="reward-spark s2">✧</span>
+        <span class="reward-spark s3">✦</span>
+        <span class="reward-spark s4">✧</span>
         <div class="reward-visual" id="rewardVisual">🎁</div>
       </div>
       <div class="reward-title" id="rewardTitle">DAPET ITEM!</div>
       <div class="reward-sub" id="rewardSub">Item masuk ke koleksi kamu.</div>
 
-      <div class="reward-btn-row">
-        <span class="cue-tag">Pakai&gt;</span>
-        <button class="reward-use-btn" id="rewardUseBtn" type="button">PAKAI SEKARANG</button>
-      </div>
-      <div class="reward-btn-row">
-        <span class="cue-tag">Okeh&gt;</span>
-        <button class="reward-ok-btn" id="rewardOkBtn" type="button">OKEH</button>
-      </div>
+      <button class="reward-use-btn" id="rewardUseBtn" type="button">✨ PAKAI</button>
+      <button class="reward-ok-btn" id="rewardOkBtn" type="button">OKEH</button>
     </div>
   </div>
 
@@ -685,6 +719,7 @@ const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
 
 const rewardModal = document.getElementById("rewardModal");
+const rewardRibbon = document.getElementById("rewardRibbon");
 const rewardVisual = document.getElementById("rewardVisual");
 const rewardTitle = document.getElementById("rewardTitle");
 const rewardSub = document.getElementById("rewardSub");
@@ -927,13 +962,14 @@ function renderShop() {
 // --- GACHA POPUP & LOGIC ---
 let pendingEquipAction = null;
 
-function openRewardModal({ visual, styleBg, title, sub, equipAction }) {
+function openRewardModal({ ribbon, visual, styleBg, title, sub, equipAction }) {
   pendingEquipAction = typeof equipAction === "function" ? equipAction : null;
+  rewardRibbon.textContent = ribbon || "✨ HADIAH GACHA ✨";
   rewardVisual.textContent = visual;
-  rewardVisual.style.background = styleBg || "#f8fafc";
+  rewardVisual.style.background = styleBg || "#1e1038";
   rewardTitle.textContent = title;
   rewardSub.textContent = sub;
-  rewardUseBtn.style.display = pendingEquipAction ? "block" : "none";
+  rewardUseBtn.classList.toggle("hidden", !pendingEquipAction);
   rewardModal.classList.remove("hidden");
 }
 
@@ -968,8 +1004,9 @@ function grantRandomStoreItem() {
     totalCrystals += 1000;
     return {
       summary: "Semua item toko sudah dimiliki! Bonus +1000 💎",
+      ribbon: "💎 BONUS KOLEKSI 💎",
       visual: "💎",
-      styleBg: "#fef9c3",
+      styleBg: "#164e63",
       title: "BONUS +1000 BERLIAN",
       sub: "Semua item reguler di toko sudah kamu miliki.",
       equipAction: null
@@ -981,6 +1018,7 @@ function grantRandomStoreItem() {
     if (!ownedBgs.includes(picked.item.id)) ownedBgs.push(picked.item.id);
     return {
       summary: `Dapat Background Toko: ${picked.item.name}`,
+      ribbon: "🌄 ITEM TOKO",
       visual: "🌄",
       styleBg: `linear-gradient(180deg,${picked.item.bgTop},${picked.item.bgMid},${picked.item.bgBot})`,
       title: `DAPET BG: ${picked.item.name.toUpperCase()}!`,
@@ -992,6 +1030,7 @@ function grantRandomStoreItem() {
     if (!ownedSkins.includes(picked.item.id)) ownedSkins.push(picked.item.id);
     return {
       summary: `Dapat Skin Toko: ${picked.item.name}`,
+      ribbon: "🎨 ITEM TOKO",
       visual: "🎨",
       styleBg: picked.item.main,
       title: `DAPET SKIN: ${picked.item.name.toUpperCase()}!`,
@@ -1002,8 +1041,9 @@ function grantRandomStoreItem() {
   if (!ownedShapes.includes(picked.item.id)) ownedShapes.push(picked.item.id);
   return {
     summary: `Dapat Bentuk Toko: ${picked.item.name}`,
+    ribbon: "🔷 ITEM TOKO",
     visual: picked.item.icon,
-    styleBg: "#ede9fe",
+    styleBg: "#2e1065",
     title: `DAPET BENTUK: ${picked.item.name.toUpperCase()}!`,
     sub: `${picked.item.desc} • ${picked.item.buff}`,
     equipAction: () => { selectedShape = picked.item.id; }
@@ -1021,8 +1061,9 @@ function doGachaSpin() {
     gachaResult.textContent = "🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)";
     beep(660, 0.12, "triangle", 0.16, 180);
     openRewardModal({
+      ribbon: "🔄 SPIN GRATIS",
       visual: "🔄",
-      styleBg: "#e0e7ff",
+      styleBg: "#1e1b4b",
       title: "1 SPIN LAGI!",
       sub: "Biaya 1000 💎 dikembalikan ke bank kamu.",
       equipAction: null
@@ -1033,8 +1074,9 @@ function doGachaSpin() {
     gachaResult.textContent = "💎 Dapat 1000 Koin Berlian!";
     beep(780, 0.14, "sine", 0.18, 220);
     openRewardModal({
+      ribbon: "💎 HADIAH BERLIAN",
       visual: "💎",
-      styleBg: "#cffafe",
+      styleBg: "#0e7490",
       title: "DAPET 1000 BERLIAN!",
       sub: "Saldo berlian kamu bertambah +1000 💎.",
       equipAction: null
@@ -1050,8 +1092,9 @@ function doGachaSpin() {
     gachaResult.textContent = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
     beep(940, 0.18, "sine", 0.2, 320);
     openRewardModal({
+      ribbon: "👑 JACKPOT 👑",
       visual: "💎",
-      styleBg: "#fef08a",
+      styleBg: "#854d0e",
       title: "JACKPOT +2000 BERLIAN!",
       sub: "Saldo berlian kamu bertambah +2000 💎.",
       equipAction: null
@@ -1061,6 +1104,7 @@ function doGachaSpin() {
     gachaResult.textContent = "🌅 LANGKA! Background Nostalgia terbuka!";
     beep(880, 0.2, "triangle", 0.2, 300);
     openRewardModal({
+      ribbon: "★ LANGKA (3%) ★",
       visual: "🌅",
       styleBg: "linear-gradient(180deg,#3b235a,#d97757,#fcd34d)",
       title: "DAPET BG NOSTALGIA!",
@@ -1072,8 +1116,9 @@ function doGachaSpin() {
     gachaResult.textContent = "☁️ SANGAT LANGKA! Bentuk Awan terbuka!";
     beep(1046, 0.24, "sine", 0.22, 380);
     openRewardModal({
+      ribbon: "☁️ ULTRA LANGKA (1%) ☁️",
       visual: "☁️",
-      styleBg: "#f1f5f9",
+      styleBg: "#334155",
       title: "DAPET BENTUK AWAN!",
       sub: "Gravitasi -25% + jejak & partikel putih.",
       equipAction: () => { selectedShape = "cloud"; }

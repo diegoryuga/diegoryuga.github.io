@@ -98,6 +98,7 @@ header {
 .tag.slow { border-color: #facc1599; background: rgba(161, 98, 7, 0.42); color: #fef08a; }
 .tag.lowg { border-color: #c084fc99; background: rgba(107, 33, 168, 0.42); color: #e9d5ff; }
 .tag.ghost { border-color: #e2e8f099; background: rgba(100, 116, 139, 0.48); color: #f8fafc; }
+.tag.ruby { border-color: #fb7185bb; background: rgba(190, 18, 60, 0.55); color: #ffe4e6; }
 .tag.x2 { border-color: #fde04799; background: rgba(133, 77, 14, 0.48); color: #fef08a; }
 .tag.hc { border-color: #f43f5e99; background: rgba(159, 18, 57, 0.48); color: #fecdd3; }
 #comboWrap {
@@ -409,7 +410,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   <div class="overlay" id="menuOverlay">
     <div class="card">
       <h1 id="menuTitle">VOID RUNNER</h1>
-      <p id="menuDesc">Bank Kristal: <b id="bankText">0</b> 💎 • Hindari rintangan & taklukkan ruang hampa!</p>
+      <p id="menuDesc">Bank Berlian: <b id="bankText">0</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 5s) • 🟢 Emerald (+100–200)</p>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="play" type="button">MAIN</button>
@@ -448,7 +449,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 
       <!-- TAB TOKO (BACKGROUND, SKIN, BENTUK) -->
       <div class="tab-sec" id="tabShop">
-        <p>Bank Kristal kamu: <b id="shopBank">0</b> 💎</p>
+        <p>Bank Berlian kamu: <b id="shopBank">0</b> 💎</p>
         <div class="subtabs">
           <button class="subtab-btn active" data-shop="bg" type="button">🌄 Background</button>
           <button class="subtab-btn" data-shop="skin" type="button">🎨 Skin</button>
@@ -514,30 +515,34 @@ const restartBtn = document.getElementById("restartBtn");
 const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
 
-// --- KATALOG TOKO ---
+// --- KATALOG TOKO (SEMUA HARGA DI ATAS 399, BENTUK SESUAI PERMINTAAN) ---
 const BG_SHOP = [
-  { id: "nebula",  name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,   bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
-  { id: "grid",    name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 25,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
-  { id: "sunset",  name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 55,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
-  { id: "aurora",  name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 90,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
-  { id: "frutiger",name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 140, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" }
+  { id: "nebula",  name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,    bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
+  { id: "grid",    name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 450,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
+  { id: "sunset",  name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 700,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
+  { id: "aurora",  name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 950,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
+  { id: "frutiger",name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 1250, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" }
 ];
 
 const SKIN_SHOP = [
-  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,  main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
-  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 20, main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
-  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 35, main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
-  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 55, main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
-  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 80, main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
+  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,    main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
+  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 420,  main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
+  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 550,  main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
+  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 750,  main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
+  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 900,  main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
 ];
 
 const SHAPE_SHOP = [
-  { id: "arrow",   name: "Panah Cyber",  icon: "➤", desc: "Segitiga aerodinamis cepat", price: 0 },
-  { id: "orb",     name: "Orb Energi",   icon: "◉", desc: "Bola inti plasma bersinar",  price: 25 },
-  { id: "diamond", name: "Berlian Void", icon: "◆", desc: "Kristal tajam bercahaya",    price: 45 },
-  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",         price: 70 },
-  { id: "star",    name: "Bintang Neon", icon: "★", desc: "Bintang 5 sudut bercahaya",  price: 100 }
+  { id: "arrow",   name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis cepat", price: 0 },
+  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",  price: 500 },
+  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",    price: 625 },
+  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",         price: 800 },
+  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",  price: 1000 }
 ];
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
 // --- SAVE DATA ---
 let bestScore = Number(localStorage.getItem("vrBest") || 0);
@@ -649,7 +654,6 @@ function renderShop() {
   bankText.textContent = crystalBank;
   shopBank.textContent = crystalBank;
 
-  // Background shop
   bgShopList.innerHTML = "";
   BG_SHOP.forEach(item => {
     const owned = ownedBgs.includes(item.id), active = selectedBg === item.id;
@@ -679,7 +683,6 @@ function renderShop() {
     row.appendChild(btn); bgShopList.appendChild(row);
   });
 
-  // Skin shop
   skinShopList.innerHTML = "";
   SKIN_SHOP.forEach(item => {
     const owned = ownedSkins.includes(item.id), active = selectedSkin === item.id;
@@ -709,7 +712,6 @@ function renderShop() {
     row.appendChild(btn); skinShopList.appendChild(row);
   });
 
-  // Shape shop
   shapeShopList.innerHTML = "";
   SHAPE_SHOP.forEach(item => {
     const owned = ownedShapes.includes(item.id), active = selectedShape === item.id;
@@ -743,7 +745,7 @@ function renderShop() {
 function renderProgress() {
   const achs = [
     { name: "Pelari 500m",        ok: maxDistEver >= 500 },
-    { name: "Kolektor 50 Kristal", ok: totalCrystals >= 50 },
+    { name: "Kolektor 250 Berlian",ok: totalCrystals >= 250 },
     { name: "Skor Tembus 1000",   ok: bestScore >= 1000 },
     { name: "Kolektor Toko (2+)", ok: (ownedBgs.length + ownedSkins.length + ownedShapes.length) >= 5 }
   ];
@@ -790,7 +792,7 @@ const player = {
   sliding: false, slideTimer: 0, slamming: false,
   dashTimer: 0, dashCooldown: 0,
   shieldCharges: 0, magnetTimer: 0, slowTimer: 0, lowGTimer: 0,
-  ghostTimer: 0, x2Timer: 0, invulnTimer: 0
+  ghostTimer: 0, rubyTimer: 0, x2Timer: 0, invulnTimer: 0
 };
 
 let obstacles = [], items = [], particles = [], trail = [];
@@ -816,7 +818,8 @@ function resetRun() {
   player.sliding = false; player.slideTimer = 0; player.slamming = false;
   player.dashTimer = 0; player.dashCooldown = 0;
   player.shieldCharges = 0; player.magnetTimer = 0; player.slowTimer = 0;
-  player.lowGTimer = 0; player.ghostTimer = 0; player.x2Timer = 0; player.invulnTimer = 0;
+  player.lowGTimer = 0; player.ghostTimer = 0; player.rubyTimer = 0;
+  player.x2Timer = 0; player.invulnTimer = 0;
 
   obstacles = []; items = []; particles = []; trail = [];
   syncHud();
@@ -832,6 +835,7 @@ function syncHud() {
   const tags = [];
   if (selectedMode === "hardcore") tags.push(`<span class="tag hc">☠ HARDCORE</span>`);
   else if (selectedMode === "sprint") tags.push(`<span class="tag x2">⚡ SPRINT</span>`);
+  if (player.rubyTimer > 0) tags.push(`<span class="tag ruby">🔴 RUBY ${player.rubyTimer.toFixed(1)}s</span>`);
   if (player.shieldCharges > 0) tags.push(`<span class="tag shield">🛡 x${player.shieldCharges}</span>`);
   if (player.ghostTimer > 0) tags.push(`<span class="tag ghost">👻 ${player.ghostTimer.toFixed(1)}s</span>`);
   if (player.x2Timer > 0) tags.push(`<span class="tag x2">✨ 2x ${player.x2Timer.toFixed(1)}s</span>`);
@@ -968,7 +972,6 @@ function spawnPattern() {
     obstacles.push({ type: "laser", x: xStart, y: baseGroundY - 90, w: 16, h: 90, cycle: Math.random() * 2 });
     warningTimer = 0.6;
   } else if (roll < 0.56) {
-    // Dual deck upper lane
     obstacles.push({ type: "deck", x: xStart, y: baseGroundY - 125, w: 160, h: 14 });
     items.push({ kind: "crystal", x: xStart + 40, y: baseGroundY - 150, r: 10 });
     items.push({ kind: "crystal", x: xStart + 85, y: baseGroundY - 150, r: 10 });
@@ -981,15 +984,12 @@ function spawnPattern() {
     obstacles.push({ type: "fragile", x: xStart, y: baseGroundY, w: 110, h: 16, crumble: 0, fallen: false });
   }
 
-  // Wind zone occasionally
   if (Math.random() < 0.16) {
     items.push({ kind: "wind", x: xStart + 90, y: baseGroundY - 65, r: 22, push: Math.random() < 0.5 ? 1 : -1 });
   }
-  // Jump pad
   if (Math.random() < 0.22) {
     items.push({ kind: "jumppad", x: xStart - 20, y: baseGroundY - 10, r: 18 });
   }
-  // Switch button
   if (Math.random() < 0.18) {
     items.push({ kind: "switch", x: xStart + 120, y: baseGroundY - 12, r: 14 });
   }
@@ -997,10 +997,19 @@ function spawnPattern() {
   for (let i = 0; i < 3; i++) {
     items.push({ kind: "crystal", x: xStart + i * 34, y: baseGroundY - 72 - Math.sin(i * 0.8) * 24, r: 10 });
   }
+
+  // Batu Ruby (kebal 5 detik) & Batu Emerald (+100-200 koin/berlian)
+  if (Math.random() < 0.22) {
+    items.push({ kind: "ruby", x: xStart + 150, y: baseGroundY - 105, r: 14 });
+  }
+  if (Math.random() < 0.22) {
+    items.push({ kind: "emerald", x: xStart + 185, y: baseGroundY - 90, r: 14 });
+  }
+
   if (Math.random() < 0.18) {
     items.push({ kind: "portal", x: xStart + 165, y: baseGroundY - 68, r: 16 });
   }
-  if (Math.random() < 0.30) {
+  if (Math.random() < 0.28) {
     const pKinds = selectedMode === "hardcore" ? ["magnet", "slow", "lowg", "ghost", "x2"] : ["shield", "magnet", "slow", "lowg", "ghost", "x2"];
     items.push({ kind: pKinds[Math.floor(Math.random() * pKinds.length)], x: xStart + 140, y: baseGroundY - 102, r: 14 });
   }
@@ -1011,11 +1020,11 @@ function hitTest(ax, ay, aw, ah, bx, by, bw, bh) {
 }
 
 function handleObstacleHit(obs) {
-  if (player.invulnTimer > 0 || player.ghostTimer > 0) return;
+  if (player.invulnTimer > 0 || player.ghostTimer > 0 || player.rubyTimer > 0) return;
   if (player.shieldCharges > 0 && selectedMode !== "hardcore") {
     player.shieldCharges--;
     player.invulnTimer = 0.85;
-    comboTimer = Math.max(comboTimer, 2.5); // preserves combo!
+    comboTimer = Math.max(comboTimer, 2.5);
     shakeTimer = 0.2;
     spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#4ade80", 16);
     beep(700, 0.14, "triangle", 0.18, -220);
@@ -1032,6 +1041,7 @@ function update(dt) {
   if (player.slowTimer > 0) player.slowTimer = Math.max(0, player.slowTimer - dt);
   if (player.lowGTimer > 0) player.lowGTimer = Math.max(0, player.lowGTimer - dt);
   if (player.ghostTimer > 0) player.ghostTimer = Math.max(0, player.ghostTimer - dt);
+  if (player.rubyTimer > 0) player.rubyTimer = Math.max(0, player.rubyTimer - dt);
   if (player.x2Timer > 0) player.x2Timer = Math.max(0, player.x2Timer - dt);
   if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
   if (player.dashCooldown > 0) player.dashCooldown = Math.max(0, player.dashCooldown - dt);
@@ -1125,7 +1135,7 @@ function update(dt) {
   const cMult = player.x2Timer > 0 ? 2 : 1;
   for (const it of items) {
     it.x -= moveStep;
-    const isCry = it.kind === "crystal" || it.kind === "giant";
+    const isCry = it.kind === "crystal" || it.kind === "giant" || it.kind === "emerald";
     const pullRad = player.magnetTimer > 0 ? 250 : 88;
     if (isCry) {
       const dx = (player.x + player.w / 2) - it.x;
@@ -1141,17 +1151,29 @@ function update(dt) {
     const px = player.x + player.w / 2, py = player.y + player.h / 2;
     if (Math.hypot(px - it.x, py - it.y) < it.r + 22) {
       if (it.kind === "crystal") {
-        crystals += 1 * cMult; combo++; if (combo > maxRunCombo) maxRunCombo = combo;
+        crystals += randInt(25, 50) * cMult;
+        combo++; if (combo > maxRunCombo) maxRunCombo = combo;
         comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 10);
         score += 25 + Math.min(combo * 5, 50);
         spawnBurst(it.x, it.y, "#67e8f9", 8);
         beep(840 + Math.min(combo * 30, 300), 0.08, "sine", 0.14, 160);
       } else if (it.kind === "giant") {
-        crystals += 5 * cMult; combo += 2; if (combo > maxRunCombo) maxRunCombo = combo;
+        crystals += randInt(25, 50) * 2 * cMult;
+        combo += 2; if (combo > maxRunCombo) maxRunCombo = combo;
         comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 25);
         score += 100;
         spawnBurst(it.x, it.y, "#fde047", 14);
         beep(980, 0.14, "triangle", 0.16, 220);
+      } else if (it.kind === "ruby") {
+        player.rubyTimer = 5;
+        score += 60;
+        spawnBurst(it.x, it.y, "#fb7185", 16);
+        beep(780, 0.14, "triangle", 0.18, 260);
+      } else if (it.kind === "emerald") {
+        crystals += randInt(100, 200) * cMult;
+        score += 80;
+        spawnBurst(it.x, it.y, "#34d399", 16);
+        beep(920, 0.14, "sine", 0.18, 240);
       } else if (it.kind === "jumppad") {
         player.vy = -760; player.grounded = false; player.jumpsLeft = 2;
         spawnBurst(it.x, it.y, "#38bdf8", 12);
@@ -1229,7 +1251,6 @@ function drawPlayerShape(w, h) {
     }
     ctx.closePath(); ctx.fill();
   } else {
-    // default: Panah Cyber (arrow triangle)
     ctx.beginPath();
     ctx.moveTo(w * 0.56, 0);
     ctx.lineTo(-w * 0.48, -h * 0.48);
@@ -1284,6 +1305,16 @@ function draw() {
     if (it.kind === "crystal" || it.kind === "giant") {
       ctx.fillStyle = it.kind === "giant" ? "#fde047" : "#67e8f9";
       ctx.beginPath(); ctx.moveTo(0, -it.r); ctx.lineTo(it.r * 0.8, 0); ctx.lineTo(0, it.r); ctx.lineTo(-it.r * 0.8, 0); ctx.closePath(); ctx.fill();
+    } else if (it.kind === "ruby") {
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath(); ctx.moveTo(0, -it.r); ctx.lineTo(it.r * 0.9, 0); ctx.lineTo(0, it.r); ctx.lineTo(-it.r * 0.9, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 10px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("R", 0, 1);
+    } else if (it.kind === "emerald") {
+      ctx.fillStyle = "#10b981";
+      ctx.beginPath(); ctx.moveTo(0, -it.r); ctx.lineTo(it.r * 0.9, 0); ctx.lineTo(0, it.r); ctx.lineTo(-it.r * 0.9, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 10px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("E", 0, 1);
     } else if (it.kind === "jumppad") {
       ctx.fillStyle = "#38bdf8"; ctx.fillRect(-16, -6, 32, 10);
     } else if (it.kind === "switch") {
@@ -1322,7 +1353,6 @@ function draw() {
     }
   }
 
-  // Player (non-box shape)
   ctx.save();
   if (player.ghostTimer > 0) ctx.globalAlpha = 0.45;
   else if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) ctx.globalAlpha = 0.5;
@@ -1330,10 +1360,16 @@ function draw() {
   if (player.dashTimer > 0) ctx.scale(1.24, 0.82);
   else if (player.sliding) ctx.scale(1.18, 0.65);
   else if (!player.grounded) ctx.rotate(Math.max(-0.26, Math.min(0.26, player.vy * 0.00045)));
-  ctx.shadowColor = sk.glow; ctx.shadowBlur = 16; ctx.fillStyle = sk.main;
+  ctx.shadowColor = player.rubyTimer > 0 ? "#fb7185" : sk.glow;
+  ctx.shadowBlur = 16;
+  ctx.fillStyle = sk.main;
   drawPlayerShape(player.w, player.h);
 
-  if (player.shieldCharges > 0) {
+  if (player.rubyTimer > 0) {
+    ctx.strokeStyle = "#fb7185";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(player.w, player.h) * 0.8, 0, Math.PI * 2); ctx.stroke();
+  } else if (player.shieldCharges > 0) {
     ctx.strokeStyle = player.shieldCharges === 2 ? "#22d3ee" : "#4ade80";
     ctx.lineWidth = player.shieldCharges === 2 ? 3.5 : 2.5;
     ctx.beginPath(); ctx.arc(0, 0, Math.max(player.w, player.h) * 0.72, 0, Math.PI * 2); ctx.stroke();
@@ -1409,7 +1445,7 @@ document.querySelectorAll("#sizeGroup .opt-btn").forEach(btn => {
 });
 
 resetProgBtn.addEventListener("click", () => {
-  if (!confirm("Yakin ingin mereset semua skor, bank kristal, dan item toko?")) return;
+  if (!confirm("Yakin ingin mereset semua skor, bank berlian, dan item toko?")) return;
   bestScore = 0; crystalBank = 0; totalCrystals = 0; maxDistEver = 0;
   ownedBgs = ["nebula"]; ownedSkins = ["cyan"]; ownedShapes = ["arrow"];
   selectedBg = "nebula"; selectedSkin = "cyan"; selectedShape = "arrow";

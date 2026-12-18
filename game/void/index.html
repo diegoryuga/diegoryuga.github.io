@@ -406,6 +406,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   font-size: 12px;
   font-weight: bold;
   cursor: pointer;
+  margin-bottom: 6px;
 }
 </style>
 </head>
@@ -534,6 +535,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
       <p>Permainan dihentikan sementara.</p>
       <button class="btn-primary" id="resumeBtn" type="button">LANJUTKAN</button>
       <button class="btn-ghost" id="restartBtn" type="button">ULANG DARI AWAL</button>
+      <button class="btn-ghost" id="toMenuBtn" type="button">KEMBALI KE MENU</button>
     </div>
   </div>
 </div>
@@ -569,6 +571,7 @@ const sfxBtn = document.getElementById("sfxBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const resumeBtn = document.getElementById("resumeBtn");
 const restartBtn = document.getElementById("restartBtn");
+const toMenuBtn = document.getElementById("toMenuBtn");
 const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
 
@@ -843,34 +846,28 @@ function doGachaSpin() {
   let msg = "";
 
   if (r < 30) {
-    // 30% -> 1 spin lagi (refund biaya spin)
     crystalBank += GACHA_COST;
     msg = "🔄 1 SPIN LAGI! (Biaya 500 💎 dikembalikan)";
     beep(660, 0.12, "triangle", 0.16, 180);
   } else if (r < 50) {
-    // 20% -> 1000 koin
     crystalBank += 1000;
     totalCrystals += 1000;
     msg = "💎 Dapat 1000 Koin Berlian!";
     beep(780, 0.14, "sine", 0.18, 220);
   } else if (r < 70) {
-    // 20% -> item random dari store
     msg = "🎁 " + grantRandomStoreItem();
     beep(840, 0.16, "triangle", 0.18, 260);
   } else if (r < 85) {
-    // 15% -> 2000 koin
     crystalBank += 2000;
     totalCrystals += 2000;
     msg = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
     beep(940, 0.18, "sine", 0.2, 320);
   } else if (r < 95) {
-    // 10% -> background nostalgia (gacha only)
     if (!ownedBgs.includes("nostalgia")) ownedBgs.push("nostalgia");
     selectedBg = "nostalgia";
     msg = "🌅 EKSKLUSIF! Background Nostalgia terbuka!";
     beep(880, 0.2, "triangle", 0.2, 300);
   } else {
-    // 5% -> bentuk awan (gacha only)
     if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
     selectedShape = "cloud";
     msg = "☁️ ULTRA RARE! Bentuk Awan terbuka!";
@@ -945,7 +942,7 @@ function getBaseSpeed() {
   let base = 340;
   if (selectedMode === "hardcore") base = 420;
   else if (selectedMode === "sprint") base = 370;
-  if (selectedShape === "arrow") base *= 1.1; // Buff Panah Cyber: +10% kecepatan
+  if (selectedShape === "arrow") base *= 1.1;
   return base;
 }
 
@@ -1038,7 +1035,7 @@ function doSlideOrSlam() {
 function doDash() {
   if (state !== "playing" || player.dashCooldown > 0 || player.dashTimer > 0) return;
   player.dashTimer = 0.18;
-  player.dashCooldown = selectedShape === "ship" ? 0.77 : 1.1; // Buff Pesawat Jet: -30% cooldown
+  player.dashCooldown = selectedShape === "ship" ? 0.77 : 1.1;
   player.invulnTimer = Math.max(player.invulnTimer, 0.22);
   player.vy = 0;
   const dashColor = selectedShape === "cloud" ? "#ffffff" : "#67e8f9";
@@ -1076,6 +1073,20 @@ function startGame() {
 function togglePause() {
   if (state === "playing") { state = "paused"; stopBgm(); pauseOverlay.classList.remove("hidden"); }
   else if (state === "paused") { state = "playing"; startBgm(); pauseOverlay.classList.add("hidden"); }
+}
+
+function returnToMenu() {
+  stopBgm();
+  pauseOverlay.classList.add("hidden");
+  state = "menu";
+  menuTitle.textContent = "VOID RUNNER";
+  menuDesc.innerHTML = `Bank Berlian: <b id="bankText">${crystalBank}</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 5s) • 🟢 Emerald (+100–200)`;
+  startBtn.textContent = "MULAI LARI";
+  renderShop();
+  renderProgress();
+  syncHud();
+  menuOverlay.classList.remove("hidden");
+  beep(440, 0.08, "triangle", 0.12, 80);
 }
 
 function gameOver(reason) {
@@ -1212,7 +1223,7 @@ function update(dt) {
   if (speed > 540 && Math.random() < 0.008) lightningTimer = 0.14;
 
   const moveStep = speed * dt;
-  const shapeBonusMult = selectedShape === "diamond" ? 1.25 : 1; // Buff Berlian Void: +25% skor & koin
+  const shapeBonusMult = selectedShape === "diamond" ? 1.25 : 1;
   distancePx += moveStep;
   score += moveStep * 0.05 * (1 + Math.floor(combo / 3) * 0.25) * shapeBonusMult;
 
@@ -1230,7 +1241,7 @@ function update(dt) {
     }
   }
 
-  const gravMult = (player.lowGTimer > 0 ? 0.58 : 1) * (selectedShape === "cloud" ? 0.75 : 1); // Buff Awan: gravitasi -25%
+  const gravMult = (player.lowGTimer > 0 ? 0.58 : 1) * (selectedShape === "cloud" ? 0.75 : 1);
   if (player.dashTimer <= 0) {
     player.vy += 1480 * gravMult * dt;
     player.y += player.vy * dt;
@@ -1325,8 +1336,8 @@ function update(dt) {
   obstacles = obstacles.filter(o => o.x + o.w > -80 && o.y < H + 120);
 
   const cMult = (player.x2Timer > 0 ? 2 : 1) * shapeBonusMult;
-  const blastGainMult = selectedShape === "star" ? 1.4 : 1; // Buff Bintang Neon: +40% charge blast
-  const magnetBonus = selectedShape === "orb" ? 60 : 0; // Buff Orb Energi: +60px magnet
+  const blastGainMult = selectedShape === "star" ? 1.4 : 1;
+  const magnetBonus = selectedShape === "orb" ? 60 : 0;
 
   for (const it of items) {
     it.x -= moveStep;
@@ -1685,6 +1696,7 @@ document.getElementById("progStartBtn").addEventListener("click", startGame);
 pauseBtn.addEventListener("click", togglePause);
 resumeBtn.addEventListener("click", togglePause);
 restartBtn.addEventListener("click", startGame);
+toMenuBtn.addEventListener("click", returnToMenu);
 
 document.getElementById("btnJump").addEventListener("pointerdown", e => { e.preventDefault(); doJump(); });
 document.getElementById("btnSlide").addEventListener("pointerdown", e => { e.preventDefault(); doSlideOrSlam(); });

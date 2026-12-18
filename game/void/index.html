@@ -321,15 +321,39 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 .gacha-result {
   min-height: 44px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: bold;
   color: #fde047;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 10px;
-  padding: 8px;
+  padding: 10px 8px;
   margin: 8px 0 10px;
+}
+.gacha-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 2px;
+}
+.g-act-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.g-act-btn.equip {
+  background: linear-gradient(90deg, #059669, #06b6d4);
+  color: #fff;
+}
+.g-act-btn.ok {
+  background: #334155;
+  color: #f8fafc;
 }
 .odds-list {
   display: grid;
@@ -503,15 +527,17 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <div class="gacha-box">
           <p>Bank Berlian kamu: <b id="gachaBank">0</b> 💎</p>
           <div class="odds-list">
-            <div class="odds-item">🔄 1 Spin Lagi — <b>30%</b></div>
-            <div class="odds-item">💎 1000 Koin — <b>20%</b></div>
-            <div class="odds-item">🎁 Item Random Toko — <b>20%</b></div>
-            <div class="odds-item">💎 2000 Koin — <b>15%</b></div>
-            <div class="odds-item">🌅 BG Nostalgia — <b>10%</b></div>
-            <div class="odds-item">☁️ Bentuk Awan — <b>5%</b></div>
+            <div class="odds-item">🔄 1 Spin Lagi — <b>35%</b></div>
+            <div class="odds-item">💎 1000 Koin — <b>23%</b></div>
+            <div class="odds-item">🎁 Item Toko — <b>22%</b></div>
+            <div class="odds-item">💎 2000 Koin — <b>16%</b></div>
+            <div class="odds-item">🌅 BG Nostalgia — <b>3%</b></div>
+            <div class="odds-item">☁️ Bentuk Awan — <b>1%</b></div>
           </div>
-          <div class="gacha-result" id="gachaResult">Tekan tombol di bawah untuk spin!</div>
-          <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (500 💎)</button>
+          <div class="gacha-result" id="gachaResult">
+            <span>Tekan tombol di bawah untuk spin!</span>
+          </div>
+          <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (1000 💎)</button>
         </div>
         <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI LARI</button>
       </div>
@@ -575,32 +601,32 @@ const toMenuBtn = document.getElementById("toMenuBtn");
 const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
 
-const GACHA_COST = 500;
+const GACHA_COST = 1000;
 
-// --- KATALOG TOKO & EKSKLUSIF GACHA ---
+// --- KATALOG TOKO (HARGA 4999–10000) & EKSKLUSIF GACHA ---
 const BG_SHOP = [
-  { id: "nebula",    name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,    bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
-  { id: "grid",      name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 450,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
-  { id: "sunset",    name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 700,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
-  { id: "aurora",    name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 950,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
-  { id: "frutiger",  name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 1250, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" },
+  { id: "nebula",    name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,     bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
+  { id: "grid",      name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 4999,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
+  { id: "sunset",    name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 6500,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
+  { id: "aurora",    name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 8200,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
+  { id: "frutiger",  name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 10000, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" },
   { id: "nostalgia", name: "Nostalgia",     desc: "Eksklusif Gacha • Senja hangat retro", price: 0, gachaOnly: true, bgTop: "#3b235a", bgMid: "#d97757", bgBot: "#fcd34d", line: "rgba(255,245,220,0.25)", floor: "#5c2d1f" }
 ];
 
 const SKIN_SHOP = [
-  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,   main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
-  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 420, main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
-  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 550, main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
-  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 750, main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
-  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 900, main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
+  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,     main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
+  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 4999,  main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
+  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 6200,  main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
+  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 7800,  main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
+  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 9500,  main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
 ];
 
 const SHAPE_SHOP = [
   { id: "arrow",   name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis",              buff: "Buff: +10% Kecepatan Lari",            price: 0 },
-  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",         buff: "Buff: Auto-Magnet +60px lebih luas",   price: 500 },
-  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",           buff: "Buff: +25% Bonus Skor & Berlian",      price: 625 },
-  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",                 buff: "Buff: Cooldown Dash -30% lebih cepat", price: 800 },
-  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",         buff: "Buff: Charge Void Blast +40%",         price: 1000 },
+  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",         buff: "Buff: Auto-Magnet +60px lebih luas",   price: 5200 },
+  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",           buff: "Buff: +25% Bonus Skor & Berlian",      price: 6800 },
+  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",                 buff: "Buff: Cooldown Dash -30% lebih cepat", price: 8500 },
+  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",         buff: "Buff: Charge Void Blast +40%",         price: 10000 },
   { id: "cloud",   name: "Awan",         icon: "☁️", desc: "Eksklusif Gacha • Melayang lembut", buff: "Buff: Gravitasi -25% + Trail & Kotak Putih", price: 0, gachaOnly: true }
 ];
 
@@ -809,6 +835,41 @@ function renderShop() {
 }
 
 // --- GACHA LOGIC ---
+function showGachaCard(text, equipFn) {
+  gachaResult.innerHTML = "";
+  const label = document.createElement("span");
+  label.textContent = text;
+  gachaResult.appendChild(label);
+
+  const actions = document.createElement("div");
+  actions.className = "gacha-actions";
+
+  if (typeof equipFn === "function") {
+    const equipBtn = document.createElement("button");
+    equipBtn.type = "button";
+    equipBtn.className = "g-act-btn equip";
+    equipBtn.textContent = "PAKAI";
+    equipBtn.onclick = () => {
+      equipFn();
+      saveMeta();
+      renderShop();
+      beep(620, 0.1, "triangle", 0.16, 140);
+      gachaResult.innerHTML = `<span>✅ ${text} (Sudah dipakai!)</span>`;
+    };
+    actions.appendChild(equipBtn);
+  }
+
+  const okBtn = document.createElement("button");
+  okBtn.type = "button";
+  okBtn.className = "g-act-btn ok";
+  okBtn.textContent = "OKEH";
+  okBtn.onclick = () => {
+    gachaResult.innerHTML = `<span>Tekan tombol di bawah untuk spin!</span>`;
+  };
+  actions.appendChild(okBtn);
+  gachaResult.appendChild(actions);
+}
+
 function grantRandomStoreItem() {
   const pool = [];
   BG_SHOP.filter(b => !b.gachaOnly && b.price > 0 && !ownedBgs.includes(b.id))
@@ -821,21 +882,29 @@ function grantRandomStoreItem() {
   if (!pool.length) {
     crystalBank += 1000;
     totalCrystals += 1000;
-    return "Semua item toko sudah dimiliki! Bonus +1000 💎";
+    return { text: "Semua item toko sudah dimiliki! Bonus +1000 💎", equipFn: null };
   }
 
   const picked = pool[Math.floor(Math.random() * pool.length)];
   if (picked.type === "bg") {
-    ownedBgs.push(picked.item.id);
-    selectedBg = picked.item.id;
-  } else if (picked.type === "skin") {
-    ownedSkins.push(picked.item.id);
-    selectedSkin = picked.item.id;
-  } else {
-    ownedShapes.push(picked.item.id);
-    selectedShape = picked.item.id;
+    if (!ownedBgs.includes(picked.item.id)) ownedBgs.push(picked.item.id);
+    return {
+      text: `🎁 Dapat Background Toko: ${picked.item.name}!`,
+      equipFn: () => { selectedBg = picked.item.id; }
+    };
   }
-  return `Dapat Item Toko: ${picked.item.name}!`;
+  if (picked.type === "skin") {
+    if (!ownedSkins.includes(picked.item.id)) ownedSkins.push(picked.item.id);
+    return {
+      text: `🎁 Dapat Skin Toko: ${picked.item.name}!`,
+      equipFn: () => { selectedSkin = picked.item.id; }
+    };
+  }
+  if (!ownedShapes.includes(picked.item.id)) ownedShapes.push(picked.item.id);
+  return {
+    text: `🎁 Dapat Bentuk Toko: ${picked.item.name}!`,
+    equipFn: () => { selectedShape = picked.item.id; }
+  };
 }
 
 function doGachaSpin() {
@@ -843,38 +912,41 @@ function doGachaSpin() {
   crystalBank -= GACHA_COST;
 
   const r = Math.random() * 100;
-  let msg = "";
 
-  if (r < 30) {
+  if (r < 35) {
+    // 35% -> 1 spin lagi
     crystalBank += GACHA_COST;
-    msg = "🔄 1 SPIN LAGI! (Biaya 500 💎 dikembalikan)";
     beep(660, 0.12, "triangle", 0.16, 180);
-  } else if (r < 50) {
+    showGachaCard("🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)", null);
+  } else if (r < 58) {
+    // 23% -> 1000 koin
     crystalBank += 1000;
     totalCrystals += 1000;
-    msg = "💎 Dapat 1000 Koin Berlian!";
     beep(780, 0.14, "sine", 0.18, 220);
-  } else if (r < 70) {
-    msg = "🎁 " + grantRandomStoreItem();
+    showGachaCard("💎 Dapat 1000 Koin Berlian!", null);
+  } else if (r < 80) {
+    // 22% -> item random toko
+    const res = grantRandomStoreItem();
     beep(840, 0.16, "triangle", 0.18, 260);
-  } else if (r < 85) {
+    showGachaCard(res.text, res.equipFn);
+  } else if (r < 96) {
+    // 16% -> 2000 koin
     crystalBank += 2000;
     totalCrystals += 2000;
-    msg = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
     beep(940, 0.18, "sine", 0.2, 320);
-  } else if (r < 95) {
+    showGachaCard("💎 JACKPOT! Dapat 2000 Koin Berlian!", null);
+  } else if (r < 99) {
+    // 3% -> background nostalgia (lebih langka, gacha only)
     if (!ownedBgs.includes("nostalgia")) ownedBgs.push("nostalgia");
-    selectedBg = "nostalgia";
-    msg = "🌅 EKSKLUSIF! Background Nostalgia terbuka!";
     beep(880, 0.2, "triangle", 0.2, 300);
+    showGachaCard("🌅 LANGKA! Background Nostalgia terbuka!", () => { selectedBg = "nostalgia"; });
   } else {
+    // 1% -> bentuk awan (sangat langka, gacha only)
     if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
-    selectedShape = "cloud";
-    msg = "☁️ ULTRA RARE! Bentuk Awan terbuka!";
     beep(1046, 0.24, "sine", 0.22, 380);
+    showGachaCard("☁️ SANGAT LANGKA! Bentuk Awan terbuka!", () => { selectedShape = "cloud"; });
   }
 
-  gachaResult.textContent = msg;
   saveMeta();
   renderShop();
   renderProgress();
@@ -1684,7 +1756,7 @@ resetProgBtn.addEventListener("click", () => {
   ownedBgs = ["nebula"]; ownedSkins = ["cyan"]; ownedShapes = ["arrow"];
   selectedBg = "nebula"; selectedSkin = "cyan"; selectedShape = "arrow";
   historyLog = [];
-  gachaResult.textContent = "Tekan tombol di bawah untuk spin!";
+  gachaResult.innerHTML = "<span>Tekan tombol di bawah untuk spin!</span>";
   saveMeta(); renderShop(); renderProgress(); syncHud();
   alert("Data progres berhasil direset!");
 });

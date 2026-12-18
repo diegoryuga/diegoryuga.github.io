@@ -24,8 +24,18 @@ body {
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d);
+  transition: background 0.35s ease;
+}
+#bgLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 header {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -34,14 +44,15 @@ header {
   gap: 8px;
 }
 .stat {
-  background: #ffffff12;
-  border: 1px solid #a94cff66;
+  background: #09031488;
+  backdrop-filter: blur(4px);
+  border: 1px solid #ffffff44;
   border-radius: 12px;
   padding: 8px 10px;
   min-width: 72px;
 }
 .stat small {
-  color: #c99aff;
+  color: #e9d5ff;
   display: block;
   margin-bottom: 4px;
   font-size: 10px;
@@ -50,8 +61,8 @@ header {
   font-size: 19px;
 }
 .audio-btn {
-  border: 1px solid #a94cff88;
-  background: #1b0930;
+  border: 1px solid #ffffff55;
+  background: #09031499;
   color: #fff;
   border-radius: 12px;
   width: 44px;
@@ -67,6 +78,7 @@ header {
 #arena {
   position: absolute;
   inset: 96px 0 0;
+  z-index: 2;
   overflow: hidden;
 }
 .star {
@@ -75,7 +87,7 @@ header {
   background: transparent;
   font-size: 38px;
   cursor: pointer;
-  filter: drop-shadow(0 0 12px #e5aaff);
+  filter: drop-shadow(0 0 12px #ffffffaa);
   animation: pop .25s ease-out;
   touch-action: manipulation;
 }
@@ -92,31 +104,33 @@ header {
   justify-content: center;
   background: #080014d9;
   text-align: center;
-  padding: 25px;
+  padding: 20px;
 }
 .overlay.hidden {
   display: none;
 }
 .panel {
   width: 100%;
-  max-width: 360px;
-  padding: 26px 20px;
+  max-width: 375px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 22px 18px;
   background: #1b0930;
   border: 1px solid #b45cff;
   border-radius: 22px;
   box-shadow: 0 0 35px #8e29ff55;
 }
 h1 {
-  font-size: 32px;
+  font-size: 28px;
   color: #d9a4ff;
   text-shadow: 0 0 18px #a52cff;
   margin-bottom: 10px;
 }
 p {
   color: #d7c3eb;
-  line-height: 1.6;
-  margin-bottom: 16px;
-  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  font-size: 13px;
 }
 .name-input {
   width: 100%;
@@ -152,6 +166,83 @@ p {
   font-weight: bold;
   cursor: pointer;
 }
+.menu-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.nav-btn {
+  border: 1px solid #a94cff66;
+  background: #110521;
+  color: #e9d5ff;
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nav-btn.active {
+  background: linear-gradient(90deg, #8d25ff, #c04cff);
+  color: #fff;
+  border-color: #f0abfc;
+}
+.shop-list {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+.bg-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #110521;
+  border: 1px solid #a94cff55;
+}
+.bg-item.active {
+  border-color: #67e8f9;
+  background: #1b0b33;
+}
+.bg-info strong {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+}
+.bg-info small {
+  display: block;
+  font-size: 11px;
+  color: #cbb2e6;
+  margin-top: 2px;
+}
+.bg-action {
+  border: none;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #8d25ff, #d04cff);
+  color: #fff;
+}
+.bg-action.equipped {
+  background: #164e63;
+  color: #a5f3fc;
+}
+.bg-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.shop-msg {
+  min-height: 18px;
+  font-size: 12px;
+  color: #fde047;
+  margin-bottom: 10px;
+}
 button.start {
   width: 100%;
   border: none;
@@ -164,12 +255,17 @@ button.start {
   cursor: pointer;
   box-shadow: 0 0 20px #a52cff88;
 }
+.hidden-section {
+  display: none;
+}
 #hint {
   position: absolute;
   bottom: 22px;
+  z-index: 2;
   width: 100%;
   text-align: center;
-  color: #b99bd6;
+  color: #ffffff;
+  text-shadow: 0 1px 6px #000000aa;
   font-size: 13px;
   pointer-events: none;
 }
@@ -177,6 +273,7 @@ button.start {
 </head>
 <body>
 <div id="game">
+  <div id="bgLayer"></div>
 
   <header>
     <div class="stat">
@@ -199,7 +296,7 @@ button.start {
   </header>
 
   <div id="arena"></div>
-  <div id="hint">TAP BINTANG UNTUK SKOR & +10 KOIN ⭐</div>
+  <div id="hint">TAP BINTANG UNTUK SKOR & +45 KOIN ⭐</div>
 
   <!-- LAYAR AKUN -->
   <div class="overlay" id="accountScreen">
@@ -211,19 +308,35 @@ button.start {
     </div>
   </div>
 
-  <!-- MENU UTAMA / GAME OVER -->
+  <!-- MENU UTAMA / TOKO BACKGROUND / GAME OVER -->
   <div class="overlay hidden" id="menu">
     <div class="panel">
       <div class="account-row">
         <span id="pilotLabel">AKUN: -</span>
         <button class="switch-btn" id="switchBtn" type="button">GANTI AKUN</button>
       </div>
-      <h1 id="title">⭐ STAR CATCHER</h1>
-      <p id="description">
-        Tangkap bintang sebanyak mungkin dalam 30 detik!<br>
-        Tiap 1 bintang = +1 skor & +10 koin.
-      </p>
-      <button class="start" id="startBtn" onclick="startGame()">MULAI MAIN</button>
+
+      <div class="menu-nav">
+        <button class="nav-btn active" id="tabMainBtn" type="button">MENU MAIN</button>
+        <button class="nav-btn" id="tabShopBtn" type="button">TOKO BG</button>
+      </div>
+
+      <div id="sectionMain">
+        <h1 id="title">⭐ STAR CATCHER</h1>
+        <p id="description">
+          Tangkap bintang sebanyak mungkin dalam 30 detik!<br>
+          Tiap 1 bintang = +1 skor & +45 koin.
+        </p>
+        <button class="start" id="startBtn" onclick="startGame()">MULAI MAIN</button>
+      </div>
+
+      <div id="sectionShop" class="hidden-section">
+        <h1>🖼️ TOKO BG</h1>
+        <p>Koin kamu: <b id="shopCoins">0</b> • Pilih atau beli background.</p>
+        <div class="shop-list" id="shopList"></div>
+        <div class="shop-msg" id="shopMsg"></div>
+        <button class="start" onclick="startGame()">MULAI MAIN</button>
+      </div>
     </div>
   </div>
 
@@ -232,13 +345,80 @@ button.start {
 <script>
 // Opsional: isi databaseURL Firebase Realtime Database jika ingin simpan ke cloud
 const FIREBASE_DB_URL = "";
+const COIN_PER_STAR = 45;
 
+const BG_THEMES = [
+  {
+    id: "langit",
+    name: "☁️ Langit",
+    desc: "Langit biru cerah dengan awan lembut",
+    price: 250,
+    style: "linear-gradient(180deg, #0284c7, #38bdf8 55%, #bae6fd)",
+    decorHtml: `
+      <div style="position:absolute;top:18%;left:12%;font-size:56px;opacity:.45">☁️</div>
+      <div style="position:absolute;top:36%;right:14%;font-size:68px;opacity:.35">☁️</div>
+      <div style="position:absolute;bottom:18%;left:22%;font-size:50px;opacity:.35">☁️</div>
+    `
+  },
+  {
+    id: "perumahan",
+    name: "🏡 Perumahan",
+    desc: "Suasana sore di kompleks perumahan",
+    price: 750,
+    style: "linear-gradient(180deg, #312e81, #9d174d 55%, #f59e0b 82%, #1e1b4b 82%, #0f172a 100%)",
+    decorHtml: `
+      <div style="position:absolute;bottom:18%;left:6%;right:6%;display:flex;justify-content:space-around;align-items:flex-end;font-size:44px;opacity:.75">
+        <span>🏠</span>
+        <span>🏡</span>
+        <span>🏠</span>
+      </div>
+      <div style="position:absolute;bottom:10%;left:0;right:0;height:28px;background:#1e293b;border-top:2px dashed #facc1588"></div>
+    `
+  },
+  {
+    id: "luar_angkasa",
+    name: "🌌 Luar Angkasa",
+    desc: "Galaksi gelap, bintang & pendar nebula",
+    price: 1250,
+    style: "radial-gradient(circle at 70% 25%, #4c1d95aa, transparent 45%), radial-gradient(circle at 20% 75%, #0e749088, transparent 50%), linear-gradient(180deg, #050212, #0d0726 65%, #04020a)",
+    decorHtml: `
+      <div style="position:absolute;top:16%;left:18%;font-size:18px;opacity:.7">✦</div>
+      <div style="position:absolute;top:28%;right:20%;font-size:14px;opacity:.6">✧</div>
+      <div style="position:absolute;top:52%;left:12%;font-size:22px;opacity:.5">✦</div>
+      <div style="position:absolute;top:64%;right:16%;font-size:16px;opacity:.65">✧</div>
+      <div style="position:absolute;bottom:22%;left:45%;font-size:28px;opacity:.3">🪐</div>
+    `
+  },
+  {
+    id: "dreamcore",
+    name: "🌸 Dreamcore",
+    desc: "Nuansa pastel ungu-pink & suasana mimpi",
+    price: 2000,
+    style: "radial-gradient(circle at 30% 25%, #f9a8d488, transparent 48%), radial-gradient(circle at 80% 70%, #93c5fd88, transparent 52%), linear-gradient(180deg, #c4b5fd, #fbcfe8 58%, #e0e7ff)",
+    decorHtml: `
+      <div style="position:absolute;top:20%;right:16%;font-size:44px;opacity:.45">🌙</div>
+      <div style="position:absolute;top:42%;left:14%;font-size:26px;opacity:.55">🫧</div>
+      <div style="position:absolute;bottom:24%;right:22%;font-size:28px;opacity:.5">🫧</div>
+      <div style="position:absolute;bottom:14%;left:35%;font-size:22px;opacity:.6">✨</div>
+    `
+  }
+];
+
+const gameEl = document.getElementById("game");
+const bgLayer = document.getElementById("bgLayer");
 const arena = document.getElementById("arena");
 const accountScreen = document.getElementById("accountScreen");
 const nameInput = document.getElementById("nameInput");
 const accountBtn = document.getElementById("accountBtn");
 const switchBtn = document.getElementById("switchBtn");
 const pilotLabel = document.getElementById("pilotLabel");
+const tabMainBtn = document.getElementById("tabMainBtn");
+const tabShopBtn = document.getElementById("tabShopBtn");
+const sectionMain = document.getElementById("sectionMain");
+const sectionShop = document.getElementById("sectionShop");
+const shopCoins = document.getElementById("shopCoins");
+const shopList = document.getElementById("shopList");
+const shopMsg = document.getElementById("shopMsg");
 const audioBtn = document.getElementById("audioBtn");
 const menu = document.getElementById("menu");
 const scoreText = document.getElementById("score");
@@ -363,7 +543,7 @@ audioBtn.addEventListener("click", () => {
 });
 syncAudioButton();
 
-// --- ACCOUNT & STORAGE ---
+// --- ACCOUNT, SHOP & STORAGE ---
 let activeName = localStorage.getItem("starAccountName") || "";
 let activeSlug = localStorage.getItem("starAccountSlug") || "";
 
@@ -375,6 +555,8 @@ let timer;
 let spawnTimer;
 let best = 0;
 let coins = 0;
+let ownedBgs = [];
+let activeBg = null;
 
 function slugify(name) {
   return String(name || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "player";
@@ -384,9 +566,102 @@ function keyFor(field) {
   return `star_${activeSlug}_${field}`;
 }
 
+function applyDefaultVoidStyle() {
+  activeBg = null;
+  gameEl.style.background = "radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d)";
+  bgLayer.innerHTML = "";
+}
+
+function applyBackground(bgId) {
+  const theme = BG_THEMES.find(b => b.id === bgId);
+  if (!theme) {
+    applyDefaultVoidStyle();
+    return;
+  }
+  activeBg = theme.id;
+  gameEl.style.background = theme.style;
+  bgLayer.innerHTML = theme.decorHtml;
+}
+
+function renderShop() {
+  shopCoins.textContent = coins;
+  shopList.innerHTML = "";
+  BG_THEMES.forEach(item => {
+    const isOwned = ownedBgs.includes(item.id);
+    const isEquipped = activeBg === item.id;
+    const row = document.createElement("div");
+    row.className = "bg-item" + (isEquipped ? " active" : "");
+
+    const info = document.createElement("div");
+    info.className = "bg-info";
+    info.innerHTML = `<strong>${item.name}</strong><small>${item.desc}</small>`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bg-action" + (isEquipped ? " equipped" : "");
+    if (isEquipped) {
+      btn.textContent = "DIPAKAI";
+      btn.disabled = true;
+    } else if (isOwned) {
+      btn.textContent = "PAKAI";
+      btn.onclick = () => {
+        applyBackground(item.id);
+        saveUserData();
+        renderShop();
+        shopMsg.textContent = `Background ${item.name} dipasang!`;
+        playSfx("click");
+      };
+    } else {
+      btn.textContent = `BELI (${item.price})`;
+      btn.disabled = coins < item.price;
+      btn.onclick = () => {
+        if (coins < item.price) return;
+        coins -= item.price;
+        if (!ownedBgs.includes(item.id)) ownedBgs.push(item.id);
+        applyBackground(item.id);
+        coinsText.textContent = coins;
+        saveUserData();
+        renderShop();
+        shopMsg.textContent = `Berhasil membeli ${item.name}!`;
+        playSfx("start");
+      };
+    }
+
+    row.appendChild(info);
+    row.appendChild(btn);
+    shopList.appendChild(row);
+  });
+}
+
+function openMenuTab(tab) {
+  const isMain = tab === "main";
+  tabMainBtn.classList.toggle("active", isMain);
+  tabShopBtn.classList.toggle("active", !isMain);
+  sectionMain.classList.toggle("hidden-section", !isMain);
+  sectionShop.classList.toggle("hidden-section", isMain);
+  shopMsg.textContent = "";
+  if (!isMain) renderShop();
+  playSfx("click");
+}
+
+tabMainBtn.addEventListener("click", () => openMenuTab("main"));
+tabShopBtn.addEventListener("click", () => openMenuTab("shop"));
+
 function loadUserData() {
   best = Number(localStorage.getItem(keyFor("best")) || 0);
   coins = Number(localStorage.getItem(keyFor("coins")) || 0);
+  try {
+    const parsed = JSON.parse(localStorage.getItem(keyFor("ownedBgs")) || "[]");
+    ownedBgs = Array.isArray(parsed) ? parsed.filter(id => BG_THEMES.some(b => b.id === id)) : [];
+  } catch (_) {
+    ownedBgs = [];
+  }
+  const savedBg = localStorage.getItem(keyFor("activeBg"));
+  if (savedBg && ownedBgs.includes(savedBg)) {
+    applyBackground(savedBg);
+  } else {
+    applyDefaultVoidStyle();
+  }
   bestText.textContent = best;
   coinsText.textContent = coins;
   pilotLabel.textContent = `AKUN: ${activeName.toUpperCase()}`;
@@ -397,10 +672,16 @@ function loadUserData() {
       if (!remote) return;
       best = Math.max(best, Number(remote.best) || 0);
       coins = Math.max(coins, Number(remote.coins) || 0);
-      localStorage.setItem(keyFor("best"), best);
-      localStorage.setItem(keyFor("coins"), coins);
+      if (Array.isArray(remote.ownedBgs)) {
+        ownedBgs = Array.from(new Set([...ownedBgs, ...remote.ownedBgs.filter(id => BG_THEMES.some(b => b.id === id))]));
+      }
+      if (remote.activeBg && ownedBgs.includes(remote.activeBg)) {
+        applyBackground(remote.activeBg);
+      }
+      saveUserData();
       bestText.textContent = best;
       coinsText.textContent = coins;
+      renderShop();
     }).catch(() => {});
   }
 }
@@ -409,12 +690,25 @@ function saveUserData() {
   if (!activeSlug) return;
   localStorage.setItem(keyFor("best"), best);
   localStorage.setItem(keyFor("coins"), coins);
+  localStorage.setItem(keyFor("ownedBgs"), JSON.stringify(ownedBgs));
+  if (activeBg) {
+    localStorage.setItem(keyFor("activeBg"), activeBg);
+  } else {
+    localStorage.removeItem(keyFor("activeBg"));
+  }
   if (FIREBASE_DB_URL) {
     const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/starCatcher/${encodeURIComponent(activeSlug)}.json`;
     fetch(url, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: activeName, best, coins, updatedAt: Date.now() })
+      body: JSON.stringify({
+        name: activeName,
+        best,
+        coins,
+        ownedBgs,
+        activeBg,
+        updatedAt: Date.now()
+      })
     }).catch(() => {});
   }
 }
@@ -432,6 +726,7 @@ function loginWithName() {
   loadUserData();
   accountScreen.classList.add("hidden");
   menu.classList.remove("hidden");
+  openMenuTab("main");
   playSfx("click");
 }
 
@@ -474,7 +769,7 @@ function spawnStar() {
   star.onclick = function() {
     if (!playing) return;
     score += 1;
-    coins += 10;
+    coins += COIN_PER_STAR;
     combo += 1;
     scoreText.textContent = score;
     coinsText.textContent = coins;
@@ -539,6 +834,7 @@ function endGame() {
   }
   saveUserData();
 
+  openMenuTab("main");
   document.getElementById("title").textContent = "🎉 GAME OVER!";
   document.getElementById("description").innerHTML =
     "Skor kamu: <b>" + score + "</b> • Total koin: <b>" + coins + "</b><br>" +

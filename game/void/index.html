@@ -324,7 +324,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 13px;
   font-weight: bold;
   color: #fde047;
@@ -332,28 +332,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   border-radius: 10px;
   padding: 10px 8px;
   margin: 8px 0 10px;
-}
-.gacha-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 2px;
-}
-.g-act-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.g-act-btn.equip {
-  background: linear-gradient(90deg, #059669, #06b6d4);
-  color: #fff;
-}
-.g-act-btn.ok {
-  background: #334155;
-  color: #f8fafc;
 }
 .odds-list {
   display: grid;
@@ -431,6 +409,92 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   font-weight: bold;
   cursor: pointer;
   margin-bottom: 6px;
+}
+
+/* POPUP ITEM GACHA ALA FOTO */
+.reward-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 2, 12, 0.78);
+  padding: 18px;
+}
+.reward-modal.hidden { display: none; }
+.reward-card {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 26px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.reward-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cue-tag {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1e1b4b;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.reward-visual {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  border: 2px solid #cbd5e1;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  background: #f8fafc;
+}
+.reward-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.reward-sub {
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.reward-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.reward-use-btn {
+  flex: 1;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.reward-ok-btn {
+  flex: 1;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
 }
 </style>
 </head>
@@ -534,9 +598,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
             <div class="odds-item">🌅 BG Nostalgia — <b>3%</b></div>
             <div class="odds-item">☁️ Bentuk Awan — <b>1%</b></div>
           </div>
-          <div class="gacha-result" id="gachaResult">
-            <span>Tekan tombol di bawah untuk spin!</span>
-          </div>
+          <div class="gacha-result" id="gachaResult">Tekan tombol di bawah untuk spin!</div>
           <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (1000 💎)</button>
         </div>
         <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI LARI</button>
@@ -550,6 +612,27 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <div class="list-box" id="histList"></div>
         <button class="btn-danger" id="resetProgBtn" type="button">🗑️ RESET DATA PROGRES</button>
         <button class="btn-primary" id="progStartBtn" type="button">MULAI LARI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP HADIAH ITEM GACHA -->
+  <div class="reward-modal hidden" id="rewardModal">
+    <div class="reward-card">
+      <div class="reward-item-row">
+        <span class="cue-tag">ITEM&gt;</span>
+        <div class="reward-visual" id="rewardVisual">🎁</div>
+      </div>
+      <div class="reward-title" id="rewardTitle">DAPET ITEM!</div>
+      <div class="reward-sub" id="rewardSub">Item masuk ke koleksi kamu.</div>
+
+      <div class="reward-btn-row">
+        <span class="cue-tag">Pakai&gt;</span>
+        <button class="reward-use-btn" id="rewardUseBtn" type="button">PAKAI SEKARANG</button>
+      </div>
+      <div class="reward-btn-row">
+        <span class="cue-tag">Okeh&gt;</span>
+        <button class="reward-ok-btn" id="rewardOkBtn" type="button">OKEH</button>
       </div>
     </div>
   </div>
@@ -600,6 +683,13 @@ const restartBtn = document.getElementById("restartBtn");
 const toMenuBtn = document.getElementById("toMenuBtn");
 const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
+
+const rewardModal = document.getElementById("rewardModal");
+const rewardVisual = document.getElementById("rewardVisual");
+const rewardTitle = document.getElementById("rewardTitle");
+const rewardSub = document.getElementById("rewardSub");
+const rewardUseBtn = document.getElementById("rewardUseBtn");
+const rewardOkBtn = document.getElementById("rewardOkBtn");
 
 const GACHA_COST = 1000;
 
@@ -834,41 +924,35 @@ function renderShop() {
   });
 }
 
-// --- GACHA LOGIC ---
-function showGachaCard(text, equipFn) {
-  gachaResult.innerHTML = "";
-  const label = document.createElement("span");
-  label.textContent = text;
-  gachaResult.appendChild(label);
+// --- GACHA POPUP & LOGIC ---
+let pendingEquipAction = null;
 
-  const actions = document.createElement("div");
-  actions.className = "gacha-actions";
-
-  if (typeof equipFn === "function") {
-    const equipBtn = document.createElement("button");
-    equipBtn.type = "button";
-    equipBtn.className = "g-act-btn equip";
-    equipBtn.textContent = "PAKAI";
-    equipBtn.onclick = () => {
-      equipFn();
-      saveMeta();
-      renderShop();
-      beep(620, 0.1, "triangle", 0.16, 140);
-      gachaResult.innerHTML = `<span>✅ ${text} (Sudah dipakai!)</span>`;
-    };
-    actions.appendChild(equipBtn);
-  }
-
-  const okBtn = document.createElement("button");
-  okBtn.type = "button";
-  okBtn.className = "g-act-btn ok";
-  okBtn.textContent = "OKEH";
-  okBtn.onclick = () => {
-    gachaResult.innerHTML = `<span>Tekan tombol di bawah untuk spin!</span>`;
-  };
-  actions.appendChild(okBtn);
-  gachaResult.appendChild(actions);
+function openRewardModal({ visual, styleBg, title, sub, equipAction }) {
+  pendingEquipAction = typeof equipAction === "function" ? equipAction : null;
+  rewardVisual.textContent = visual;
+  rewardVisual.style.background = styleBg || "#f8fafc";
+  rewardTitle.textContent = title;
+  rewardSub.textContent = sub;
+  rewardUseBtn.style.display = pendingEquipAction ? "block" : "none";
+  rewardModal.classList.remove("hidden");
 }
+
+rewardUseBtn.addEventListener("click", () => {
+  if (pendingEquipAction) {
+    pendingEquipAction();
+    saveMeta();
+    renderShop();
+    beep(660, 0.1, "triangle", 0.16, 150);
+  }
+  pendingEquipAction = null;
+  rewardModal.classList.add("hidden");
+});
+
+rewardOkBtn.addEventListener("click", () => {
+  pendingEquipAction = null;
+  rewardModal.classList.add("hidden");
+  beep(500, 0.07, "sine", 0.12, 60);
+});
 
 function grantRandomStoreItem() {
   const pool = [];
@@ -882,28 +966,47 @@ function grantRandomStoreItem() {
   if (!pool.length) {
     crystalBank += 1000;
     totalCrystals += 1000;
-    return { text: "Semua item toko sudah dimiliki! Bonus +1000 💎", equipFn: null };
+    return {
+      summary: "Semua item toko sudah dimiliki! Bonus +1000 💎",
+      visual: "💎",
+      styleBg: "#fef9c3",
+      title: "BONUS +1000 BERLIAN",
+      sub: "Semua item reguler di toko sudah kamu miliki.",
+      equipAction: null
+    };
   }
 
   const picked = pool[Math.floor(Math.random() * pool.length)];
   if (picked.type === "bg") {
     if (!ownedBgs.includes(picked.item.id)) ownedBgs.push(picked.item.id);
     return {
-      text: `🎁 Dapat Background Toko: ${picked.item.name}!`,
-      equipFn: () => { selectedBg = picked.item.id; }
+      summary: `Dapat Background Toko: ${picked.item.name}`,
+      visual: "🌄",
+      styleBg: `linear-gradient(180deg,${picked.item.bgTop},${picked.item.bgMid},${picked.item.bgBot})`,
+      title: `DAPET BG: ${picked.item.name.toUpperCase()}!`,
+      sub: picked.item.desc,
+      equipAction: () => { selectedBg = picked.item.id; }
     };
   }
   if (picked.type === "skin") {
     if (!ownedSkins.includes(picked.item.id)) ownedSkins.push(picked.item.id);
     return {
-      text: `🎁 Dapat Skin Toko: ${picked.item.name}!`,
-      equipFn: () => { selectedSkin = picked.item.id; }
+      summary: `Dapat Skin Toko: ${picked.item.name}`,
+      visual: "🎨",
+      styleBg: picked.item.main,
+      title: `DAPET SKIN: ${picked.item.name.toUpperCase()}!`,
+      sub: picked.item.desc,
+      equipAction: () => { selectedSkin = picked.item.id; }
     };
   }
   if (!ownedShapes.includes(picked.item.id)) ownedShapes.push(picked.item.id);
   return {
-    text: `🎁 Dapat Bentuk Toko: ${picked.item.name}!`,
-    equipFn: () => { selectedShape = picked.item.id; }
+    summary: `Dapat Bentuk Toko: ${picked.item.name}`,
+    visual: picked.item.icon,
+    styleBg: "#ede9fe",
+    title: `DAPET BENTUK: ${picked.item.name.toUpperCase()}!`,
+    sub: `${picked.item.desc} • ${picked.item.buff}`,
+    equipAction: () => { selectedShape = picked.item.id; }
   };
 }
 
@@ -914,37 +1017,67 @@ function doGachaSpin() {
   const r = Math.random() * 100;
 
   if (r < 35) {
-    // 35% -> 1 spin lagi
     crystalBank += GACHA_COST;
+    gachaResult.textContent = "🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)";
     beep(660, 0.12, "triangle", 0.16, 180);
-    showGachaCard("🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)", null);
+    openRewardModal({
+      visual: "🔄",
+      styleBg: "#e0e7ff",
+      title: "1 SPIN LAGI!",
+      sub: "Biaya 1000 💎 dikembalikan ke bank kamu.",
+      equipAction: null
+    });
   } else if (r < 58) {
-    // 23% -> 1000 koin
     crystalBank += 1000;
     totalCrystals += 1000;
+    gachaResult.textContent = "💎 Dapat 1000 Koin Berlian!";
     beep(780, 0.14, "sine", 0.18, 220);
-    showGachaCard("💎 Dapat 1000 Koin Berlian!", null);
+    openRewardModal({
+      visual: "💎",
+      styleBg: "#cffafe",
+      title: "DAPET 1000 BERLIAN!",
+      sub: "Saldo berlian kamu bertambah +1000 💎.",
+      equipAction: null
+    });
   } else if (r < 80) {
-    // 22% -> item random toko
     const res = grantRandomStoreItem();
+    gachaResult.textContent = `🎁 ${res.summary}!`;
     beep(840, 0.16, "triangle", 0.18, 260);
-    showGachaCard(res.text, res.equipFn);
+    openRewardModal(res);
   } else if (r < 96) {
-    // 16% -> 2000 koin
     crystalBank += 2000;
     totalCrystals += 2000;
+    gachaResult.textContent = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
     beep(940, 0.18, "sine", 0.2, 320);
-    showGachaCard("💎 JACKPOT! Dapat 2000 Koin Berlian!", null);
+    openRewardModal({
+      visual: "💎",
+      styleBg: "#fef08a",
+      title: "JACKPOT +2000 BERLIAN!",
+      sub: "Saldo berlian kamu bertambah +2000 💎.",
+      equipAction: null
+    });
   } else if (r < 99) {
-    // 3% -> background nostalgia (lebih langka, gacha only)
     if (!ownedBgs.includes("nostalgia")) ownedBgs.push("nostalgia");
+    gachaResult.textContent = "🌅 LANGKA! Background Nostalgia terbuka!";
     beep(880, 0.2, "triangle", 0.2, 300);
-    showGachaCard("🌅 LANGKA! Background Nostalgia terbuka!", () => { selectedBg = "nostalgia"; });
+    openRewardModal({
+      visual: "🌅",
+      styleBg: "linear-gradient(180deg,#3b235a,#d97757,#fcd34d)",
+      title: "DAPET BG NOSTALGIA!",
+      sub: "Background langka senja hangat retro.",
+      equipAction: () => { selectedBg = "nostalgia"; }
+    });
   } else {
-    // 1% -> bentuk awan (sangat langka, gacha only)
     if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
+    gachaResult.textContent = "☁️ SANGAT LANGKA! Bentuk Awan terbuka!";
     beep(1046, 0.24, "sine", 0.22, 380);
-    showGachaCard("☁️ SANGAT LANGKA! Bentuk Awan terbuka!", () => { selectedShape = "cloud"; });
+    openRewardModal({
+      visual: "☁️",
+      styleBg: "#f1f5f9",
+      title: "DAPET BENTUK AWAN!",
+      sub: "Gravitasi -25% + jejak & partikel putih.",
+      equipAction: () => { selectedShape = "cloud"; }
+    });
   }
 
   saveMeta();
@@ -1341,7 +1474,6 @@ function update(dt) {
   }
   if (player.y < 48) { player.y = 48; player.vy = Math.max(0, player.vy); }
 
-  // Trail / Jejak & Partikel Putih khusus Awan
   if (selectedShape === "cloud") {
     trail.push({
       kind: "circle",
@@ -1579,7 +1711,6 @@ function draw() {
   ctx.strokeStyle = sk.main; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, baseGroundY); ctx.lineTo(W, baseGroundY); ctx.stroke();
 
-  // Render Trail / Jejak
   for (const t of trail) {
     const ratio = Math.max(0, t.life / (t.maxLife || 0.22));
     if (selectedShape === "cloud") {
@@ -1756,7 +1887,7 @@ resetProgBtn.addEventListener("click", () => {
   ownedBgs = ["nebula"]; ownedSkins = ["cyan"]; ownedShapes = ["arrow"];
   selectedBg = "nebula"; selectedSkin = "cyan"; selectedShape = "arrow";
   historyLog = [];
-  gachaResult.innerHTML = "<span>Tekan tombol di bawah untuk spin!</span>";
+  gachaResult.textContent = "Tekan tombol di bawah untuk spin!";
   saveMeta(); renderShop(); renderProgress(); syncHud();
   alert("Data progres berhasil direset!");
 });

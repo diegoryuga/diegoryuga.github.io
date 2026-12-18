@@ -172,7 +172,7 @@ header {
 .overlay.hidden { display: none; }
 .card {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   max-height: 92dvh;
   overflow-y: auto;
   background: #140826;
@@ -186,17 +186,17 @@ h1 { font-size: 24px; color: #e9d5ff; margin-bottom: 6px; }
 p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 5px;
   margin-bottom: 12px;
 }
 .tab-btn {
-  padding: 8px 4px;
+  padding: 8px 2px;
   border-radius: 10px;
   border: 1px solid rgba(168, 85, 247, 0.4);
   background: #0b0416;
   color: #d8b4fe;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -297,6 +297,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 }
 .shop-info strong { display: block; font-size: 12px; color: #fff; }
 .shop-info small { display: block; font-size: 10px; color: #94a3b8; }
+.shop-info .buff-txt { display: block; font-size: 9px; color: #4ade80; margin-top: 2px; }
 .buy-btn {
   border: none;
   border-radius: 8px;
@@ -310,6 +311,40 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 }
 .buy-btn.used { background: #164e63; color: #a5f3fc; }
 .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.gacha-box {
+  background: #0b0416;
+  border: 1px solid #c084fc88;
+  border-radius: 14px;
+  padding: 14px 12px;
+  margin-bottom: 10px;
+}
+.gacha-result {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fde047;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 8px;
+  margin: 8px 0 10px;
+}
+.odds-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  font-size: 10px;
+  color: #cbd5e1;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.odds-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 7px;
+  padding: 5px 7px;
+}
 .list-box {
   display: grid;
   gap: 6px;
@@ -406,7 +441,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
     </div>
   </div>
 
-  <!-- MENU UTAMA / TOKO / PROGRES -->
+  <!-- MENU UTAMA / TOKO / GACHA / PROGRES -->
   <div class="overlay" id="menuOverlay">
     <div class="card">
       <h1 id="menuTitle">VOID RUNNER</h1>
@@ -415,6 +450,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
       <div class="tabs">
         <button class="tab-btn active" data-tab="play" type="button">MAIN</button>
         <button class="tab-btn" data-tab="shop" type="button">🛍️ TOKO</button>
+        <button class="tab-btn" data-tab="gacha" type="button">🎰 GACHA</button>
         <button class="tab-btn" data-tab="prog" type="button">🏅 PROGRES</button>
       </div>
 
@@ -461,6 +497,24 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <button class="btn-primary" id="shopStartBtn" type="button">MULAI LARI</button>
       </div>
 
+      <!-- TAB GACHA -->
+      <div class="tab-sec" id="tabGacha">
+        <div class="gacha-box">
+          <p>Bank Berlian kamu: <b id="gachaBank">0</b> 💎</p>
+          <div class="odds-list">
+            <div class="odds-item">🔄 1 Spin Lagi — <b>30%</b></div>
+            <div class="odds-item">💎 1000 Koin — <b>20%</b></div>
+            <div class="odds-item">🎁 Item Random Toko — <b>20%</b></div>
+            <div class="odds-item">💎 2000 Koin — <b>15%</b></div>
+            <div class="odds-item">🌅 BG Nostalgia — <b>10%</b></div>
+            <div class="odds-item">☁️ Bentuk Awan — <b>5%</b></div>
+          </div>
+          <div class="gacha-result" id="gachaResult">Tekan tombol di bawah untuk spin!</div>
+          <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (500 💎)</button>
+        </div>
+        <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI LARI</button>
+      </div>
+
       <!-- TAB PROGRES & RIWAYAT -->
       <div class="tab-sec" id="tabProg">
         <span class="opt-label">PENCAPAIAN</span>
@@ -501,6 +555,9 @@ const menuTitle = document.getElementById("menuTitle");
 const menuDesc = document.getElementById("menuDesc");
 const bankText = document.getElementById("bankText");
 const shopBank = document.getElementById("shopBank");
+const gachaBank = document.getElementById("gachaBank");
+const gachaResult = document.getElementById("gachaResult");
+const gachaSpinBtn = document.getElementById("gachaSpinBtn");
 const bgShopList = document.getElementById("bgShopList");
 const skinShopList = document.getElementById("skinShopList");
 const shapeShopList = document.getElementById("shapeShopList");
@@ -515,29 +572,33 @@ const restartBtn = document.getElementById("restartBtn");
 const btnBlast = document.getElementById("btnBlast");
 const resetProgBtn = document.getElementById("resetProgBtn");
 
-// --- KATALOG TOKO (SEMUA HARGA DI ATAS 399, BENTUK SESUAI PERMINTAAN) ---
+const GACHA_COST = 500;
+
+// --- KATALOG TOKO & EKSKLUSIF GACHA ---
 const BG_SHOP = [
-  { id: "nebula",  name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,    bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
-  { id: "grid",    name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 450,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
-  { id: "sunset",  name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 700,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
-  { id: "aurora",  name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 950,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
-  { id: "frutiger",name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 1250, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" }
+  { id: "nebula",    name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,    bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
+  { id: "grid",      name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 450,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
+  { id: "sunset",    name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 700,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
+  { id: "aurora",    name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 950,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
+  { id: "frutiger",  name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 1250, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" },
+  { id: "nostalgia", name: "Nostalgia",     desc: "Eksklusif Gacha • Senja hangat retro", price: 0, gachaOnly: true, bgTop: "#3b235a", bgMid: "#d97757", bgBot: "#fcd34d", line: "rgba(255,245,220,0.25)", floor: "#5c2d1f" }
 ];
 
 const SKIN_SHOP = [
-  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,    main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
-  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 420,  main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
-  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 550,  main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
-  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 750,  main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
-  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 900,  main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
+  { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,   main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
+  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 420, main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
+  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 550, main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
+  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 750, main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
+  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 900, main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
 ];
 
 const SHAPE_SHOP = [
-  { id: "arrow",   name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis cepat", price: 0 },
-  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",  price: 500 },
-  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",    price: 625 },
-  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",         price: 800 },
-  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",  price: 1000 }
+  { id: "arrow",   name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis",              buff: "Buff: +10% Kecepatan Lari",            price: 0 },
+  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",         buff: "Buff: Auto-Magnet +60px lebih luas",   price: 500 },
+  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",           buff: "Buff: +25% Bonus Skor & Berlian",      price: 625 },
+  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",                 buff: "Buff: Cooldown Dash -30% lebih cepat", price: 800 },
+  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",         buff: "Buff: Charge Void Blast +40%",         price: 1000 },
+  { id: "cloud",   name: "Awan",         icon: "☁️", desc: "Eksklusif Gacha • Melayang lembut", buff: "Buff: Gravitasi -25% + Trail & Kotak Putih", price: 0, gachaOnly: true }
 ];
 
 function randInt(min, max) {
@@ -587,8 +648,7 @@ function saveMeta() {
 }
 
 function applyTouchSize(sz) {
-  touchSize = sz;
-  localStorage.setItem("vrTouchSize", sz);
+  touchSize = sz; localStorage.setItem("vrTouchSize", sz);
   document.querySelectorAll(".t-btn").forEach(b => {
     b.classList.remove("sm", "lg");
     if (sz === "sm") b.classList.add("sm");
@@ -618,8 +678,7 @@ function beep(freq, dur, type = "sine", vol = 0.14, slide = 0, isBgm = false) {
   if (actx.state !== "running") return;
   const now = actx.currentTime;
   const osc = actx.createOscillator(), g = actx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, now);
+  osc.type = type; osc.frequency.setValueAtTime(freq, now);
   if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(55, freq + slide), now + dur);
   g.gain.setValueAtTime(0.001, now);
   g.gain.exponentialRampToValueAtTime(vol, now + 0.01);
@@ -653,10 +712,13 @@ sfxBtn.addEventListener("click", () => {
 function renderShop() {
   bankText.textContent = crystalBank;
   shopBank.textContent = crystalBank;
+  gachaBank.textContent = crystalBank;
+  gachaSpinBtn.disabled = crystalBank < GACHA_COST;
 
   bgShopList.innerHTML = "";
   BG_SHOP.forEach(item => {
     const owned = ownedBgs.includes(item.id), active = selectedBg === item.id;
+    if (item.gachaOnly && !owned) return;
     const row = document.createElement("div");
     row.className = "shop-item" + (active ? " active" : "");
     row.innerHTML = `
@@ -715,12 +777,13 @@ function renderShop() {
   shapeShopList.innerHTML = "";
   SHAPE_SHOP.forEach(item => {
     const owned = ownedShapes.includes(item.id), active = selectedShape === item.id;
+    if (item.gachaOnly && !owned) return;
     const row = document.createElement("div");
     row.className = "shop-item" + (active ? " active" : "");
     row.innerHTML = `
       <div class="shop-left">
         <div class="swatch">${item.icon}</div>
-        <div class="shop-info"><strong>${item.name}</strong><small>${item.desc}</small></div>
+        <div class="shop-info"><strong>${item.name}</strong><small>${item.desc}</small><span class="buff-txt">${item.buff}</span></div>
       </div>`;
     const btn = document.createElement("button");
     btn.type = "button";
@@ -742,12 +805,91 @@ function renderShop() {
   });
 }
 
+// --- GACHA LOGIC ---
+function grantRandomStoreItem() {
+  const pool = [];
+  BG_SHOP.filter(b => !b.gachaOnly && b.price > 0 && !ownedBgs.includes(b.id))
+    .forEach(b => pool.push({ type: "bg", item: b }));
+  SKIN_SHOP.filter(s => s.price > 0 && !ownedSkins.includes(s.id))
+    .forEach(s => pool.push({ type: "skin", item: s }));
+  SHAPE_SHOP.filter(sh => !sh.gachaOnly && sh.price > 0 && !ownedShapes.includes(sh.id))
+    .forEach(sh => pool.push({ type: "shape", item: sh }));
+
+  if (!pool.length) {
+    crystalBank += 1000;
+    totalCrystals += 1000;
+    return "Semua item toko sudah dimiliki! Bonus +1000 💎";
+  }
+
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  if (picked.type === "bg") {
+    ownedBgs.push(picked.item.id);
+    selectedBg = picked.item.id;
+  } else if (picked.type === "skin") {
+    ownedSkins.push(picked.item.id);
+    selectedSkin = picked.item.id;
+  } else {
+    ownedShapes.push(picked.item.id);
+    selectedShape = picked.item.id;
+  }
+  return `Dapat Item Toko: ${picked.item.name}!`;
+}
+
+function doGachaSpin() {
+  if (crystalBank < GACHA_COST) return;
+  crystalBank -= GACHA_COST;
+
+  const r = Math.random() * 100;
+  let msg = "";
+
+  if (r < 30) {
+    // 30% -> 1 spin lagi (refund biaya spin)
+    crystalBank += GACHA_COST;
+    msg = "🔄 1 SPIN LAGI! (Biaya 500 💎 dikembalikan)";
+    beep(660, 0.12, "triangle", 0.16, 180);
+  } else if (r < 50) {
+    // 20% -> 1000 koin
+    crystalBank += 1000;
+    totalCrystals += 1000;
+    msg = "💎 Dapat 1000 Koin Berlian!";
+    beep(780, 0.14, "sine", 0.18, 220);
+  } else if (r < 70) {
+    // 20% -> item random dari store
+    msg = "🎁 " + grantRandomStoreItem();
+    beep(840, 0.16, "triangle", 0.18, 260);
+  } else if (r < 85) {
+    // 15% -> 2000 koin
+    crystalBank += 2000;
+    totalCrystals += 2000;
+    msg = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
+    beep(940, 0.18, "sine", 0.2, 320);
+  } else if (r < 95) {
+    // 10% -> background nostalgia (gacha only)
+    if (!ownedBgs.includes("nostalgia")) ownedBgs.push("nostalgia");
+    selectedBg = "nostalgia";
+    msg = "🌅 EKSKLUSIF! Background Nostalgia terbuka!";
+    beep(880, 0.2, "triangle", 0.2, 300);
+  } else {
+    // 5% -> bentuk awan (gacha only)
+    if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
+    selectedShape = "cloud";
+    msg = "☁️ ULTRA RARE! Bentuk Awan terbuka!";
+    beep(1046, 0.24, "sine", 0.22, 380);
+  }
+
+  gachaResult.textContent = msg;
+  saveMeta();
+  renderShop();
+  renderProgress();
+  syncHud();
+}
+
 function renderProgress() {
   const achs = [
-    { name: "Pelari 500m",        ok: maxDistEver >= 500 },
-    { name: "Kolektor 250 Berlian",ok: totalCrystals >= 250 },
-    { name: "Skor Tembus 1000",   ok: bestScore >= 1000 },
-    { name: "Kolektor Toko (2+)", ok: (ownedBgs.length + ownedSkins.length + ownedShapes.length) >= 5 }
+    { name: "Pelari 500m",         ok: maxDistEver >= 500 },
+    { name: "Kolektor 250 Berlian", ok: totalCrystals >= 250 },
+    { name: "Skor Tembus 1000",    ok: bestScore >= 1000 },
+    { name: "Kolektor Toko (2+)",  ok: (ownedBgs.length + ownedSkins.length + ownedShapes.length) >= 5 }
   ];
   achList.innerHTML = achs.map(a => `
     <div class="row-item ${a.ok ? "done" : ""}">
@@ -800,9 +942,11 @@ let bgStarsFar = Array.from({ length: 30 }, () => ({ x: Math.random(), y: Math.r
 let bgStarsNear = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: 1.6 + Math.random() * 2, sp: 0.3 }));
 
 function getBaseSpeed() {
-  if (selectedMode === "hardcore") return 420;
-  if (selectedMode === "sprint") return 370;
-  return 340;
+  let base = 340;
+  if (selectedMode === "hardcore") base = 420;
+  else if (selectedMode === "sprint") base = 370;
+  if (selectedShape === "arrow") base *= 1.1; // Buff Panah Cyber: +10% kecepatan
+  return base;
 }
 
 function resetRun() {
@@ -831,6 +975,9 @@ function syncHud() {
   hudCrystal.textContent = crystals;
   hudBest.textContent = bestScore;
   bankText.textContent = crystalBank;
+  shopBank.textContent = crystalBank;
+  gachaBank.textContent = crystalBank;
+  gachaSpinBtn.disabled = crystalBank < GACHA_COST;
 
   const tags = [];
   if (selectedMode === "hardcore") tags.push(`<span class="tag hc">☠ HARDCORE</span>`);
@@ -867,11 +1014,12 @@ function spawnBurst(x, y, color, count = 12) {
 function doJump() {
   if (state !== "playing" || player.jumpsLeft <= 0) return;
   player.sliding = false; player.h = 38; player.slamming = false;
-  const mult = player.lowGTimer > 0 ? 1.18 : 1;
+  const mult = (player.lowGTimer > 0 ? 1.18 : 1) * (selectedShape === "cloud" ? 1.06 : 1);
   player.vy = (player.jumpsLeft === 2 ? -560 : -500) * mult;
   player.grounded = false; player.jumpsLeft--;
   const sk = SKIN_SHOP.find(s => s.id === selectedSkin) || SKIN_SHOP[0];
-  spawnBurst(player.x + player.w / 2, player.y + player.h, sk.trail, 7);
+  const burstColor = selectedShape === "cloud" ? "#ffffff" : sk.trail;
+  spawnBurst(player.x + player.w / 2, player.y + player.h, burstColor, selectedShape === "cloud" ? 12 : 7);
   beep(player.jumpsLeft === 1 ? 460 : 620, 0.09, "sine", 0.15, 160);
 }
 
@@ -889,10 +1037,12 @@ function doSlideOrSlam() {
 
 function doDash() {
   if (state !== "playing" || player.dashCooldown > 0 || player.dashTimer > 0) return;
-  player.dashTimer = 0.18; player.dashCooldown = 1.1;
+  player.dashTimer = 0.18;
+  player.dashCooldown = selectedShape === "ship" ? 0.77 : 1.1; // Buff Pesawat Jet: -30% cooldown
   player.invulnTimer = Math.max(player.invulnTimer, 0.22);
   player.vy = 0;
-  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, "#67e8f9", 10);
+  const dashColor = selectedShape === "cloud" ? "#ffffff" : "#67e8f9";
+  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, dashColor, 10);
   beep(820, 0.09, "sawtooth", 0.13, 240);
 }
 
@@ -998,7 +1148,6 @@ function spawnPattern() {
     items.push({ kind: "crystal", x: xStart + i * 34, y: baseGroundY - 72 - Math.sin(i * 0.8) * 24, r: 10 });
   }
 
-  // Batu Ruby (kebal 5 detik) & Batu Emerald (+100-200 koin/berlian)
   if (Math.random() < 0.22) {
     items.push({ kind: "ruby", x: xStart + 150, y: baseGroundY - 105, r: 14 });
   }
@@ -1063,12 +1212,13 @@ function update(dt) {
   if (speed > 540 && Math.random() < 0.008) lightningTimer = 0.14;
 
   const moveStep = speed * dt;
+  const shapeBonusMult = selectedShape === "diamond" ? 1.25 : 1; // Buff Berlian Void: +25% skor & koin
   distancePx += moveStep;
-  score += moveStep * 0.05 * (1 + Math.floor(combo / 3) * 0.25);
+  score += moveStep * 0.05 * (1 + Math.floor(combo / 3) * 0.25) * shapeBonusMult;
 
   const meters = Math.floor(distancePx / 18);
   if (meters >= nextCheckpoint) {
-    score += 100; checkpointBannerTimer = 1.6; nextCheckpoint += 500;
+    score += 100 * shapeBonusMult; checkpointBannerTimer = 1.6; nextCheckpoint += 500;
     beep(880, 0.14, "sine", 0.18, 220);
   }
 
@@ -1080,7 +1230,7 @@ function update(dt) {
     }
   }
 
-  const gravMult = player.lowGTimer > 0 ? 0.58 : 1;
+  const gravMult = (player.lowGTimer > 0 ? 0.58 : 1) * (selectedShape === "cloud" ? 0.75 : 1); // Buff Awan: gravitasi -25%
   if (player.dashTimer <= 0) {
     player.vy += 1480 * gravMult * dt;
     player.y += player.vy * dt;
@@ -1108,7 +1258,49 @@ function update(dt) {
   }
   if (player.y < 48) { player.y = 48; player.vy = Math.max(0, player.vy); }
 
-  trail.push({ x: player.x + player.w * 0.35, y: player.y + player.h * 0.5, life: 0.22 });
+  // Trail / Jejak & Partikel Putih khusus Awan
+  if (selectedShape === "cloud") {
+    trail.push({
+      kind: "circle",
+      x: player.x + player.w * 0.3,
+      y: player.y + player.h * 0.5 + (Math.random() - 0.5) * 10,
+      r: 8 + Math.random() * 5,
+      life: 0.32,
+      maxLife: 0.32
+    });
+    if (Math.random() < 0.45) {
+      trail.push({
+        kind: "box",
+        x: player.x + player.w * 0.5,
+        y: player.y + player.h * 0.5,
+        w: player.w * 0.7,
+        h: player.h * 0.7,
+        life: 0.28,
+        maxLife: 0.28
+      });
+    }
+    if (Math.random() < 0.55) {
+      particles.push({
+        x: player.x + Math.random() * player.w * 0.6,
+        y: player.y + Math.random() * player.h,
+        vx: -45 - Math.random() * 55,
+        vy: (Math.random() - 0.5) * 45,
+        life: 0.35 + Math.random() * 0.25,
+        maxLife: 0.6,
+        color: "#ffffff",
+        size: 3 + Math.random() * 2.5
+      });
+    }
+  } else {
+    trail.push({
+      kind: "circle",
+      x: player.x + player.w * 0.35,
+      y: player.y + player.h * 0.5,
+      r: 9,
+      life: 0.22,
+      maxLife: 0.22
+    });
+  }
   trail.forEach(t => { t.x -= moveStep * 0.65; t.life -= dt; });
   trail = trail.filter(t => t.life > 0);
 
@@ -1132,11 +1324,14 @@ function update(dt) {
   }
   obstacles = obstacles.filter(o => o.x + o.w > -80 && o.y < H + 120);
 
-  const cMult = player.x2Timer > 0 ? 2 : 1;
+  const cMult = (player.x2Timer > 0 ? 2 : 1) * shapeBonusMult;
+  const blastGainMult = selectedShape === "star" ? 1.4 : 1; // Buff Bintang Neon: +40% charge blast
+  const magnetBonus = selectedShape === "orb" ? 60 : 0; // Buff Orb Energi: +60px magnet
+
   for (const it of items) {
     it.x -= moveStep;
     const isCry = it.kind === "crystal" || it.kind === "giant" || it.kind === "emerald";
-    const pullRad = player.magnetTimer > 0 ? 250 : 88;
+    const pullRad = (player.magnetTimer > 0 ? 250 : 88) + magnetBonus;
     if (isCry) {
       const dx = (player.x + player.w / 2) - it.x;
       const dy = (player.y + player.h / 2) - it.y;
@@ -1151,27 +1346,27 @@ function update(dt) {
     const px = player.x + player.w / 2, py = player.y + player.h / 2;
     if (Math.hypot(px - it.x, py - it.y) < it.r + 22) {
       if (it.kind === "crystal") {
-        crystals += randInt(25, 50) * cMult;
+        crystals += Math.round(randInt(25, 50) * cMult);
         combo++; if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 10);
-        score += 25 + Math.min(combo * 5, 50);
+        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 10 * blastGainMult);
+        score += (25 + Math.min(combo * 5, 50)) * shapeBonusMult;
         spawnBurst(it.x, it.y, "#67e8f9", 8);
         beep(840 + Math.min(combo * 30, 300), 0.08, "sine", 0.14, 160);
       } else if (it.kind === "giant") {
-        crystals += randInt(25, 50) * 2 * cMult;
+        crystals += Math.round(randInt(25, 50) * 2 * cMult);
         combo += 2; if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 25);
-        score += 100;
+        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 25 * blastGainMult);
+        score += 100 * shapeBonusMult;
         spawnBurst(it.x, it.y, "#fde047", 14);
         beep(980, 0.14, "triangle", 0.16, 220);
       } else if (it.kind === "ruby") {
         player.rubyTimer = 5;
-        score += 60;
+        score += 60 * shapeBonusMult;
         spawnBurst(it.x, it.y, "#fb7185", 16);
         beep(780, 0.14, "triangle", 0.18, 260);
       } else if (it.kind === "emerald") {
-        crystals += randInt(100, 200) * cMult;
-        score += 80;
+        crystals += Math.round(randInt(100, 200) * cMult);
+        score += 80 * shapeBonusMult;
         spawnBurst(it.x, it.y, "#34d399", 16);
         beep(920, 0.14, "sine", 0.18, 240);
       } else if (it.kind === "jumppad") {
@@ -1179,7 +1374,7 @@ function update(dt) {
         spawnBurst(it.x, it.y, "#38bdf8", 12);
         beep(520, 0.12, "triangle", 0.16, 360);
       } else if (it.kind === "switch") {
-        score += 80;
+        score += 80 * shapeBonusMult;
         for (let k = 1; k <= 3; k++) {
           items.push({ kind: "crystal", x: player.x + 150 + k * 42, y: baseGroundY - 60, r: 10 });
         }
@@ -1189,27 +1384,27 @@ function update(dt) {
         player.x = Math.max(50, Math.min(W * 0.35, player.x + it.push * 24));
         spawnBurst(it.x, it.y, "#e2e8f0", 8);
       } else if (it.kind === "portal") {
-        distancePx += 420; score += 75; player.invulnTimer = 0.65;
+        distancePx += 420; score += 75 * shapeBonusMult; player.invulnTimer = 0.65;
         spawnBurst(player.x + 20, player.y + 20, "#c084fc", 18);
         beep(640, 0.16, "sine", 0.18, 420);
       } else if (it.kind === "shield") {
         player.shieldCharges = Math.min(2, player.shieldCharges + 1);
-        score += 40; spawnBurst(it.x, it.y, "#4ade80", 12);
+        score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#4ade80", 12);
         beep(660, 0.12, "triangle", 0.15, 200);
       } else if (it.kind === "ghost") {
-        player.ghostTimer = 4.5; score += 40; spawnBurst(it.x, it.y, "#f8fafc", 12);
+        player.ghostTimer = 4.5; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#f8fafc", 12);
         beep(780, 0.12, "sine", 0.15, 180);
       } else if (it.kind === "x2") {
-        player.x2Timer = 7; score += 40; spawnBurst(it.x, it.y, "#fde047", 12);
+        player.x2Timer = 7; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#fde047", 12);
         beep(880, 0.12, "triangle", 0.15, 180);
       } else if (it.kind === "magnet") {
-        player.magnetTimer = 7; score += 40; spawnBurst(it.x, it.y, "#f472b6", 12);
+        player.magnetTimer = 7; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#f472b6", 12);
         beep(720, 0.12, "sine", 0.15, 180);
       } else if (it.kind === "slow") {
-        player.slowTimer = 5; score += 40; spawnBurst(it.x, it.y, "#facc15", 12);
+        player.slowTimer = 5; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#facc15", 12);
         beep(520, 0.14, "sine", 0.15, -140);
       } else if (it.kind === "lowg") {
-        player.lowGTimer = 6; score += 40; spawnBurst(it.x, it.y, "#c084fc", 12);
+        player.lowGTimer = 6; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#c084fc", 12);
         beep(580, 0.12, "sine", 0.15, 150);
       }
       it.collected = true;
@@ -1250,6 +1445,13 @@ function drawPlayerShape(w, h) {
       else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
     ctx.closePath(); ctx.fill();
+  } else if (selectedShape === "cloud") {
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(-w * 0.22, h * 0.08, h * 0.32, 0, Math.PI * 2);
+    ctx.arc(0, -h * 0.08, h * 0.4, 0, Math.PI * 2);
+    ctx.arc(w * 0.24, h * 0.08, h * 0.3, 0, Math.PI * 2);
+    ctx.fill();
   } else {
     ctx.beginPath();
     ctx.moveTo(w * 0.56, 0);
@@ -1294,9 +1496,27 @@ function draw() {
   ctx.strokeStyle = sk.main; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, baseGroundY); ctx.lineTo(W, baseGroundY); ctx.stroke();
 
+  // Render Trail / Jejak
   for (const t of trail) {
-    ctx.globalAlpha = Math.max(0, t.life / 0.22) * 0.45;
-    ctx.fillStyle = sk.trail; ctx.beginPath(); ctx.arc(t.x, t.y, 9, 0, Math.PI * 2); ctx.fill();
+    const ratio = Math.max(0, t.life / (t.maxLife || 0.22));
+    if (selectedShape === "cloud") {
+      ctx.fillStyle = "#ffffff";
+      if (t.kind === "box") {
+        ctx.globalAlpha = ratio * 0.35;
+        ctx.fillRect(t.x - t.w / 2, t.y - t.h / 2, t.w, t.h);
+      } else {
+        ctx.globalAlpha = ratio * 0.5;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, (t.r || 8) * ratio, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      ctx.globalAlpha = ratio * 0.45;
+      ctx.fillStyle = sk.trail;
+      ctx.beginPath();
+      ctx.arc(t.x, t.y, t.r || 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   ctx.globalAlpha = 1;
 
@@ -1360,7 +1580,7 @@ function draw() {
   if (player.dashTimer > 0) ctx.scale(1.24, 0.82);
   else if (player.sliding) ctx.scale(1.18, 0.65);
   else if (!player.grounded) ctx.rotate(Math.max(-0.26, Math.min(0.26, player.vy * 0.00045)));
-  ctx.shadowColor = player.rubyTimer > 0 ? "#fb7185" : sk.glow;
+  ctx.shadowColor = player.rubyTimer > 0 ? "#fb7185" : (selectedShape === "cloud" ? "#ffffff" : sk.glow);
   ctx.shadowBlur = 16;
   ctx.fillStyle = sk.main;
   drawPlayerShape(player.w, player.h);
@@ -1412,8 +1632,9 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     const t = btn.dataset.tab;
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".tab-sec").forEach(s => s.classList.remove("active"));
-    document.getElementById(t === "play" ? "tabPlay" : t === "shop" ? "tabShop" : "tabProg").classList.add("active");
-    if (t === "shop") renderShop();
+    const targetId = t === "play" ? "tabPlay" : t === "shop" ? "tabShop" : t === "gacha" ? "tabGacha" : "tabProg";
+    document.getElementById(targetId).classList.add("active");
+    if (t === "shop" || t === "gacha") renderShop();
     if (t === "prog") renderProgress();
   });
 });
@@ -1444,18 +1665,22 @@ document.querySelectorAll("#sizeGroup .opt-btn").forEach(btn => {
   btn.addEventListener("click", () => applyTouchSize(btn.dataset.size));
 });
 
+gachaSpinBtn.addEventListener("click", doGachaSpin);
+
 resetProgBtn.addEventListener("click", () => {
   if (!confirm("Yakin ingin mereset semua skor, bank berlian, dan item toko?")) return;
   bestScore = 0; crystalBank = 0; totalCrystals = 0; maxDistEver = 0;
   ownedBgs = ["nebula"]; ownedSkins = ["cyan"]; ownedShapes = ["arrow"];
   selectedBg = "nebula"; selectedSkin = "cyan"; selectedShape = "arrow";
   historyLog = [];
+  gachaResult.textContent = "Tekan tombol di bawah untuk spin!";
   saveMeta(); renderShop(); renderProgress(); syncHud();
   alert("Data progres berhasil direset!");
 });
 
 startBtn.addEventListener("click", startGame);
 document.getElementById("shopStartBtn").addEventListener("click", startGame);
+document.getElementById("gachaStartBtn").addEventListener("click", startGame);
 document.getElementById("progStartBtn").addEventListener("click", startGame);
 pauseBtn.addEventListener("click", togglePause);
 resumeBtn.addEventListener("click", togglePause);

@@ -639,62 +639,72 @@ const BG_THEMES = [
   {
     id: "langit",
     name: "☁️ Langit",
-    desc: "Langit biru cerah dengan awan lembut",
+    desc: "Langit biru cerah penuh awan",
     price: 250,
     style: "linear-gradient(180deg, #0284c7, #38bdf8 55%, #bae6fd)",
     decorHtml: `
-      <div style="position:absolute;top:18%;left:12%;font-size:56px;opacity:.45">☁️</div>
-      <div style="position:absolute;top:36%;right:14%;font-size:68px;opacity:.35">☁️</div>
-      <div style="position:absolute;bottom:18%;left:22%;font-size:50px;opacity:.35">☁️</div>`
+      <div style="position:absolute;top:15%;left:10%;font-size:56px;opacity:.52">☁️</div>
+      <div style="position:absolute;top:24%;right:12%;font-size:66px;opacity:.45">☁️</div>
+      <div style="position:absolute;top:44%;left:26%;font-size:48px;opacity:.42">☁️</div>
+      <div style="position:absolute;top:56%;right:22%;font-size:58px;opacity:.38">☁️</div>
+      <div style="position:absolute;bottom:22%;left:14%;font-size:54px;opacity:.42">☁️</div>
+      <div style="position:absolute;bottom:14%;right:14%;font-size:50px;opacity:.4">☁️</div>`
   },
   {
     id: "perumahan",
     name: "🏡 Perumahan",
-    desc: "Suasana sore di kompleks perumahan",
+    desc: "Deretan rumah di kompleks perumahan",
     price: 750,
     style: "linear-gradient(180deg, #312e81, #9d174d 55%, #f59e0b 82%, #1e1b4b 82%, #0f172a 100%)",
     decorHtml: `
-      <div style="position:absolute;bottom:18%;left:6%;right:6%;display:flex;justify-content:space-around;align-items:flex-end;font-size:44px;opacity:.75">
-        <span>🏠</span><span>🏡</span><span>🏠</span>
+      <div style="position:absolute;bottom:25%;left:5%;right:5%;display:flex;justify-content:space-around;align-items:flex-end;font-size:36px;opacity:.75">
+        <span>🏠</span><span>🏡</span><span>🏘️</span><span>🏠</span><span>🏡</span>
       </div>
-      <div style="position:absolute;bottom:10%;left:0;right:0;height:28px;background:#1e293b;border-top:2px dashed #facc1588"></div>`
+      <div style="position:absolute;bottom:16%;left:4%;right:4%;display:flex;justify-content:space-around;align-items:flex-end;font-size:44px;opacity:.9">
+        <span>🏡</span><span>🏠</span><span>🏡</span><span>🏠</span>
+      </div>
+      <div style="position:absolute;bottom:8%;left:0;right:0;height:30px;background:#1e293b;border-top:2px dashed #facc1588"></div>`
   },
   {
     id: "luar_angkasa",
     name: "🌌 Luar Angkasa",
-    desc: "Galaksi gelap, bintang & pendar nebula",
+    desc: "Galaksi, nebula & gugusan bintang",
     price: 1250,
-    style: "radial-gradient(circle at 70% 25%, #4c1d95aa, transparent 45%), radial-gradient(circle at 20% 75%, #0e749088, transparent 50%), linear-gradient(180deg, #050212, #0d0726 65%, #04020a)",
+    style: "radial-gradient(circle at 70% 25%, #4c1d95bb, transparent 45%), radial-gradient(circle at 20% 75%, #0e749099, transparent 50%), linear-gradient(180deg, #050212, #0d0726 65%, #04020a)",
     decorHtml: `
-      <div style="position:absolute;top:16%;left:18%;font-size:18px;opacity:.7">✦</div>
-      <div style="position:absolute;top:28%;right:20%;font-size:14px;opacity:.6">✧</div>
-      <div style="position:absolute;top:52%;left:12%;font-size:22px;opacity:.5">✦</div>
-      <div style="position:absolute;bottom:22%;left:45%;font-size:28px;opacity:.3">🪐</div>`
+      <div style="position:absolute;top:16%;left:14%;font-size:58px;opacity:.62;filter:drop-shadow(0 0 12px #a855f7)">🌌</div>
+      <div style="position:absolute;top:36%;right:14%;font-size:64px;opacity:.55;filter:drop-shadow(0 0 14px #38bdf8)">🌌</div>
+      <div style="position:absolute;bottom:24%;left:20%;font-size:52px;opacity:.5;filter:drop-shadow(0 0 12px #ec4899)">🌌</div>
+      <div style="position:absolute;top:22%;right:28%;font-size:18px;opacity:.75">✦</div>
+      <div style="position:absolute;top:52%;left:10%;font-size:20px;opacity:.65">✧</div>
+      <div style="position:absolute;bottom:18%;right:24%;font-size:30px;opacity:.45">🪐</div>`
   },
   {
     id: "dreamcore",
     name: "🌸 Dreamcore",
-    desc: "Nuansa pastel ungu-pink & suasana mimpi",
+    desc: "Satu rumah di tengah & nuansa mimpi pastel",
     price: 2000,
     style: "radial-gradient(circle at 30% 25%, #f9a8d488, transparent 48%), radial-gradient(circle at 80% 70%, #93c5fd88, transparent 52%), linear-gradient(180deg, #c4b5fd, #fbcfe8 58%, #e0e7ff)",
     decorHtml: `
-      <div style="position:absolute;top:20%;right:16%;font-size:44px;opacity:.45">🌙</div>
-      <div style="position:absolute;top:42%;left:14%;font-size:26px;opacity:.55">🫧</div>
-      <div style="position:absolute;bottom:24%;right:22%;font-size:28px;opacity:.5">🫧</div>
-      <div style="position:absolute;bottom:14%;left:35%;font-size:22px;opacity:.6">✨</div>`
+      <div style="position:absolute;top:18%;right:15%;font-size:40px;opacity:.45">🌙</div>
+      <div style="position:absolute;top:28%;left:15%;font-size:24px;opacity:.5">🫧</div>
+      <div style="position:absolute;bottom:24%;right:18%;font-size:26px;opacity:.48">🫧</div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:66px;opacity:.88;filter:drop-shadow(0 8px 18px rgba(168,85,247,.35))">🏡</div>`
   },
   {
     id: "frutiger_aero",
     name: "🫧 Frutiger Aero",
-    desc: "Langit biru-hijau segar, gelembung & kilau cahaya",
+    desc: "Gelembung, kota & nuansa biru-hijau segar",
     price: 3333,
     style: "radial-gradient(circle at 22% 18%, #ffffffaa, transparent 42%), radial-gradient(circle at 82% 28%, #67e8f999, transparent 48%), linear-gradient(180deg, #0ea5e9 0%, #2dd4bf 58%, #86efac 100%)",
     decorHtml: `
-      <div style="position:absolute;top:15%;left:14%;font-size:42px;opacity:.65">🫧</div>
-      <div style="position:absolute;top:30%;right:15%;font-size:52px;opacity:.55">🫧</div>
-      <div style="position:absolute;top:52%;left:24%;font-size:30px;opacity:.6">💧</div>
-      <div style="position:absolute;bottom:22%;right:18%;font-size:46px;opacity:.65">🌿</div>
-      <div style="position:absolute;bottom:14%;left:12%;font-size:44px;opacity:.65">🌱</div>`
+      <div style="position:absolute;top:14%;left:12%;font-size:42px;opacity:.68">🫧</div>
+      <div style="position:absolute;top:24%;right:14%;font-size:52px;opacity:.6">🫧</div>
+      <div style="position:absolute;top:46%;left:22%;font-size:34px;opacity:.62">🫧</div>
+      <div style="position:absolute;top:40%;right:26%;font-size:28px;opacity:.55">🫧</div>
+      <div style="position:absolute;bottom:13%;left:8%;right:8%;display:flex;justify-content:space-around;align-items:flex-end;font-size:46px;opacity:.78">
+        <span>🏙️</span><span>🏢</span><span>🏙️</span><span>🏢</span>
+      </div>`
   }
 ];
 
@@ -855,7 +865,6 @@ let ownedBgs = [], activeBg = null;
 let ownedSkins = ["classic"], activeSkin = "classic";
 let pendingBuffs = { extraTime: false, doubleCoin: false };
 let activeRunDoubleCoin = false;
-let targetHitInRun = false;
 let daily = { date: "", golds: 0, maxCombo: 0, rounds: 0, claimedGold: false, claimedCombo: false, claimedRound: false };
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -1330,7 +1339,7 @@ function tickTimer() {
 function startGame() {
   if (!activeSlug) { accountScreen.classList.remove("hidden"); menu.classList.add("hidden"); return; }
   const modeCfg = MODES[currentMode] || MODES.normal;
-  score = 0; combo = 0; maxCombo = 0; playing = true; paused = false; targetHitInRun = false;
+  score = 0; combo = 0; maxCombo = 0; playing = true; paused = false;
   time = modeCfg.time + (pendingBuffs.extraTime ? 10 : 0);
   activeRunDoubleCoin = Boolean(pendingBuffs.doubleCoin);
 

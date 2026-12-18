@@ -26,6 +26,28 @@ body {
   background: radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d);
   transition: background 0.35s ease;
 }
+#game.shake {
+  animation: screenShake 0.28s ease-in-out;
+}
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-7px, 4px); }
+  40% { transform: translate(7px, -4px); }
+  60% { transform: translate(-5px, -3px); }
+  80% { transform: translate(5px, 3px); }
+}
+#damageFlash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: inset 0 0 65px 18px rgba(239, 68, 68, 0.78);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+#damageFlash.show {
+  opacity: 1;
+}
 #bgLayer {
   position: absolute;
   inset: 0;
@@ -39,7 +61,7 @@ header {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 12px 8px;
+  padding: 12px 8px 6px;
   text-align: center;
   gap: 5px;
 }
@@ -80,8 +102,10 @@ header {
   z-index: 2;
   display: flex;
   justify-content: center;
-  gap: 8px;
-  min-height: 20px;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 22px;
+  padding: 0 8px;
   pointer-events: none;
 }
 .buff-pill {
@@ -89,13 +113,23 @@ header {
   border: 1px solid #facc15aa;
   color: #fef08a;
   border-radius: 99px;
-  padding: 2px 10px;
-  font-size: 11px;
+  padding: 2px 9px;
+  font-size: 10px;
   font-weight: bold;
+}
+.buff-pill.target {
+  background: #38bdf822;
+  border-color: #38bdf8aa;
+  color: #bae6fd;
+}
+.buff-pill.done {
+  background: #22c55e33;
+  border-color: #4ade80;
+  color: #bbf7d0;
 }
 #arena {
   position: absolute;
-  inset: 96px 0 0;
+  inset: 98px 0 0;
   z-index: 2;
   overflow: hidden;
 }
@@ -109,6 +143,13 @@ header {
   animation: pop .22s ease-out;
   touch-action: manipulation;
   line-height: 1;
+}
+.star.moving {
+  animation: pop .22s ease-out, drift 1.5s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translateX(-18px) translateY(-6px); }
+  100% { transform: translateX(18px) translateY(6px); }
 }
 .star.gold {
   font-size: 46px;
@@ -154,7 +195,7 @@ header {
 .overlay.hidden { display: none; }
 .panel {
   width: 100%;
-  max-width: 390px;
+  max-width: 395px;
   max-height: 92dvh;
   overflow-y: auto;
   padding: 20px 16px;
@@ -170,7 +211,7 @@ h1 {
   margin-bottom: 8px;
 }
 h3 {
-  font-size: 13px;
+  font-size: 12px;
   color: #c4b5fd;
   margin: 12px 0 6px;
   text-align: left;
@@ -179,7 +220,7 @@ h3 {
 p {
   color: #d7c3eb;
   line-height: 1.5;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 13px;
 }
 .name-input {
@@ -204,7 +245,7 @@ p {
   border-radius: 10px;
   padding: 7px 11px;
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: 11px;
 }
 .switch-btn {
   border: 1px solid #d9a4ff;
@@ -212,14 +253,14 @@ p {
   color: #f3dcff;
   border-radius: 8px;
   padding: 4px 9px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   cursor: pointer;
 }
 .menu-nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
   margin-bottom: 12px;
 }
 .nav-btn {
@@ -227,8 +268,8 @@ p {
   background: #110521;
   color: #e9d5ff;
   border-radius: 10px;
-  padding: 8px 4px;
-  font-size: 12px;
+  padding: 8px 2px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -254,7 +295,7 @@ p {
 }
 .mode-btn small {
   display: block;
-  font-size: 10px;
+  font-size: 9px;
   color: #b99bd6;
   margin-top: 2px;
 }
@@ -274,7 +315,7 @@ p {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 9px 10px;
+  padding: 8px 10px;
   border-radius: 12px;
   background: #110521;
   border: 1px solid #a94cff55;
@@ -283,22 +324,35 @@ p {
   border-color: #67e8f9;
   background: #1b0b33;
 }
+.bg-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.bg-preview {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #ffffff66;
+  flex-shrink: 0;
+}
 .bg-info strong {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   color: #fff;
 }
 .bg-info small {
   display: block;
-  font-size: 11px;
+  font-size: 10px;
   color: #cbb2e6;
   margin-top: 2px;
 }
 .bg-action {
   border: none;
   border-radius: 9px;
-  padding: 7px 10px;
-  font-size: 11px;
+  padding: 7px 9px;
+  font-size: 10px;
   font-weight: bold;
   cursor: pointer;
   flex-shrink: 0;
@@ -317,12 +371,12 @@ p {
   min-height: 16px;
   font-size: 12px;
   color: #fde047;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .lb-list {
   display: grid;
   gap: 7px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   text-align: left;
 }
 .lb-row {
@@ -333,11 +387,71 @@ p {
   border-radius: 10px;
   background: #110521;
   border: 1px solid #a94cff44;
-  font-size: 13px;
+  font-size: 12px;
 }
 .lb-row.top1 {
   border-color: #facc15;
   background: #2b1d07;
+}
+.mission-box {
+  background: #110521;
+  border: 1px solid #a94cff44;
+  border-radius: 11px;
+  padding: 9px 11px;
+  text-align: left;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+.mission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.mission-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: #090314;
+  overflow: hidden;
+}
+.mission-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #d946ef);
+  transition: width 0.25s;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.badge-card {
+  padding: 9px 8px;
+  border-radius: 10px;
+  background: #110521;
+  border: 1px solid #a94cff33;
+  font-size: 11px;
+  opacity: 0.52;
+  text-align: center;
+}
+.badge-card.unlocked {
+  opacity: 1;
+  border-color: #4ade80;
+  background: #0f2922;
+}
+.badge-card strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+.level-box {
+  background: #110521;
+  border: 1px solid #38bdf855;
+  border-radius: 11px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-size: 12px;
 }
 .btn-stack { display: grid; gap: 9px; }
 button.start {
@@ -388,6 +502,7 @@ button.secondary {
 </head>
 <body>
 <div id="game">
+  <div id="damageFlash"></div>
   <div id="bgLayer"></div>
 
   <header>
@@ -437,7 +552,7 @@ button.secondary {
     </div>
   </div>
 
-  <!-- MENU UTAMA / TOKO / LEADERBOARD / GAME OVER -->
+  <!-- MENU UTAMA / TOKO / MISI / RANK -->
   <div class="overlay hidden" id="menu">
     <div class="panel">
       <div class="account-row">
@@ -448,6 +563,7 @@ button.secondary {
       <div class="menu-nav">
         <button class="nav-btn active" id="tabMainBtn" type="button">MAIN</button>
         <button class="nav-btn" id="tabShopBtn" type="button">TOKO</button>
+        <button class="nav-btn" id="tabMissionBtn" type="button">MISI</button>
         <button class="nav-btn" id="tabRankBtn" type="button">RANK</button>
       </div>
 
@@ -462,9 +578,9 @@ button.secondary {
           <span>💣 -5s</span>
         </div>
         <div class="mode-grid" id="modeGrid">
-          <button class="mode-btn" data-mode="santuy" type="button"><b>SANTAI</b><small>45 detik</small></button>
-          <button class="mode-btn active" data-mode="normal" type="button"><b>NORMAL</b><small>30 detik</small></button>
-          <button class="mode-btn" data-mode="kilat" type="button"><b>KILAT</b><small>15 detik</small></button>
+          <button class="mode-btn" data-mode="santuy" type="button"><b>SANTAI</b><small>45s • Target 22</small></button>
+          <button class="mode-btn active" data-mode="normal" type="button"><b>NORMAL</b><small>30s • Target 18</small></button>
+          <button class="mode-btn" data-mode="kilat" type="button"><b>KILAT</b><small>15s • Target 12</small></button>
         </div>
         <button class="start" id="startBtn" onclick="startGame()">MULAI MAIN</button>
       </div>
@@ -487,6 +603,17 @@ button.secondary {
         <button class="start" onclick="startGame()">MULAI MAIN</button>
       </div>
 
+      <!-- TAB MISI, LEVEL & LENCANA -->
+      <div id="sectionMission" class="hidden-section">
+        <h1>🎯 MISI & LEVEL</h1>
+        <div class="level-box" id="levelBox"></div>
+        <h3>📋 MISI HARIAN</h3>
+        <div id="missionList"></div>
+        <h3>🏅 LENCANA</h3>
+        <div class="badge-grid" id="badgeGrid"></div>
+        <button class="start" onclick="openMenuTab('main')">KEMBALI</button>
+      </div>
+
       <!-- TAB LEADERBOARD -->
       <div id="sectionRank" class="hidden-section">
         <h1>🏆 TOP 5 SKOR</h1>
@@ -499,13 +626,13 @@ button.secondary {
 </div>
 
 <script>
-const FIREBASE_DB_URL = "";
 const COIN_PER_STAR = 45;
+const TARGET_BONUS_COINS = 150;
 
 const MODES = {
-  santuy: { label: "Santai", time: 45, spawnMs: 750 },
-  normal: { label: "Normal", time: 30, spawnMs: 650 },
-  kilat:  { label: "Kilat",  time: 15, spawnMs: 500 }
+  santuy: { label: "Santai", time: 45, spawnMs: 750, target: 22 },
+  normal: { label: "Normal", time: 30, spawnMs: 650, target: 18 },
+  kilat:  { label: "Kilat",  time: 15, spawnMs: 500, target: 12 }
 };
 
 const BG_THEMES = [
@@ -555,13 +682,27 @@ const BG_THEMES = [
       <div style="position:absolute;top:42%;left:14%;font-size:26px;opacity:.55">🫧</div>
       <div style="position:absolute;bottom:24%;right:22%;font-size:28px;opacity:.5">🫧</div>
       <div style="position:absolute;bottom:14%;left:35%;font-size:22px;opacity:.6">✨</div>`
+  },
+  {
+    id: "frutiger_aero",
+    name: "🫧 Frutiger Aero",
+    desc: "Langit biru-hijau segar, gelembung & kilau cahaya",
+    price: 3333,
+    style: "radial-gradient(circle at 22% 18%, #ffffffaa, transparent 42%), radial-gradient(circle at 82% 28%, #67e8f999, transparent 48%), linear-gradient(180deg, #0ea5e9 0%, #2dd4bf 58%, #86efac 100%)",
+    decorHtml: `
+      <div style="position:absolute;top:15%;left:14%;font-size:42px;opacity:.65">🫧</div>
+      <div style="position:absolute;top:30%;right:15%;font-size:52px;opacity:.55">🫧</div>
+      <div style="position:absolute;top:52%;left:24%;font-size:30px;opacity:.6">💧</div>
+      <div style="position:absolute;bottom:22%;right:18%;font-size:46px;opacity:.65">🌿</div>
+      <div style="position:absolute;bottom:14%;left:12%;font-size:44px;opacity:.65">🌱</div>`
   }
 ];
 
 const STAR_SKINS = [
-  { id: "classic", name: "⭐ Klasik",  desc: "Bintang kuning & ungu",  price: 0,   icons: ["⭐", "💜", "✨"] },
-  { id: "candy",   name: "🍬 Permen",  desc: "Ikon permen warna-warni", price: 300, icons: ["🍬", "🍭", "🍩"] },
-  { id: "crystal", name: "💎 Kristal", desc: "Permata & berlian berkilau", price: 600, icons: ["💎", "🔮", "💠"] }
+  { id: "classic",       name: "⭐ Klasik",        desc: "Bintang kuning & ungu",        price: 0,    icons: ["⭐", "💜", "✨"] },
+  { id: "candy",         name: "🍬 Permen",        desc: "Ikon permen warna-warni",       price: 300,  icons: ["🍬", "🍭", "🍩"] },
+  { id: "crystal",       name: "💎 Kristal",       desc: "Permata & berlian berkilau",   price: 600,  icons: ["💎", "🔮", "💠"] },
+  { id: "frutiger_aero", name: "🫧 Frutiger Aero", desc: "Gelembung, embun & daun segar", price: 2222, icons: ["🫧", "💧", "🌿"] }
 ];
 
 const BUFF_ITEMS = [
@@ -570,6 +711,7 @@ const BUFF_ITEMS = [
 ];
 
 const gameEl = document.getElementById("game");
+const damageFlash = document.getElementById("damageFlash");
 const bgLayer = document.getElementById("bgLayer");
 const buffBar = document.getElementById("buffBar");
 const arena = document.getElementById("arena");
@@ -584,14 +726,19 @@ const switchBtn = document.getElementById("switchBtn");
 const pilotLabel = document.getElementById("pilotLabel");
 const tabMainBtn = document.getElementById("tabMainBtn");
 const tabShopBtn = document.getElementById("tabShopBtn");
+const tabMissionBtn = document.getElementById("tabMissionBtn");
 const tabRankBtn = document.getElementById("tabRankBtn");
 const sectionMain = document.getElementById("sectionMain");
 const sectionShop = document.getElementById("sectionShop");
+const sectionMission = document.getElementById("sectionMission");
 const sectionRank = document.getElementById("sectionRank");
 const shopCoins = document.getElementById("shopCoins");
 const shopList = document.getElementById("shopList");
 const buffShopList = document.getElementById("buffShopList");
 const skinShopList = document.getElementById("skinShopList");
+const levelBox = document.getElementById("levelBox");
+const missionList = document.getElementById("missionList");
+const badgeGrid = document.getElementById("badgeGrid");
 const lbList = document.getElementById("lbList");
 const shopMsg = document.getElementById("shopMsg");
 const audioBtn = document.getElementById("audioBtn");
@@ -681,7 +828,9 @@ function startBgm() {
         playNote(bgmMelody[i], 0.14, "sine", 0.11, 20);
       }
       musicStep++;
-      musicTimer = setTimeout(tick, currentMode === "kilat" ? 155 : 190);
+      const baseTempo = currentMode === "kilat" ? 155 : 190;
+      const fastTempo = time <= 8 ? Math.max(105, baseTempo - 50) : baseTempo;
+      musicTimer = setTimeout(tick, fastTempo);
     };
     tick();
   });
@@ -700,15 +849,33 @@ syncAudioButton();
 let activeName = localStorage.getItem("starAccountName") || "";
 let activeSlug = localStorage.getItem("starAccountSlug") || "";
 let currentMode = "normal";
-let score = 0, time = 30, combo = 0, playing = false, paused = false;
-let timer, spawnTimer, best = 0, coins = 0;
+let score = 0, time = 30, combo = 0, maxCombo = 0, playing = false, paused = false;
+let timer, spawnTimer, best = 0, coins = 0, totalScore = 0, totalGolds = 0, bestKilat = 0;
 let ownedBgs = [], activeBg = null;
 let ownedSkins = ["classic"], activeSkin = "classic";
 let pendingBuffs = { extraTime: false, doubleCoin: false };
 let activeRunDoubleCoin = false;
+let targetHitInRun = false;
+let daily = { date: "", golds: 0, maxCombo: 0, rounds: 0, claimedGold: false, claimedCombo: false, claimedRound: false };
 
+const todayKey = () => new Date().toISOString().slice(0, 10);
 const slugify = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "player";
 const keyFor = f => `star_${activeSlug}_${f}`;
+
+function getLevelInfo() {
+  const lvl = Math.floor(totalScore / 50) + 1;
+  const xp = totalScore % 50;
+  return { lvl, xp, needed: 50 };
+}
+
+function updateBuffBar() {
+  const target = (MODES[currentMode] || MODES.normal).target;
+  let html = "";
+  const hit = score >= target;
+  html += `<span class="buff-pill ${hit ? "done" : "target"}">${hit ? "✅ TARGET TERCAPAI!" : `🎯 TARGET: ${score}/${target}`}</span>`;
+  if (activeRunDoubleCoin) html += `<span class="buff-pill">🪙 KOIN 2x</span>`;
+  buffBar.innerHTML = html;
+}
 
 function updateLeaderboard(name, bestScore) {
   let lb = [];
@@ -742,6 +909,82 @@ function renderLeaderboard() {
   `).join("");
 }
 
+function checkDailyReset() {
+  const t = todayKey();
+  if (daily.date !== t) {
+    daily = { date: t, golds: 0, maxCombo: 0, rounds: 0, claimedGold: false, claimedCombo: false, claimedRound: false };
+  }
+}
+
+function renderMissionsAndBadges() {
+  checkDailyReset();
+  const lv = getLevelInfo();
+  const pctLv = Math.round((lv.xp / lv.needed) * 100);
+  levelBox.innerHTML = `
+    <div class="mission-top"><strong>⭐ LEVEL ${lv.lvl}</strong><span>${lv.xp}/${lv.needed} Skor</span></div>
+    <div class="mission-bar"><div class="mission-fill" style="width:${pctLv}%"></div></div>
+  `;
+
+  const missions = [
+    { key: "Gold",  label: "Tangkap 3 Bintang Emas", cur: daily.golds,    goal: 3, reward: 180, claimed: daily.claimedGold },
+    { key: "Combo", label: "Capai Combo x5",         cur: daily.maxCombo, goal: 5, reward: 200, claimed: daily.claimedCombo },
+    { key: "Round", label: "Selesaikan 2 Ronde",     cur: daily.rounds,   goal: 2, reward: 150, claimed: daily.claimedRound }
+  ];
+
+  missionList.innerHTML = "";
+  missions.forEach(m => {
+    const done = m.cur >= m.goal;
+    const pct = Math.min(100, Math.round((m.cur / m.goal) * 100));
+    const box = document.createElement("div");
+    box.className = "mission-box";
+    box.innerHTML = `
+      <div class="mission-top">
+        <span><b>${m.label}</b> (${Math.min(m.cur, m.goal)}/${m.goal})</span>
+        <span style="color:#fde047">+${m.reward}</span>
+      </div>
+      <div class="mission-bar"><div class="mission-fill" style="width:${pct}%"></div></div>
+    `;
+    if (done && !m.claimed) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bg-action";
+      btn.style.marginTop = "7px";
+      btn.textContent = `KLAIM +${m.reward} KOIN`;
+      btn.onclick = () => {
+        coins += m.reward;
+        coinsText.textContent = coins;
+        daily["claimed" + m.key] = true;
+        saveUserData();
+        playSfx("gold");
+        renderMissionsAndBadges();
+      };
+      box.appendChild(btn);
+    } else if (m.claimed) {
+      const tag = document.createElement("small");
+      tag.style.color = "#4ade80";
+      tag.style.display = "block";
+      tag.style.marginTop = "5px";
+      tag.textContent = "✅ Hadiah sudah diklaim";
+      box.appendChild(tag);
+    }
+    missionList.appendChild(box);
+  });
+
+  const badges = [
+    { icon: "🪙", name: "Pemburu Koin",    desc: "1.000+ koin",      ok: coins >= 1000 },
+    { icon: "🖼️", name: "Kolektor Latar",  desc: "Beli 2+ BG",       ok: ownedBgs.length >= 2 },
+    { icon: "⚡", name: "Refleks Kilat",   desc: "Skor ≥12 Kilat",   ok: bestKilat >= 12 },
+    { icon: "🌟", name: "Pemburu Emas",    desc: "10+ Bintang Emas", ok: totalGolds >= 10 }
+  ];
+  badgeGrid.innerHTML = badges.map(b => `
+    <div class="badge-card ${b.ok ? "unlocked" : ""}">
+      <span style="font-size:20px">${b.icon}</span>
+      <strong>${b.name}</strong>
+      <small>${b.desc}</small>
+    </div>
+  `).join("");
+}
+
 function applyBackground(bgId) {
   const theme = BG_THEMES.find(b => b.id === bgId);
   if (!theme) {
@@ -758,7 +1001,6 @@ function applyBackground(bgId) {
 function renderShop() {
   shopCoins.textContent = coins;
 
-  // Buff shop
   buffShopList.innerHTML = "";
   BUFF_ITEMS.forEach(item => {
     const owned = Boolean(pendingBuffs[item.id]);
@@ -772,11 +1014,8 @@ function renderShop() {
     btn.disabled = owned || coins < item.price;
     btn.onclick = () => {
       if (owned || coins < item.price) return;
-      coins -= item.price;
-      pendingBuffs[item.id] = true;
-      coinsText.textContent = coins;
-      saveUserData();
-      renderShop();
+      coins -= item.price; pendingBuffs[item.id] = true;
+      coinsText.textContent = coins; saveUserData(); renderShop();
       shopMsg.textContent = `${item.name} aktif untuk ronde berikutnya!`;
       playSfx("start");
     };
@@ -784,14 +1023,17 @@ function renderShop() {
     buffShopList.appendChild(row);
   });
 
-  // BG shop
   shopList.innerHTML = "";
   BG_THEMES.forEach(item => {
     const isOwned = ownedBgs.includes(item.id);
     const isEquipped = activeBg === item.id;
     const row = document.createElement("div");
     row.className = "bg-item" + (isEquipped ? " active" : "");
-    row.innerHTML = `<div class="bg-info"><strong>${item.name}</strong><small>${item.desc}</small></div>`;
+    row.innerHTML = `
+      <div class="bg-left">
+        <div class="bg-preview" style="background:${item.style}"></div>
+        <div class="bg-info"><strong>${item.name}</strong><small>${item.desc}</small></div>
+      </div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "bg-action" + (isEquipped ? " equipped" : "");
@@ -817,7 +1059,6 @@ function renderShop() {
     shopList.appendChild(row);
   });
 
-  // Icon skin shop
   skinShopList.innerHTML = "";
   STAR_SKINS.forEach(item => {
     const isOwned = item.price === 0 || ownedSkins.includes(item.id);
@@ -853,18 +1094,22 @@ function renderShop() {
 function openMenuTab(tab) {
   tabMainBtn.classList.toggle("active", tab === "main");
   tabShopBtn.classList.toggle("active", tab === "shop");
+  tabMissionBtn.classList.toggle("active", tab === "mission");
   tabRankBtn.classList.toggle("active", tab === "rank");
   sectionMain.classList.toggle("hidden-section", tab !== "main");
   sectionShop.classList.toggle("hidden-section", tab !== "shop");
+  sectionMission.classList.toggle("hidden-section", tab !== "mission");
   sectionRank.classList.toggle("hidden-section", tab !== "rank");
   shopMsg.textContent = "";
   if (tab === "shop") renderShop();
+  if (tab === "mission") renderMissionsAndBadges();
   if (tab === "rank") renderLeaderboard();
   playSfx("click");
 }
 
 tabMainBtn.addEventListener("click", () => openMenuTab("main"));
 tabShopBtn.addEventListener("click", () => openMenuTab("shop"));
+tabMissionBtn.addEventListener("click", () => openMenuTab("mission"));
 tabRankBtn.addEventListener("click", () => openMenuTab("rank"));
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
@@ -878,16 +1123,21 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
 function loadUserData() {
   best = Number(localStorage.getItem(keyFor("best")) || 0);
   coins = Number(localStorage.getItem(keyFor("coins")) || 0);
+  totalScore = Number(localStorage.getItem(keyFor("totalScore")) || 0);
+  totalGolds = Number(localStorage.getItem(keyFor("totalGolds")) || 0);
+  bestKilat = Number(localStorage.getItem(keyFor("bestKilat")) || 0);
   try { ownedBgs = JSON.parse(localStorage.getItem(keyFor("ownedBgs")) || "[]"); } catch (_) { ownedBgs = []; }
   try { ownedSkins = JSON.parse(localStorage.getItem(keyFor("ownedSkins")) || '["classic"]'); } catch (_) { ownedSkins = ["classic"]; }
   if (!ownedSkins.includes("classic")) ownedSkins.push("classic");
   activeSkin = localStorage.getItem(keyFor("activeSkin")) || "classic";
   try { pendingBuffs = JSON.parse(localStorage.getItem(keyFor("pendingBuffs")) || '{"extraTime":false,"doubleCoin":false}'); } catch (_) { pendingBuffs = { extraTime: false, doubleCoin: false }; }
+  try { daily = JSON.parse(localStorage.getItem(keyFor("daily")) || "{}"); } catch (_) { daily = {}; }
+  checkDailyReset();
   const savedBg = localStorage.getItem(keyFor("activeBg"));
   applyBackground(savedBg && ownedBgs.includes(savedBg) ? savedBg : null);
   bestText.textContent = best;
   coinsText.textContent = coins;
-  pilotLabel.textContent = `AKUN: ${activeName.toUpperCase()}`;
+  pilotLabel.textContent = `${activeName.toUpperCase()} • LV.${getLevelInfo().lvl}`;
   updateLeaderboard(activeName, best);
 }
 
@@ -895,12 +1145,17 @@ function saveUserData() {
   if (!activeSlug) return;
   localStorage.setItem(keyFor("best"), best);
   localStorage.setItem(keyFor("coins"), coins);
+  localStorage.setItem(keyFor("totalScore"), totalScore);
+  localStorage.setItem(keyFor("totalGolds"), totalGolds);
+  localStorage.setItem(keyFor("bestKilat"), bestKilat);
   localStorage.setItem(keyFor("ownedBgs"), JSON.stringify(ownedBgs));
   localStorage.setItem(keyFor("ownedSkins"), JSON.stringify(ownedSkins));
   localStorage.setItem(keyFor("activeSkin"), activeSkin);
   localStorage.setItem(keyFor("pendingBuffs"), JSON.stringify(pendingBuffs));
+  localStorage.setItem(keyFor("daily"), JSON.stringify(daily));
   if (activeBg) localStorage.setItem(keyFor("activeBg"), activeBg);
   else localStorage.removeItem(keyFor("activeBg"));
+  pilotLabel.textContent = `${activeName.toUpperCase()} • LV.${getLevelInfo().lvl}`;
   updateLeaderboard(activeName, best);
 }
 
@@ -920,7 +1175,7 @@ accountBtn.addEventListener("click", loginWithName);
 nameInput.addEventListener("keydown", e => { if (e.key === "Enter") loginWithName(); });
 switchBtn.addEventListener("click", () => {
   playing = false; paused = false; stopBgm();
-  clearInterval(timer); clearInterval(spawnTimer); arena.innerHTML = "";
+  clearInterval(timer); clearInterval(spawnTimer); arena.innerHTML = ""; buffBar.innerHTML = "";
   pauseBtn.classList.add("hidden"); pauseScreen.classList.add("hidden");
   menu.classList.add("hidden"); nameInput.value = activeName;
   accountScreen.classList.remove("hidden"); playSfx("click");
@@ -965,7 +1220,7 @@ window.addEventListener("keydown", e => {
   if ((e.key === "p" || e.key === "P" || e.key === "Escape") && playing) togglePause();
 });
 
-// --- POPUP TEXT ---
+// --- EFFECTS ---
 function showFloat(x, y, text, color = "#fef08a") {
   const el = document.createElement("div");
   el.className = "float-text";
@@ -975,6 +1230,14 @@ function showFloat(x, y, text, color = "#fef08a") {
   el.style.color = color;
   arena.appendChild(el);
   setTimeout(() => el.remove(), 760);
+}
+
+function triggerBombEffect() {
+  gameEl.classList.remove("shake");
+  void gameEl.offsetWidth;
+  gameEl.classList.add("shake");
+  damageFlash.classList.add("show");
+  setTimeout(() => damageFlash.classList.remove("show"), 260);
 }
 
 // --- GAMEPLAY ---
@@ -988,7 +1251,8 @@ function spawnItem() {
   else if (r < 0.34) kind = "gold";
 
   const el = document.createElement("button");
-  el.className = "star " + (kind !== "normal" ? kind : "");
+  const isMoving = kind !== "bomb" && Math.random() < 0.32;
+  el.className = "star " + (kind !== "normal" ? kind : "") + (isMoving ? " moving" : "");
   const skinObj = STAR_SKINS.find(s => s.id === activeSkin) || STAR_SKINS[0];
 
   if (kind === "bomb") el.textContent = "💣";
@@ -996,9 +1260,9 @@ function spawnItem() {
   else if (kind === "gold") el.textContent = "🌟";
   else el.textContent = skinObj.icons[Math.floor(Math.random() * skinObj.icons.length)];
 
-  const maxX = Math.max(0, arena.clientWidth - 56);
-  const maxY = Math.max(0, arena.clientHeight - 70);
-  const px = Math.random() * maxX;
+  const maxX = Math.max(0, arena.clientWidth - 76);
+  const maxY = Math.max(0, arena.clientHeight - 76);
+  const px = 16 + Math.random() * maxX;
   const py = Math.random() * maxY;
   el.style.left = px + "px";
   el.style.top = py + "px";
@@ -1012,6 +1276,7 @@ function spawnItem() {
       time = Math.max(0, time - 5);
       timeText.textContent = time;
       showFloat(px + 20, py, "-5s 💣", "#f87171");
+      triggerBombEffect();
       playSfx("bomb");
       if (time <= 0) { endGame(); return; }
     } else if (kind === "clock") {
@@ -1020,21 +1285,24 @@ function spawnItem() {
       showFloat(px + 20, py, "+5s ⏳", "#38bdf8");
       playSfx("gold");
     } else if (kind === "gold") {
-      combo++;
+      combo++; if (combo > maxCombo) maxCombo = combo;
+      totalGolds++; daily.golds++;
       const gainCoin = 100 * coinMult;
       score += 3; coins += gainCoin;
       scoreText.textContent = score; coinsText.textContent = coins;
       showFloat(px + 20, py, `+3 • +${gainCoin}`, "#fde047");
       playSfx("gold");
+      updateBuffBar();
       saveUserData();
     } else {
-      combo++;
+      combo++; if (combo > maxCombo) maxCombo = combo;
       const gainCoin = COIN_PER_STAR * coinMult;
       score += 1; coins += gainCoin;
       scoreText.textContent = score; coinsText.textContent = coins;
       const label = combo >= 3 ? `+${gainCoin} • x${combo}!` : `+${gainCoin}`;
       showFloat(px + 20, py, label, combo >= 3 ? "#f472b6" : "#fef08a");
       playSfx("catch", combo);
+      updateBuffBar();
       saveUserData();
     }
 
@@ -1048,7 +1316,7 @@ function spawnItem() {
       if (kind === "normal" || kind === "gold") combo = 0;
       el.remove();
     }
-  }, 1500);
+  }, 1550);
 }
 
 function tickTimer() {
@@ -1062,13 +1330,9 @@ function tickTimer() {
 function startGame() {
   if (!activeSlug) { accountScreen.classList.remove("hidden"); menu.classList.add("hidden"); return; }
   const modeCfg = MODES[currentMode] || MODES.normal;
-  score = 0; combo = 0; playing = true; paused = false;
+  score = 0; combo = 0; maxCombo = 0; playing = true; paused = false; targetHitInRun = false;
   time = modeCfg.time + (pendingBuffs.extraTime ? 10 : 0);
   activeRunDoubleCoin = Boolean(pendingBuffs.doubleCoin);
-
-  buffBar.innerHTML = "";
-  if (pendingBuffs.extraTime) buffBar.innerHTML += `<span class="buff-pill">⏱️ +10s AKTIF</span>`;
-  if (activeRunDoubleCoin) buffBar.innerHTML += `<span class="buff-pill">🪙 KOIN 2x</span>`;
 
   pendingBuffs.extraTime = false;
   pendingBuffs.doubleCoin = false;
@@ -1077,6 +1341,7 @@ function startGame() {
   scoreText.textContent = score;
   timeText.textContent = time;
   arena.innerHTML = "";
+  updateBuffBar();
   menu.classList.add("hidden");
   pauseScreen.classList.add("hidden");
   pauseBtn.classList.remove("hidden");
@@ -1095,14 +1360,28 @@ function endGame() {
   pauseBtn.classList.add("hidden"); pauseScreen.classList.add("hidden");
   playSfx("gameover");
 
+  const modeCfg = MODES[currentMode] || MODES.normal;
+  totalScore += score;
+  if (currentMode === "kilat" && score > bestKilat) bestKilat = score;
+  checkDailyReset();
+  daily.rounds++;
+  if (maxCombo > daily.maxCombo) daily.maxCombo = maxCombo;
+
+  let bonusMsg = "";
+  if (score >= modeCfg.target) {
+    coins += TARGET_BONUS_COINS;
+    bonusMsg = `<br><span style="color:#4ade80">🎯 Target tercapai! Bonus +${TARGET_BONUS_COINS} koin</span>`;
+  }
+
   if (score > best) { best = score; bestText.textContent = best; }
+  coinsText.textContent = coins;
   saveUserData();
 
   openMenuTab("main");
   document.getElementById("title").textContent = "🎉 GAME OVER!";
   document.getElementById("description").innerHTML =
-    "Mode: <b>" + MODES[currentMode].label + "</b> • Skor: <b>" + score + "</b><br>" +
-    "Total koin: <b>" + coins + "</b> • Rekor: <b>" + best + "</b>";
+    `Mode: <b>${modeCfg.label}</b> • Skor: <b>${score}</b>${bonusMsg}<br>` +
+    `Total koin: <b>${coins}</b> • Rekor: <b>${best}</b>`;
   document.getElementById("startBtn").textContent = "MAIN LAGI";
   menu.classList.remove("hidden");
 }

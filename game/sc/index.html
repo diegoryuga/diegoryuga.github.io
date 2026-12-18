@@ -39,41 +39,59 @@ header {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 16px 10px;
+  padding: 12px 8px;
   text-align: center;
-  gap: 8px;
+  gap: 5px;
 }
 .stat {
   background: #09031488;
   backdrop-filter: blur(4px);
   border: 1px solid #ffffff44;
   border-radius: 12px;
-  padding: 8px 10px;
-  min-width: 72px;
+  padding: 7px 8px;
+  min-width: 58px;
 }
 .stat small {
   color: #e9d5ff;
   display: block;
-  margin-bottom: 4px;
-  font-size: 10px;
+  margin-bottom: 3px;
+  font-size: 9px;
 }
 .stat strong {
-  font-size: 19px;
+  font-size: 16px;
 }
 .audio-btn {
   border: 1px solid #ffffff55;
   background: #09031499;
   color: #fff;
   border-radius: 12px;
-  width: 44px;
-  height: 48px;
-  font-size: 18px;
+  width: 38px;
+  height: 44px;
+  font-size: 16px;
   cursor: pointer;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
-.audio-btn.muted {
-  opacity: 0.55;
+.audio-btn.muted { opacity: 0.55; }
+.audio-btn.hidden { display: none; }
+#buffBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 20px;
+  pointer-events: none;
+}
+.buff-pill {
+  background: #facc1522;
+  border: 1px solid #facc15aa;
+  color: #fef08a;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: bold;
 }
 #arena {
   position: absolute;
@@ -85,15 +103,42 @@ header {
   position: absolute;
   border: none;
   background: transparent;
-  font-size: 38px;
+  font-size: 40px;
   cursor: pointer;
   filter: drop-shadow(0 0 12px #ffffffaa);
-  animation: pop .25s ease-out;
+  animation: pop .22s ease-out;
   touch-action: manipulation;
+  line-height: 1;
+}
+.star.gold {
+  font-size: 46px;
+  filter: drop-shadow(0 0 18px #facc15);
+}
+.star.bomb {
+  font-size: 42px;
+  filter: drop-shadow(0 0 14px #ef4444);
+}
+.star.clock {
+  font-size: 40px;
+  filter: drop-shadow(0 0 14px #38bdf8);
 }
 @keyframes pop {
   from { transform: scale(0); }
   to { transform: scale(1); }
+}
+.float-text {
+  position: absolute;
+  z-index: 4;
+  font-weight: 900;
+  font-size: 16px;
+  pointer-events: none;
+  text-shadow: 0 2px 8px #000000cc;
+  animation: floatUp 0.75s ease-out forwards;
+  white-space: nowrap;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(1.15); }
 }
 .overlay {
   position: absolute;
@@ -102,34 +147,39 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #080014d9;
+  background: #080014df;
   text-align: center;
-  padding: 20px;
+  padding: 16px;
 }
-.overlay.hidden {
-  display: none;
-}
+.overlay.hidden { display: none; }
 .panel {
   width: 100%;
-  max-width: 375px;
+  max-width: 390px;
   max-height: 92dvh;
   overflow-y: auto;
-  padding: 22px 18px;
+  padding: 20px 16px;
   background: #1b0930;
   border: 1px solid #b45cff;
   border-radius: 22px;
   box-shadow: 0 0 35px #8e29ff55;
 }
 h1 {
-  font-size: 28px;
+  font-size: 26px;
   color: #d9a4ff;
   text-shadow: 0 0 18px #a52cff;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 13px;
+  color: #c4b5fd;
+  margin: 12px 0 6px;
+  text-align: left;
+  letter-spacing: 0.5px;
 }
 p {
   color: #d7c3eb;
-  line-height: 1.55;
-  margin-bottom: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
   font-size: 13px;
 }
 .name-input {
@@ -153,7 +203,7 @@ p {
   border: 1px solid #a94cff55;
   border-radius: 10px;
   padding: 7px 11px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 12px;
 }
 .switch-btn {
@@ -168,17 +218,17 @@ p {
 }
 .menu-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
 }
 .nav-btn {
   border: 1px solid #a94cff66;
   background: #110521;
   color: #e9d5ff;
   border-radius: 10px;
-  padding: 9px;
-  font-size: 13px;
+  padding: 8px 4px;
+  font-size: 12px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -187,18 +237,44 @@ p {
   color: #fff;
   border-color: #f0abfc;
 }
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.mode-btn {
+  border: 1px solid #a94cff55;
+  background: #110521;
+  color: #e9d5ff;
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mode-btn small {
+  display: block;
+  font-size: 10px;
+  color: #b99bd6;
+  margin-top: 2px;
+}
+.mode-btn.active {
+  border-color: #67e8f9;
+  background: #1d1038;
+  color: #fff;
+}
 .shop-list {
   display: grid;
-  gap: 8px;
+  gap: 7px;
   text-align: left;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .bg-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 9px 10px;
   border-radius: 12px;
   background: #110521;
   border: 1px solid #a94cff55;
@@ -209,7 +285,7 @@ p {
 }
 .bg-info strong {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   color: #fff;
 }
 .bg-info small {
@@ -221,8 +297,8 @@ p {
 .bg-action {
   border: none;
   border-radius: 9px;
-  padding: 7px 11px;
-  font-size: 12px;
+  padding: 7px 10px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
   flex-shrink: 0;
@@ -238,11 +314,32 @@ p {
   cursor: not-allowed;
 }
 .shop-msg {
-  min-height: 18px;
+  min-height: 16px;
   font-size: 12px;
   color: #fde047;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
+.lb-list {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.lb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #110521;
+  border: 1px solid #a94cff44;
+  font-size: 13px;
+}
+.lb-row.top1 {
+  border-color: #facc15;
+  background: #2b1d07;
+}
+.btn-stack { display: grid; gap: 9px; }
 button.start {
   width: 100%;
   border: none;
@@ -250,23 +347,41 @@ button.start {
   background: linear-gradient(90deg, #8d25ff, #d04cff);
   color: white;
   font-weight: bold;
-  font-size: 17px;
-  padding: 13px 24px;
+  font-size: 16px;
+  padding: 13px 22px;
   cursor: pointer;
   box-shadow: 0 0 20px #a52cff88;
 }
-.hidden-section {
-  display: none;
+button.secondary {
+  width: 100%;
+  border: 1px solid #b45cff;
+  border-radius: 12px;
+  background: #120624;
+  color: #f3dcff;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+.hidden-section { display: none; }
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #e9d5ff;
+  margin-bottom: 10px;
 }
 #hint {
   position: absolute;
-  bottom: 22px;
+  bottom: 16px;
   z-index: 2;
   width: 100%;
   text-align: center;
   color: #ffffff;
   text-shadow: 0 1px 6px #000000aa;
-  font-size: 13px;
+  font-size: 12px;
   pointer-events: none;
 }
 </style>
@@ -293,10 +408,12 @@ button.start {
       <strong id="best">0</strong>
     </div>
     <button class="audio-btn" id="audioBtn" type="button" aria-label="Toggle Sound" title="Mute / Unmute">🔊</button>
+    <button class="audio-btn hidden" id="pauseBtn" type="button" aria-label="Pause Game" title="Pause (P)">⏸</button>
   </header>
 
+  <div id="buffBar"></div>
   <div id="arena"></div>
-  <div id="hint">TAP BINTANG UNTUK SKOR & +45 KOIN ⭐</div>
+  <div id="hint">⭐ +45 Koin • 🌟 +3 Skor/+100 Koin • ⏳ +5s • 💣 -5s</div>
 
   <!-- LAYAR AKUN -->
   <div class="overlay" id="accountScreen">
@@ -308,7 +425,19 @@ button.start {
     </div>
   </div>
 
-  <!-- MENU UTAMA / TOKO BACKGROUND / GAME OVER -->
+  <!-- LAYAR PAUSE -->
+  <div class="overlay hidden" id="pauseScreen">
+    <div class="panel">
+      <h1>⏸ DIJEDA</h1>
+      <p>Permainan sementara dihentikan.</p>
+      <div class="btn-stack">
+        <button class="start" id="resumeBtn" type="button">LANJUTKAN</button>
+        <button class="secondary" id="pauseMenuBtn" type="button">KEMBALI KE MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU UTAMA / TOKO / LEADERBOARD / GAME OVER -->
   <div class="overlay hidden" id="menu">
     <div class="panel">
       <div class="account-row">
@@ -317,35 +446,67 @@ button.start {
       </div>
 
       <div class="menu-nav">
-        <button class="nav-btn active" id="tabMainBtn" type="button">MENU MAIN</button>
-        <button class="nav-btn" id="tabShopBtn" type="button">TOKO BG</button>
+        <button class="nav-btn active" id="tabMainBtn" type="button">MAIN</button>
+        <button class="nav-btn" id="tabShopBtn" type="button">TOKO</button>
+        <button class="nav-btn" id="tabRankBtn" type="button">RANK</button>
       </div>
 
+      <!-- TAB MAIN -->
       <div id="sectionMain">
         <h1 id="title">⭐ STAR CATCHER</h1>
-        <p id="description">
-          Tangkap bintang sebanyak mungkin dalam 30 detik!<br>
-          Tiap 1 bintang = +1 skor & +45 koin.
-        </p>
+        <p id="description">Tangkap bintang sebanyak mungkin & hindari bom!</p>
+        <div class="legend">
+          <span>⭐ +45 Koin</span>
+          <span>🌟 +3 Skor</span>
+          <span>⏳ +5s</span>
+          <span>💣 -5s</span>
+        </div>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-btn" data-mode="santuy" type="button"><b>SANTAI</b><small>45 detik</small></button>
+          <button class="mode-btn active" data-mode="normal" type="button"><b>NORMAL</b><small>30 detik</small></button>
+          <button class="mode-btn" data-mode="kilat" type="button"><b>KILAT</b><small>15 detik</small></button>
+        </div>
         <button class="start" id="startBtn" onclick="startGame()">MULAI MAIN</button>
       </div>
 
+      <!-- TAB TOKO -->
       <div id="sectionShop" class="hidden-section">
-        <h1>🖼️ TOKO BG</h1>
-        <p>Koin kamu: <b id="shopCoins">0</b> • Pilih atau beli background.</p>
-        <div class="shop-list" id="shopList"></div>
+        <h1>🛍️ TOKO</h1>
+        <p>Koin kamu: <b id="shopCoins">0</b></p>
         <div class="shop-msg" id="shopMsg"></div>
+
+        <h3>⚡ POWER-UP (1 RONDE)</h3>
+        <div class="shop-list" id="buffShopList"></div>
+
+        <h3>🖼️ BACKGROUND</h3>
+        <div class="shop-list" id="shopList"></div>
+
+        <h3>✨ TEMA IKON BINTANG</h3>
+        <div class="shop-list" id="skinShopList"></div>
+
         <button class="start" onclick="startGame()">MULAI MAIN</button>
+      </div>
+
+      <!-- TAB LEADERBOARD -->
+      <div id="sectionRank" class="hidden-section">
+        <h1>🏆 TOP 5 SKOR</h1>
+        <p>Papan peringkat lokal semua akun di perangkat ini.</p>
+        <div class="lb-list" id="lbList"></div>
+        <button class="start" onclick="openMenuTab('main')">KEMBALI</button>
       </div>
     </div>
   </div>
-
 </div>
 
 <script>
-// Opsional: isi databaseURL Firebase Realtime Database jika ingin simpan ke cloud
 const FIREBASE_DB_URL = "";
 const COIN_PER_STAR = 45;
+
+const MODES = {
+  santuy: { label: "Santai", time: 45, spawnMs: 750 },
+  normal: { label: "Normal", time: 30, spawnMs: 650 },
+  kilat:  { label: "Kilat",  time: 15, spawnMs: 500 }
+};
 
 const BG_THEMES = [
   {
@@ -357,8 +518,7 @@ const BG_THEMES = [
     decorHtml: `
       <div style="position:absolute;top:18%;left:12%;font-size:56px;opacity:.45">☁️</div>
       <div style="position:absolute;top:36%;right:14%;font-size:68px;opacity:.35">☁️</div>
-      <div style="position:absolute;bottom:18%;left:22%;font-size:50px;opacity:.35">☁️</div>
-    `
+      <div style="position:absolute;bottom:18%;left:22%;font-size:50px;opacity:.35">☁️</div>`
   },
   {
     id: "perumahan",
@@ -368,12 +528,9 @@ const BG_THEMES = [
     style: "linear-gradient(180deg, #312e81, #9d174d 55%, #f59e0b 82%, #1e1b4b 82%, #0f172a 100%)",
     decorHtml: `
       <div style="position:absolute;bottom:18%;left:6%;right:6%;display:flex;justify-content:space-around;align-items:flex-end;font-size:44px;opacity:.75">
-        <span>🏠</span>
-        <span>🏡</span>
-        <span>🏠</span>
+        <span>🏠</span><span>🏡</span><span>🏠</span>
       </div>
-      <div style="position:absolute;bottom:10%;left:0;right:0;height:28px;background:#1e293b;border-top:2px dashed #facc1588"></div>
-    `
+      <div style="position:absolute;bottom:10%;left:0;right:0;height:28px;background:#1e293b;border-top:2px dashed #facc1588"></div>`
   },
   {
     id: "luar_angkasa",
@@ -385,9 +542,7 @@ const BG_THEMES = [
       <div style="position:absolute;top:16%;left:18%;font-size:18px;opacity:.7">✦</div>
       <div style="position:absolute;top:28%;right:20%;font-size:14px;opacity:.6">✧</div>
       <div style="position:absolute;top:52%;left:12%;font-size:22px;opacity:.5">✦</div>
-      <div style="position:absolute;top:64%;right:16%;font-size:16px;opacity:.65">✧</div>
-      <div style="position:absolute;bottom:22%;left:45%;font-size:28px;opacity:.3">🪐</div>
-    `
+      <div style="position:absolute;bottom:22%;left:45%;font-size:28px;opacity:.3">🪐</div>`
   },
   {
     id: "dreamcore",
@@ -399,25 +554,45 @@ const BG_THEMES = [
       <div style="position:absolute;top:20%;right:16%;font-size:44px;opacity:.45">🌙</div>
       <div style="position:absolute;top:42%;left:14%;font-size:26px;opacity:.55">🫧</div>
       <div style="position:absolute;bottom:24%;right:22%;font-size:28px;opacity:.5">🫧</div>
-      <div style="position:absolute;bottom:14%;left:35%;font-size:22px;opacity:.6">✨</div>
-    `
+      <div style="position:absolute;bottom:14%;left:35%;font-size:22px;opacity:.6">✨</div>`
   }
+];
+
+const STAR_SKINS = [
+  { id: "classic", name: "⭐ Klasik",  desc: "Bintang kuning & ungu",  price: 0,   icons: ["⭐", "💜", "✨"] },
+  { id: "candy",   name: "🍬 Permen",  desc: "Ikon permen warna-warni", price: 300, icons: ["🍬", "🍭", "🍩"] },
+  { id: "crystal", name: "💎 Kristal", desc: "Permata & berlian berkilau", price: 600, icons: ["💎", "🔮", "💠"] }
+];
+
+const BUFF_ITEMS = [
+  { id: "extraTime", name: "⏱️ Waktu Ekstra", desc: "+10 detik di ronde berikutnya", price: 200 },
+  { id: "doubleCoin", name: "🪙 Koin 2x", desc: "Semua koin bintang digandakan 2x", price: 350 }
 ];
 
 const gameEl = document.getElementById("game");
 const bgLayer = document.getElementById("bgLayer");
+const buffBar = document.getElementById("buffBar");
 const arena = document.getElementById("arena");
 const accountScreen = document.getElementById("accountScreen");
+const pauseScreen = document.getElementById("pauseScreen");
+const pauseBtn = document.getElementById("pauseBtn");
+const resumeBtn = document.getElementById("resumeBtn");
+const pauseMenuBtn = document.getElementById("pauseMenuBtn");
 const nameInput = document.getElementById("nameInput");
 const accountBtn = document.getElementById("accountBtn");
 const switchBtn = document.getElementById("switchBtn");
 const pilotLabel = document.getElementById("pilotLabel");
 const tabMainBtn = document.getElementById("tabMainBtn");
 const tabShopBtn = document.getElementById("tabShopBtn");
+const tabRankBtn = document.getElementById("tabRankBtn");
 const sectionMain = document.getElementById("sectionMain");
 const sectionShop = document.getElementById("sectionShop");
+const sectionRank = document.getElementById("sectionRank");
 const shopCoins = document.getElementById("shopCoins");
 const shopList = document.getElementById("shopList");
+const buffShopList = document.getElementById("buffShopList");
+const skinShopList = document.getElementById("skinShopList");
+const lbList = document.getElementById("lbList");
 const shopMsg = document.getElementById("shopMsg");
 const audioBtn = document.getElementById("audioBtn");
 const menu = document.getElementById("menu");
@@ -426,66 +601,60 @@ const timeText = document.getElementById("time");
 const coinsText = document.getElementById("coins");
 const bestText = document.getElementById("best");
 
-// --- AUDIO ENGINE (WEB AUDIO API) ---
-let audioCtx = null;
-let masterGain = null;
-let musicTimer = null;
-let musicStep = 0;
+// --- AUDIO ENGINE ---
+let audioCtx = null, masterGain = null, musicTimer = null, musicStep = 0;
 let muted = localStorage.getItem("starMuted") === "1";
 
 function syncAudioButton() {
   audioBtn.textContent = muted ? "🔇" : "🔊";
   audioBtn.classList.toggle("muted", muted);
-  if (masterGain && audioCtx) {
-    masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.45, audioCtx.currentTime, 0.02);
-  }
+  if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.45, audioCtx.currentTime, 0.02);
 }
 
 async function ensureAudio() {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) return false;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
   if (!audioCtx) {
-    audioCtx = new AudioContext();
+    audioCtx = new AC();
     masterGain = audioCtx.createGain();
     masterGain.gain.value = muted ? 0.0001 : 0.45;
     masterGain.connect(audioCtx.destination);
   }
-  if (audioCtx.state === "suspended") {
-    try { await audioCtx.resume(); } catch (_) {}
-  }
+  if (audioCtx.state === "suspended") { try { await audioCtx.resume(); } catch (_) {} }
   return audioCtx.state === "running";
 }
 
 function playNote(freq, dur, type = "sine", vol = 0.2, slide = 0) {
   if (muted || !audioCtx || audioCtx.state !== "running") return;
   const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
   if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(50, freq + slide), now + dur);
   gain.gain.setValueAtTime(0.0005, now);
   gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 0.01);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-  osc.connect(gain);
-  gain.connect(masterGain);
-  osc.start(now);
-  osc.stop(now + dur + 0.02);
+  osc.connect(gain); gain.connect(masterGain);
+  osc.start(now); osc.stop(now + dur + 0.02);
 }
 
 function playSfx(type, comboCount = 0) {
   ensureAudio().then(ok => {
     if (!ok || muted) return;
-    if (type === "click") {
-      playNote(580, 0.07, "triangle", 0.18, 120);
-    } else if (type === "start") {
+    if (type === "click") playNote(580, 0.07, "triangle", 0.18, 120);
+    else if (type === "start") {
       playNote(440, 0.1, "triangle", 0.24, 90);
       setTimeout(() => playNote(554.37, 0.1, "triangle", 0.24, 110), 75);
       setTimeout(() => playNote(659.25, 0.18, "sine", 0.26, 150), 150);
     } else if (type === "catch") {
-      const pitchMult = Math.pow(1.05, Math.min(comboCount, 10));
-      playNote(740 * pitchMult, 0.08, "sine", 0.28, 220);
-      setTimeout(() => playNote(1108.73 * pitchMult, 0.12, "triangle", 0.2, 180), 45);
+      const m = Math.pow(1.05, Math.min(comboCount, 10));
+      playNote(740 * m, 0.08, "sine", 0.28, 220);
+      setTimeout(() => playNote(1108.73 * m, 0.12, "triangle", 0.2, 180), 45);
+    } else if (type === "gold") {
+      playNote(880, 0.09, "sine", 0.28, 260);
+      setTimeout(() => playNote(1318.5, 0.16, "triangle", 0.26, 200), 60);
+    } else if (type === "bomb") {
+      playNote(180, 0.24, "sawtooth", 0.3, -120);
     } else if (type === "tick") {
       playNote(880, 0.05, "square", 0.08, -60);
     } else if (type === "gameover") {
@@ -496,44 +665,28 @@ function playSfx(type, comboCount = 0) {
   });
 }
 
-const bgmMelody = [
-  523.25, 659.25, 783.99, 659.25,
-  587.33, 698.46, 880.00, 698.46,
-  493.88, 659.25, 783.99, 659.25,
-  523.25, 783.99, 1046.5, 783.99
-];
-const bgmBass = [
-  130.81, 0, 130.81, 0,
-  146.83, 0, 146.83, 0,
-  123.47, 0, 123.47, 0,
-  130.81, 0, 196.00, 0
-];
+const bgmMelody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,493.88,659.25,783.99,659.25,523.25,783.99,1046.5,783.99];
+const bgmBass = [130.81,0,130.81,0,146.83,0,146.83,0,123.47,0,123.47,0,130.81,0,196,0];
 
 function startBgm() {
   stopBgm();
   musicStep = 0;
   ensureAudio().then(ok => {
-    if (!ok || !playing) return;
-    const tickBgm = () => {
-      if (!playing) return;
-      const idx = musicStep % bgmMelody.length;
+    if (!ok || !playing || paused) return;
+    const tick = () => {
+      if (!playing || paused) return;
+      const i = musicStep % bgmMelody.length;
       if (!muted && audioCtx && audioCtx.state === "running") {
-        if (bgmBass[idx] > 0) playNote(bgmBass[idx], 0.22, "triangle", 0.15, 0);
-        playNote(bgmMelody[idx], 0.14, "sine", 0.11, 20);
+        if (bgmBass[i] > 0) playNote(bgmBass[i], 0.22, "triangle", 0.15, 0);
+        playNote(bgmMelody[i], 0.14, "sine", 0.11, 20);
       }
       musicStep++;
-      musicTimer = setTimeout(tickBgm, 190);
+      musicTimer = setTimeout(tick, currentMode === "kilat" ? 155 : 190);
     };
-    tickBgm();
+    tick();
   });
 }
-
-function stopBgm() {
-  if (musicTimer) {
-    clearTimeout(musicTimer);
-    musicTimer = null;
-  }
-}
+function stopBgm() { if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
 
 audioBtn.addEventListener("click", () => {
   muted = !muted;
@@ -543,39 +696,58 @@ audioBtn.addEventListener("click", () => {
 });
 syncAudioButton();
 
-// --- ACCOUNT, SHOP & STORAGE ---
+// --- STATE, ACCOUNT & STORAGE ---
 let activeName = localStorage.getItem("starAccountName") || "";
 let activeSlug = localStorage.getItem("starAccountSlug") || "";
+let currentMode = "normal";
+let score = 0, time = 30, combo = 0, playing = false, paused = false;
+let timer, spawnTimer, best = 0, coins = 0;
+let ownedBgs = [], activeBg = null;
+let ownedSkins = ["classic"], activeSkin = "classic";
+let pendingBuffs = { extraTime: false, doubleCoin: false };
+let activeRunDoubleCoin = false;
 
-let score = 0;
-let time = 30;
-let combo = 0;
-let playing = false;
-let timer;
-let spawnTimer;
-let best = 0;
-let coins = 0;
-let ownedBgs = [];
-let activeBg = null;
+const slugify = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "player";
+const keyFor = f => `star_${activeSlug}_${f}`;
 
-function slugify(name) {
-  return String(name || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "player";
+function updateLeaderboard(name, bestScore) {
+  let lb = [];
+  try { lb = JSON.parse(localStorage.getItem("starLeaderboard") || "[]"); } catch (_) {}
+  if (!Array.isArray(lb)) lb = [];
+  const slug = slugify(name);
+  const idx = lb.findIndex(item => item.slug === slug);
+  if (idx >= 0) {
+    if (bestScore > lb[idx].best) lb[idx].best = bestScore;
+    lb[idx].name = name;
+  } else {
+    lb.push({ slug, name, best: bestScore });
+  }
+  lb.sort((a, b) => b.best - a.best);
+  localStorage.setItem("starLeaderboard", JSON.stringify(lb.slice(0, 20)));
 }
 
-function keyFor(field) {
-  return `star_${activeSlug}_${field}`;
-}
-
-function applyDefaultVoidStyle() {
-  activeBg = null;
-  gameEl.style.background = "radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d)";
-  bgLayer.innerHTML = "";
+function renderLeaderboard() {
+  let lb = [];
+  try { lb = JSON.parse(localStorage.getItem("starLeaderboard") || "[]"); } catch (_) {}
+  const top5 = Array.isArray(lb) ? lb.slice(0, 5) : [];
+  if (!top5.length) {
+    lbList.innerHTML = `<div class="lb-row"><span>Belum ada skor tersimpan</span><b>-</b></div>`;
+    return;
+  }
+  lbList.innerHTML = top5.map((row, i) => `
+    <div class="lb-row ${i === 0 ? "top1" : ""}">
+      <span><b>#${i + 1}</b> ${row.name}</span>
+      <b>${row.best} pts</b>
+    </div>
+  `).join("");
 }
 
 function applyBackground(bgId) {
   const theme = BG_THEMES.find(b => b.id === bgId);
   if (!theme) {
-    applyDefaultVoidStyle();
+    activeBg = null;
+    gameEl.style.background = "radial-gradient(circle at 50% 40%, #32105b, #100020 65%, #05000d)";
+    bgLayer.innerHTML = "";
     return;
   }
   activeBg = theme.id;
@@ -585,105 +757,138 @@ function applyBackground(bgId) {
 
 function renderShop() {
   shopCoins.textContent = coins;
+
+  // Buff shop
+  buffShopList.innerHTML = "";
+  BUFF_ITEMS.forEach(item => {
+    const owned = Boolean(pendingBuffs[item.id]);
+    const row = document.createElement("div");
+    row.className = "bg-item" + (owned ? " active" : "");
+    row.innerHTML = `<div class="bg-info"><strong>${item.name}</strong><small>${item.desc}</small></div>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bg-action" + (owned ? " equipped" : "");
+    btn.textContent = owned ? "SIAP" : `BELI (${item.price})`;
+    btn.disabled = owned || coins < item.price;
+    btn.onclick = () => {
+      if (owned || coins < item.price) return;
+      coins -= item.price;
+      pendingBuffs[item.id] = true;
+      coinsText.textContent = coins;
+      saveUserData();
+      renderShop();
+      shopMsg.textContent = `${item.name} aktif untuk ronde berikutnya!`;
+      playSfx("start");
+    };
+    row.appendChild(btn);
+    buffShopList.appendChild(row);
+  });
+
+  // BG shop
   shopList.innerHTML = "";
   BG_THEMES.forEach(item => {
     const isOwned = ownedBgs.includes(item.id);
     const isEquipped = activeBg === item.id;
     const row = document.createElement("div");
     row.className = "bg-item" + (isEquipped ? " active" : "");
-
-    const info = document.createElement("div");
-    info.className = "bg-info";
-    info.innerHTML = `<strong>${item.name}</strong><small>${item.desc}</small>`;
-
+    row.innerHTML = `<div class="bg-info"><strong>${item.name}</strong><small>${item.desc}</small></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "bg-action" + (isEquipped ? " equipped" : "");
-    if (isEquipped) {
-      btn.textContent = "DIPAKAI";
-      btn.disabled = true;
-    } else if (isOwned) {
+    if (isEquipped) { btn.textContent = "DIPAKAI"; btn.disabled = true; }
+    else if (isOwned) {
       btn.textContent = "PAKAI";
       btn.onclick = () => {
-        applyBackground(item.id);
-        saveUserData();
-        renderShop();
-        shopMsg.textContent = `Background ${item.name} dipasang!`;
-        playSfx("click");
+        applyBackground(item.id); saveUserData(); renderShop();
+        shopMsg.textContent = `Background ${item.name} dipasang!`; playSfx("click");
       };
     } else {
       btn.textContent = `BELI (${item.price})`;
       btn.disabled = coins < item.price;
       btn.onclick = () => {
         if (coins < item.price) return;
-        coins -= item.price;
-        if (!ownedBgs.includes(item.id)) ownedBgs.push(item.id);
-        applyBackground(item.id);
-        coinsText.textContent = coins;
-        saveUserData();
-        renderShop();
-        shopMsg.textContent = `Berhasil membeli ${item.name}!`;
-        playSfx("start");
+        coins -= item.price; ownedBgs.push(item.id);
+        applyBackground(item.id); coinsText.textContent = coins;
+        saveUserData(); renderShop();
+        shopMsg.textContent = `Berhasil membeli ${item.name}!`; playSfx("start");
       };
     }
-
-    row.appendChild(info);
     row.appendChild(btn);
     shopList.appendChild(row);
+  });
+
+  // Icon skin shop
+  skinShopList.innerHTML = "";
+  STAR_SKINS.forEach(item => {
+    const isOwned = item.price === 0 || ownedSkins.includes(item.id);
+    const isEquipped = activeSkin === item.id;
+    const row = document.createElement("div");
+    row.className = "bg-item" + (isEquipped ? " active" : "");
+    row.innerHTML = `<div class="bg-info"><strong>${item.name}</strong><small>${item.desc}</small></div>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bg-action" + (isEquipped ? " equipped" : "");
+    if (isEquipped) { btn.textContent = "DIPAKAI"; btn.disabled = true; }
+    else if (isOwned) {
+      btn.textContent = "PAKAI";
+      btn.onclick = () => {
+        activeSkin = item.id; saveUserData(); renderShop();
+        shopMsg.textContent = `Tema ikon ${item.name} dipasang!`; playSfx("click");
+      };
+    } else {
+      btn.textContent = `BELI (${item.price})`;
+      btn.disabled = coins < item.price;
+      btn.onclick = () => {
+        if (coins < item.price) return;
+        coins -= item.price; ownedSkins.push(item.id); activeSkin = item.id;
+        coinsText.textContent = coins; saveUserData(); renderShop();
+        shopMsg.textContent = `Berhasil membeli ${item.name}!`; playSfx("start");
+      };
+    }
+    row.appendChild(btn);
+    skinShopList.appendChild(row);
   });
 }
 
 function openMenuTab(tab) {
-  const isMain = tab === "main";
-  tabMainBtn.classList.toggle("active", isMain);
-  tabShopBtn.classList.toggle("active", !isMain);
-  sectionMain.classList.toggle("hidden-section", !isMain);
-  sectionShop.classList.toggle("hidden-section", isMain);
+  tabMainBtn.classList.toggle("active", tab === "main");
+  tabShopBtn.classList.toggle("active", tab === "shop");
+  tabRankBtn.classList.toggle("active", tab === "rank");
+  sectionMain.classList.toggle("hidden-section", tab !== "main");
+  sectionShop.classList.toggle("hidden-section", tab !== "shop");
+  sectionRank.classList.toggle("hidden-section", tab !== "rank");
   shopMsg.textContent = "";
-  if (!isMain) renderShop();
+  if (tab === "shop") renderShop();
+  if (tab === "rank") renderLeaderboard();
   playSfx("click");
 }
 
 tabMainBtn.addEventListener("click", () => openMenuTab("main"));
 tabShopBtn.addEventListener("click", () => openMenuTab("shop"));
+tabRankBtn.addEventListener("click", () => openMenuTab("rank"));
+
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentMode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+    playSfx("click");
+  });
+});
 
 function loadUserData() {
   best = Number(localStorage.getItem(keyFor("best")) || 0);
   coins = Number(localStorage.getItem(keyFor("coins")) || 0);
-  try {
-    const parsed = JSON.parse(localStorage.getItem(keyFor("ownedBgs")) || "[]");
-    ownedBgs = Array.isArray(parsed) ? parsed.filter(id => BG_THEMES.some(b => b.id === id)) : [];
-  } catch (_) {
-    ownedBgs = [];
-  }
+  try { ownedBgs = JSON.parse(localStorage.getItem(keyFor("ownedBgs")) || "[]"); } catch (_) { ownedBgs = []; }
+  try { ownedSkins = JSON.parse(localStorage.getItem(keyFor("ownedSkins")) || '["classic"]'); } catch (_) { ownedSkins = ["classic"]; }
+  if (!ownedSkins.includes("classic")) ownedSkins.push("classic");
+  activeSkin = localStorage.getItem(keyFor("activeSkin")) || "classic";
+  try { pendingBuffs = JSON.parse(localStorage.getItem(keyFor("pendingBuffs")) || '{"extraTime":false,"doubleCoin":false}'); } catch (_) { pendingBuffs = { extraTime: false, doubleCoin: false }; }
   const savedBg = localStorage.getItem(keyFor("activeBg"));
-  if (savedBg && ownedBgs.includes(savedBg)) {
-    applyBackground(savedBg);
-  } else {
-    applyDefaultVoidStyle();
-  }
+  applyBackground(savedBg && ownedBgs.includes(savedBg) ? savedBg : null);
   bestText.textContent = best;
   coinsText.textContent = coins;
   pilotLabel.textContent = `AKUN: ${activeName.toUpperCase()}`;
-
-  if (FIREBASE_DB_URL && activeSlug) {
-    const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/starCatcher/${encodeURIComponent(activeSlug)}.json`;
-    fetch(url).then(r => r.ok ? r.json() : null).then(remote => {
-      if (!remote) return;
-      best = Math.max(best, Number(remote.best) || 0);
-      coins = Math.max(coins, Number(remote.coins) || 0);
-      if (Array.isArray(remote.ownedBgs)) {
-        ownedBgs = Array.from(new Set([...ownedBgs, ...remote.ownedBgs.filter(id => BG_THEMES.some(b => b.id === id))]));
-      }
-      if (remote.activeBg && ownedBgs.includes(remote.activeBg)) {
-        applyBackground(remote.activeBg);
-      }
-      saveUserData();
-      bestText.textContent = best;
-      coinsText.textContent = coins;
-      renderShop();
-    }).catch(() => {});
-  }
+  updateLeaderboard(activeName, best);
 }
 
 function saveUserData() {
@@ -691,59 +896,34 @@ function saveUserData() {
   localStorage.setItem(keyFor("best"), best);
   localStorage.setItem(keyFor("coins"), coins);
   localStorage.setItem(keyFor("ownedBgs"), JSON.stringify(ownedBgs));
-  if (activeBg) {
-    localStorage.setItem(keyFor("activeBg"), activeBg);
-  } else {
-    localStorage.removeItem(keyFor("activeBg"));
-  }
-  if (FIREBASE_DB_URL) {
-    const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/starCatcher/${encodeURIComponent(activeSlug)}.json`;
-    fetch(url, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: activeName,
-        best,
-        coins,
-        ownedBgs,
-        activeBg,
-        updatedAt: Date.now()
-      })
-    }).catch(() => {});
-  }
+  localStorage.setItem(keyFor("ownedSkins"), JSON.stringify(ownedSkins));
+  localStorage.setItem(keyFor("activeSkin"), activeSkin);
+  localStorage.setItem(keyFor("pendingBuffs"), JSON.stringify(pendingBuffs));
+  if (activeBg) localStorage.setItem(keyFor("activeBg"), activeBg);
+  else localStorage.removeItem(keyFor("activeBg"));
+  updateLeaderboard(activeName, best);
 }
 
 function loginWithName() {
   const clean = nameInput.value.trim();
-  if (!clean) {
-    nameInput.focus();
-    return;
-  }
-  activeName = clean;
-  activeSlug = slugify(clean);
+  if (!clean) { nameInput.focus(); return; }
+  activeName = clean; activeSlug = slugify(clean);
   localStorage.setItem("starAccountName", activeName);
   localStorage.setItem("starAccountSlug", activeSlug);
   loadUserData();
   accountScreen.classList.add("hidden");
   menu.classList.remove("hidden");
   openMenuTab("main");
-  playSfx("click");
 }
 
 accountBtn.addEventListener("click", loginWithName);
-nameInput.addEventListener("keydown", e => {
-  if (e.key === "Enter") loginWithName();
-});
+nameInput.addEventListener("keydown", e => { if (e.key === "Enter") loginWithName(); });
 switchBtn.addEventListener("click", () => {
-  playing = false;
-  stopBgm();
-  clearInterval(timer);
-  clearInterval(spawnTimer);
-  arena.innerHTML = "";
-  menu.classList.add("hidden");
-  nameInput.value = activeName;
-  accountScreen.classList.remove("hidden");
-  playSfx("click");
+  playing = false; paused = false; stopBgm();
+  clearInterval(timer); clearInterval(spawnTimer); arena.innerHTML = "";
+  pauseBtn.classList.add("hidden"); pauseScreen.classList.add("hidden");
+  menu.classList.add("hidden"); nameInput.value = activeName;
+  accountScreen.classList.remove("hidden"); playSfx("click");
 });
 
 if (activeName && activeSlug) {
@@ -752,95 +932,177 @@ if (activeName && activeSlug) {
   menu.classList.remove("hidden");
 }
 
-// --- GAMEPLAY ---
-function spawnStar() {
+// --- PAUSE & MENU ---
+function togglePause() {
   if (!playing) return;
+  paused = !paused;
+  if (paused) {
+    clearInterval(timer); clearInterval(spawnTimer); stopBgm();
+    pauseScreen.classList.remove("hidden"); playSfx("click");
+  } else {
+    pauseScreen.classList.add("hidden"); playSfx("click"); startBgm();
+    spawnTimer = setInterval(spawnItem, MODES[currentMode].spawnMs);
+    timer = setInterval(tickTimer, 1000);
+  }
+}
 
-  const star = document.createElement("button");
-  star.className = "star";
-  star.textContent = ["⭐","🌟","💜","✨"][Math.floor(Math.random()*4)];
+function backToMainMenu() {
+  playing = false; paused = false;
+  clearInterval(timer); clearInterval(spawnTimer); stopBgm();
+  arena.innerHTML = ""; buffBar.innerHTML = "";
+  pauseBtn.classList.add("hidden"); pauseScreen.classList.add("hidden");
+  document.getElementById("title").textContent = "⭐ STAR CATCHER";
+  document.getElementById("description").textContent = "Tangkap bintang sebanyak mungkin & hindari bom!";
+  document.getElementById("startBtn").textContent = "MULAI MAIN";
+  openMenuTab("main");
+  menu.classList.remove("hidden");
+}
 
-  const maxX = Math.max(0, arena.clientWidth - 55);
-  const maxY = Math.max(0, arena.clientHeight - 65);
+pauseBtn.addEventListener("click", togglePause);
+resumeBtn.addEventListener("click", togglePause);
+pauseMenuBtn.addEventListener("click", backToMainMenu);
+window.addEventListener("keydown", e => {
+  if ((e.key === "p" || e.key === "P" || e.key === "Escape") && playing) togglePause();
+});
 
-  star.style.left = Math.random() * maxX + "px";
-  star.style.top = Math.random() * maxY + "px";
+// --- POPUP TEXT ---
+function showFloat(x, y, text, color = "#fef08a") {
+  const el = document.createElement("div");
+  el.className = "float-text";
+  el.textContent = text;
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  el.style.color = color;
+  arena.appendChild(el);
+  setTimeout(() => el.remove(), 760);
+}
 
-  star.onclick = function() {
-    if (!playing) return;
-    score += 1;
-    coins += COIN_PER_STAR;
-    combo += 1;
-    scoreText.textContent = score;
-    coinsText.textContent = coins;
-    playSfx("catch", combo);
-    saveUserData();
-    star.remove();
-    spawnStar();
+// --- GAMEPLAY ---
+function spawnItem() {
+  if (!playing || paused) return;
+
+  const r = Math.random();
+  let kind = "normal";
+  if (r < 0.14) kind = "bomb";
+  else if (r < 0.22) kind = "clock";
+  else if (r < 0.34) kind = "gold";
+
+  const el = document.createElement("button");
+  el.className = "star " + (kind !== "normal" ? kind : "");
+  const skinObj = STAR_SKINS.find(s => s.id === activeSkin) || STAR_SKINS[0];
+
+  if (kind === "bomb") el.textContent = "💣";
+  else if (kind === "clock") el.textContent = "⏳";
+  else if (kind === "gold") el.textContent = "🌟";
+  else el.textContent = skinObj.icons[Math.floor(Math.random() * skinObj.icons.length)];
+
+  const maxX = Math.max(0, arena.clientWidth - 56);
+  const maxY = Math.max(0, arena.clientHeight - 70);
+  const px = Math.random() * maxX;
+  const py = Math.random() * maxY;
+  el.style.left = px + "px";
+  el.style.top = py + "px";
+
+  el.onclick = () => {
+    if (!playing || paused) return;
+    const coinMult = activeRunDoubleCoin ? 2 : 1;
+
+    if (kind === "bomb") {
+      combo = 0;
+      time = Math.max(0, time - 5);
+      timeText.textContent = time;
+      showFloat(px + 20, py, "-5s 💣", "#f87171");
+      playSfx("bomb");
+      if (time <= 0) { endGame(); return; }
+    } else if (kind === "clock") {
+      time += 5;
+      timeText.textContent = time;
+      showFloat(px + 20, py, "+5s ⏳", "#38bdf8");
+      playSfx("gold");
+    } else if (kind === "gold") {
+      combo++;
+      const gainCoin = 100 * coinMult;
+      score += 3; coins += gainCoin;
+      scoreText.textContent = score; coinsText.textContent = coins;
+      showFloat(px + 20, py, `+3 • +${gainCoin}`, "#fde047");
+      playSfx("gold");
+      saveUserData();
+    } else {
+      combo++;
+      const gainCoin = COIN_PER_STAR * coinMult;
+      score += 1; coins += gainCoin;
+      scoreText.textContent = score; coinsText.textContent = coins;
+      const label = combo >= 3 ? `+${gainCoin} • x${combo}!` : `+${gainCoin}`;
+      showFloat(px + 20, py, label, combo >= 3 ? "#f472b6" : "#fef08a");
+      playSfx("catch", combo);
+      saveUserData();
+    }
+
+    el.remove();
+    spawnItem();
   };
 
-  arena.appendChild(star);
-
+  arena.appendChild(el);
   setTimeout(() => {
-    if (star.isConnected) {
-      combo = 0;
-      star.remove();
+    if (el.isConnected && !paused) {
+      if (kind === "normal" || kind === "gold") combo = 0;
+      el.remove();
     }
   }, 1500);
 }
 
+function tickTimer() {
+  if (!playing || paused) return;
+  time--;
+  timeText.textContent = time;
+  if (time > 0 && time <= 5) playSfx("tick");
+  if (time <= 0) endGame();
+}
+
 function startGame() {
-  if (!activeSlug) {
-    accountScreen.classList.remove("hidden");
-    menu.classList.add("hidden");
-    return;
-  }
-  score = 0;
-  time = 30;
-  combo = 0;
-  playing = true;
+  if (!activeSlug) { accountScreen.classList.remove("hidden"); menu.classList.add("hidden"); return; }
+  const modeCfg = MODES[currentMode] || MODES.normal;
+  score = 0; combo = 0; playing = true; paused = false;
+  time = modeCfg.time + (pendingBuffs.extraTime ? 10 : 0);
+  activeRunDoubleCoin = Boolean(pendingBuffs.doubleCoin);
+
+  buffBar.innerHTML = "";
+  if (pendingBuffs.extraTime) buffBar.innerHTML += `<span class="buff-pill">⏱️ +10s AKTIF</span>`;
+  if (activeRunDoubleCoin) buffBar.innerHTML += `<span class="buff-pill">🪙 KOIN 2x</span>`;
+
+  pendingBuffs.extraTime = false;
+  pendingBuffs.doubleCoin = false;
+  saveUserData();
 
   scoreText.textContent = score;
   timeText.textContent = time;
   arena.innerHTML = "";
   menu.classList.add("hidden");
+  pauseScreen.classList.add("hidden");
+  pauseBtn.classList.remove("hidden");
 
   playSfx("start");
   startBgm();
-
-  spawnStar();
-  spawnTimer = setInterval(spawnStar, 650);
-
-  timer = setInterval(() => {
-    time--;
-    timeText.textContent = time;
-    if (time > 0 && time <= 5) playSfx("tick");
-
-    if (time <= 0) endGame();
-  }, 1000);
+  spawnItem();
+  spawnTimer = setInterval(spawnItem, modeCfg.spawnMs);
+  timer = setInterval(tickTimer, 1000);
 }
 
 function endGame() {
-  playing = false;
-  stopBgm();
-  clearInterval(timer);
-  clearInterval(spawnTimer);
-  arena.innerHTML = "";
+  playing = false; paused = false; stopBgm();
+  clearInterval(timer); clearInterval(spawnTimer);
+  arena.innerHTML = ""; buffBar.innerHTML = "";
+  pauseBtn.classList.add("hidden"); pauseScreen.classList.add("hidden");
   playSfx("gameover");
 
-  if (score > best) {
-    best = score;
-    bestText.textContent = best;
-  }
+  if (score > best) { best = score; bestText.textContent = best; }
   saveUserData();
 
   openMenuTab("main");
   document.getElementById("title").textContent = "🎉 GAME OVER!";
   document.getElementById("description").innerHTML =
-    "Skor kamu: <b>" + score + "</b> • Total koin: <b>" + coins + "</b><br>" +
-    "Rekor tertinggi: <b>" + best + "</b><br><br>" +
-    (score >= 25 ? "Hebat! Refleksmu luar biasa!" : "Coba lagi dan pecahkan rekor!");
-
+    "Mode: <b>" + MODES[currentMode].label + "</b> • Skor: <b>" + score + "</b><br>" +
+    "Total koin: <b>" + coins + "</b> • Rekor: <b>" + best + "</b>";
   document.getElementById("startBtn").textContent = "MAIN LAGI";
   menu.classList.remove("hidden");
 }

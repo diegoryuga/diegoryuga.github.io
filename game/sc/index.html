@@ -98,8 +98,6 @@ header {
 .tag.boss { border-color: #f43f5e99; background: rgba(159, 18, 57, 0.65); color: #fecdd3; }
 .tag.shield { border-color: #4ade8099; background: rgba(21, 128, 61, 0.45); color: #bbf7d0; }
 .tag.magnet { border-color: #f472b699; background: rgba(157, 23, 77, 0.45); color: #fbcfe8; }
-.tag.freeze { border-color: #7dd3fc99; background: rgba(3, 105, 161, 0.45); color: #e0f2fe; }
-.tag.clover { border-color: #22c55e99; background: rgba(20, 83, 45, 0.5); color: #dcfce7; }
 #comboWrap {
   position: absolute;
   top: 78px;
@@ -396,11 +394,10 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
     <button class="t-btn" id="btnRight" type="button">KANAN ➡</button>
   </div>
 
-  <!-- MENU UTAMA / TOKO / GACHA / PROGRES -->
   <div class="overlay" id="menuOverlay">
     <div class="card">
       <h1 id="menuTitle">STAR CATCHER</h1>
-      <p id="menuDesc">Tangkap bintang, rangkai rasi, hindari meteor & black hole!</p>
+      <p id="menuDesc">Tangkap bintang jatuh dan hindari meteor sebelum nyawa habis!</p>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="play" type="button">MAIN</button>
@@ -409,7 +406,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <button class="tab-btn" data-tab="prog" type="button">🏅 PROGRES</button>
       </div>
 
-      <!-- TAB MAIN -->
       <div class="tab-sec active" id="tabPlay">
         <span class="opt-label">MODE</span>
         <div class="opt-row" id="modeGroup">
@@ -431,7 +427,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <button class="btn-primary" id="startBtn" type="button">MULAI TANGKAP</button>
       </div>
 
-      <!-- TAB TOKO (HARGA 8000–20000) -->
       <div class="tab-sec" id="tabShop">
         <p>Bank Berlian kamu: <b id="shopBank">0</b> 💎</p>
         <div class="subtabs">
@@ -443,7 +438,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <button class="btn-primary" id="shopStartBtn" type="button">MULAI TANGKAP</button>
       </div>
 
-      <!-- TAB GACHA -->
       <div class="tab-sec" id="tabGacha">
         <div class="gacha-box">
           <p>Bank Berlian kamu: <b id="gachaBank">0</b> 💎</p>
@@ -454,7 +448,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI TANGKAP</button>
       </div>
 
-      <!-- TAB PROGRES -->
       <div class="tab-sec" id="tabProg">
         <span class="opt-label">MISI HARIAN</span>
         <div class="list-box" id="missionList"></div>
@@ -468,7 +461,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
     </div>
   </div>
 
-  <!-- MENU JEDA -->
   <div class="overlay hidden" id="pauseOverlay">
     <div class="card">
       <h1>⏸ DIJEDA</h1>
@@ -515,7 +507,6 @@ const resetProgBtn = document.getElementById("resetProgBtn");
 
 const GACHA_COST = 1000;
 
-// --- TOKO (HARGA 8000–20000) ---
 const SKY_SHOP = [
   { id: "deepspace", name: "Deep Space",    desc: "Langit malam biru tua berbintang",   price: 0,     top: "#040614", mid: "#0c1736", bot: "#060918", accent: "#38bdf8" },
   { id: "aurora",    name: "Aurora Sky",    desc: "Cahaya kutub hijau & sian lembut",   price: 8000,  top: "#031d24", mid: "#0b3b3c", bot: "#061224", accent: "#4ade80" },
@@ -524,13 +515,11 @@ const SKY_SHOP = [
 ];
 
 const CATCHER_SHOP = [
-  { id: "net",     name: "Jaring Cahaya",    desc: "Busur energi sian standar",       price: 0,     color: "#38bdf8", glow: "rgba(56,189,248,0.55)" },
-  { id: "dome",    name: "Kubah Energi",     desc: "Kubah pelindung bercahaya hijau",  price: 8500,  color: "#4ade80", glow: "rgba(74,222,128,0.55)" },
-  { id: "crystal", name: "Keranjang Kristal",desc: "Wadah kristal pink berkilau",     price: 14000, color: "#f472b6", glow: "rgba(244,114,182,0.55)" },
-  { id: "plasma",  name: "Cincin Plasma",    desc: "Cincin emas energi tinggi",       price: 20000, color: "#facc15", glow: "rgba(250,204,21,0.6)" }
+  { id: "net",     name: "Jaring Cahaya",     desc: "Busur energi sian standar",       price: 0,     color: "#38bdf8", glow: "rgba(56,189,248,0.55)" },
+  { id: "dome",    name: "Kubah Energi",      desc: "Kubah pelindung bercahaya hijau",  price: 8500,  color: "#4ade80", glow: "rgba(74,222,128,0.55)" },
+  { id: "crystal", name: "Keranjang Kristal", desc: "Wadah kristal pink berkilau",     price: 14000, color: "#f472b6", glow: "rgba(244,114,182,0.55)" },
+  { id: "plasma",  name: "Cincin Plasma",     desc: "Cincin emas energi tinggi",       price: 20000, color: "#facc15", glow: "rgba(250,204,21,0.6)" }
 ];
-
-const STAR_COLORS = ["#fde047", "#67e8f9", "#f472b6"];
 
 let bestScore = Number(localStorage.getItem("scBest") || 0);
 let crystalBank = Number(localStorage.getItem("scBank") || 0);
@@ -576,7 +565,6 @@ function saveMeta() {
   localStorage.setItem("scMissions", JSON.stringify(missionState));
 }
 
-// --- AUDIO ---
 let actx = null, bgmTimer = null, bgmStep = 0;
 let bgmOn = localStorage.getItem("scBgm") !== "0";
 let sfxOn = localStorage.getItem("scSfx") !== "0";
@@ -610,8 +598,7 @@ function startBgm() {
   if (!bgmOn || state !== "playing") return;
   bgmTimer = setInterval(() => {
     if (state !== "playing" || !bgmOn) return;
-    const rate = player.rushTimer > 0 ? 1.25 : 1;
-    beep(notes[bgmStep % notes.length] * rate, 0.2, "triangle", 0.045, 0, true);
+    beep(notes[bgmStep % notes.length], 0.2, "triangle", 0.045, 0, true);
     bgmStep++;
   }, 270);
 }
@@ -626,7 +613,6 @@ sfxBtn.addEventListener("click", () => {
   syncAudioBtns(); if (sfxOn) beep(640, 0.07, "triangle", 0.14, 120);
 });
 
-// --- UI RENDERS ---
 function renderShop() {
   shopBank.textContent = crystalBank;
   gachaBank.textContent = crystalBank;
@@ -764,7 +750,6 @@ function renderProgress() {
   }
 }
 
-// --- CANVAS & GAME STATE ---
 let W = 0, H = 0, floorY = 0;
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -779,17 +764,14 @@ resize();
 let state = "menu";
 let score = 0, crystals = 0, starsCaught = 0;
 let combo = 0, maxRunCombo = 0, comboTimer = 0;
-let nextBossScore = 600, bossTimer = 0, spawnTimer = 0, windTimer = 0, windForce = 0;
-let shakeTimer = 0, flashTimer = 0;
-let lastStarColor = null, sameColorStreak = 0;
+let spawnTimer = 0, shakeTimer = 0, flashTimer = 0;
 
 const player = {
-  x: 0, y: 0, w: 84, h: 24, vx: 0,
-  lives: 3, shield: 0, magnetTimer: 0, freezeTimer: 0,
-  cloverTimer: 0, rushTimer: 0, invulnTimer: 0
+  x: 0, y: 0, w: 86, h: 24, vx: 0,
+  lives: 3, shield: 0, magnetTimer: 0, invulnTimer: 0
 };
 
-let falling = [], particles = [], constLines = [];
+let falling = [], particles = [];
 let bgStars = Array.from({ length: 48 }, () => ({ x: Math.random(), y: Math.random() * 0.85, r: 0.9 + Math.random() * 1.8, tw: Math.random() * 6 }));
 let keys = { left: false, right: false };
 let touchMove = 0, pointerTargetX = null;
@@ -797,20 +779,17 @@ let touchMove = 0, pointerTargetX = null;
 function resetRun() {
   score = 0; crystals = 0; starsCaught = 0;
   combo = 0; maxRunCombo = 0; comboTimer = 0;
-  nextBossScore = 600; bossTimer = 0; spawnTimer = 0;
-  windTimer = 0; windForce = 0; shakeTimer = 0; flashTimer = 0;
-  lastStarColor = null; sameColorStreak = 0;
+  spawnTimer = 0; shakeTimer = 0; flashTimer = 0;
 
-  player.w = Math.min(96, Math.max(72, Math.round(W * 0.16)));
+  player.w = Math.min(98, Math.max(74, Math.round(W * 0.16)));
   player.h = 24;
   player.x = Math.round((W - player.w) / 2);
   player.y = floorY - player.h - 10;
   player.vx = 0;
   player.lives = selectedMode === "eclipse" ? 2 : 3;
-  player.shield = 0; player.magnetTimer = 0; player.freezeTimer = 0;
-  player.cloverTimer = 0; player.rushTimer = 0; player.invulnTimer = 0;
+  player.shield = 0; player.magnetTimer = 0; player.invulnTimer = 0;
 
-  falling = []; particles = []; constLines = [];
+  falling = []; particles = [];
   syncHud();
 }
 
@@ -819,26 +798,18 @@ function syncHud() {
   hudLives.textContent = player.lives;
   hudCrystal.textContent = crystals;
   hudBest.textContent = bestScore;
-  shopBank.textContent = crystalBank;
-  gachaBank.textContent = crystalBank;
-  gachaSpinBtn.disabled = crystalBank < GACHA_COST;
 
   const tags = [];
   if (selectedMode === "eclipse") tags.push(`<span class="tag boss">🌑 ECLIPSE</span>`);
   else if (selectedMode === "storm") tags.push(`<span class="tag boss">☄ METEOR</span>`);
-  if (bossTimer > 0) tags.push(`<span class="tag boss">⭐ STAR CORE ${bossTimer.toFixed(1)}s</span>`);
-  if (player.rushTimer > 0) tags.push(`<span class="tag rush">⚡ STAR RUSH ${player.rushTimer.toFixed(1)}s</span>`);
-  if (windTimer > 0) tags.push(`<span class="tag">🌬 ANGIN ${windForce > 0 ? "➡" : "⬅"} ${windTimer.toFixed(1)}s</span>`);
   if (player.shield > 0) tags.push(`<span class="tag shield">🛡 SHIELD</span>`);
   if (player.magnetTimer > 0) tags.push(`<span class="tag magnet">🧲 MAGNET ${player.magnetTimer.toFixed(1)}s</span>`);
-  if (player.freezeTimer > 0) tags.push(`<span class="tag freeze">❄ FREEZE ${player.freezeTimer.toFixed(1)}s</span>`);
-  if (player.cloverTimer > 0) tags.push(`<span class="tag clover">🍀 CLOVER ${player.cloverTimer.toFixed(1)}s</span>`);
   if (combo >= 2) tags.push(`<span class="tag">🔥 x${combo}</span>`);
   statusBar.innerHTML = tags.join("");
 
   if (combo > 0 && comboTimer > 0) {
     comboWrap.style.display = "block";
-    comboFill.style.width = Math.min(100, (comboTimer / 3.2) * 100) + "%";
+    comboFill.style.width = Math.min(100, (comboTimer / 3.0) * 100) + "%";
   } else {
     comboWrap.style.display = "none";
   }
@@ -853,45 +824,19 @@ function spawnBurst(x, y, color, count = 12) {
 }
 
 function spawnEntity() {
-  const baseVy = (195 + Math.min(220, score * 0.14)) * speedMult * (player.freezeTimer > 0 ? 0.58 : 1);
-  const r = Math.random();
-
-  if (r < 0.10) {
-    // Shooting Star Streak (lintasan diagonal cepat)
-    const fromLeft = Math.random() < 0.5;
-    falling.push({
-      kind: "shooting",
-      x: fromLeft ? 20 : W - 20,
-      y: 68,
-      vx: (fromLeft ? 1 : -1) * (230 + Math.random() * 90),
-      vy: baseVy * 1.35,
-      rad: 13,
-      color: "#fde047"
-    });
-    return;
-  }
-
+  const baseVy = (200 + Math.min(220, score * 0.14)) * speedMult;
   const x = 32 + Math.random() * Math.max(40, W - 64);
+  const r = Math.random();
+  const meteorProb = selectedMode === "storm" ? 0.34 : 0.2;
 
-  if (r < 0.24) {
-    const meteorChance = selectedMode === "storm" ? 0.65 : 0.48;
-    if (Math.random() < meteorChance) {
-      falling.push({ kind: "meteor", x, y: 54, vx: (Math.random() - 0.5) * 40, vy: baseVy * 1.15, rad: 14, color: "#f97316" });
-    } else {
-      falling.push({ kind: "blackhole", x, y: 54, vx: 0, vy: baseVy * 0.72, rad: 16, color: "#a855f7" });
-    }
-    return;
+  if (r < meteorProb) {
+    falling.push({ kind: "meteor", x, y: 54, vy: baseVy * 1.15, rad: 14, color: "#f97316" });
+  } else if (r < meteorProb + 0.12) {
+    falling.push({ kind: Math.random() < 0.5 ? "magnet" : "shield", x, y: 54, vy: baseVy * 0.95, rad: 13, color: "#fff" });
+  } else {
+    const isGold = Math.random() < 0.25;
+    falling.push({ kind: "star", x, y: 54, vy: baseVy, rad: isGold ? 14 : 11, color: isGold ? "#fde047" : "#7dd3fc", gold: isGold });
   }
-
-  if (r < 0.40) {
-    const pList = ["prism", "heavy", "frozen", "magnet", "shield", "clover"];
-    const kind = pList[Math.floor(Math.random() * pList.length)];
-    falling.push({ kind, x, y: 54, vx: 0, vy: kind === "heavy" ? baseVy * 0.75 : baseVy * 0.95, rad: kind === "heavy" ? 18 : 13, color: "#fff" });
-    return;
-  }
-
-  const color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
-  falling.push({ kind: "star", x, y: 54, vx: 0, vy: baseVy, rad: 12, color });
 }
 
 function startGame() {
@@ -913,7 +858,7 @@ function returnToMenu() {
   pauseOverlay.classList.add("hidden");
   state = "menu";
   menuTitle.textContent = "STAR CATCHER";
-  menuDesc.textContent = "Tangkap bintang, rangkai rasi, hindari meteor & black hole!";
+  menuDesc.textContent = "Tangkap bintang jatuh dan hindari meteor sebelum nyawa habis!";
   startBtn.textContent = "MULAI TANGKAP";
   renderShop(); renderProgress(); syncHud();
   menuOverlay.classList.remove("hidden");
@@ -966,45 +911,15 @@ function update(dt) {
   if (state !== "playing") return;
 
   if (player.magnetTimer > 0) player.magnetTimer = Math.max(0, player.magnetTimer - dt);
-  if (player.freezeTimer > 0) player.freezeTimer = Math.max(0, player.freezeTimer - dt);
-  if (player.cloverTimer > 0) player.cloverTimer = Math.max(0, player.cloverTimer - dt);
-  if (player.rushTimer > 0) player.rushTimer = Math.max(0, player.rushTimer - dt);
   if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
-  if (bossTimer > 0) bossTimer = Math.max(0, bossTimer - dt);
   if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
   if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - dt);
 
-  if (comboTimer > 0 && player.freezeTimer <= 0) {
+  if (comboTimer > 0) {
     comboTimer = Math.max(0, comboTimer - dt);
     if (comboTimer === 0) combo = 0;
   }
 
-  if (combo >= 10 && player.rushTimer <= 0) {
-    player.rushTimer = 4.0;
-    spawnBurst(player.x + player.w / 2, player.y, "#fb923c", 18);
-    beep(880, 0.16, "triangle", 0.18, 280);
-  }
-
-  // Gravity drift / angin kosmik sesekali
-  if (windTimer > 0) {
-    windTimer = Math.max(0, windTimer - dt);
-  } else if (Math.random() < 0.004) {
-    windTimer = 3.0;
-    windForce = (Math.random() < 0.5 ? -1 : 1) * 75;
-  }
-
-  // Boss wave / Star Core tiap 600 skor
-  if (score >= nextBossScore) {
-    bossTimer = 4.5;
-    nextBossScore += 600;
-    beep(740, 0.18, "triangle", 0.18, 260);
-    for (let i = 0; i < 5; i++) {
-      const bx = W * 0.2 + (W * 0.6 * i) / 4;
-      falling.push({ kind: "heavy", x: bx, y: 65 + (i % 2) * 26, vx: 0, vy: 170 * speedMult, rad: 18, color: "#fde047" });
-    }
-  }
-
-  // Gerak penangkap
   let dir = 0;
   if (keys.left) dir -= 1;
   if (keys.right) dir += 1;
@@ -1014,25 +929,22 @@ function update(dt) {
     const diff = pointerTargetX - (player.x + player.w / 2);
     player.x += Math.max(-520 * dt, Math.min(520 * dt, diff * 12));
   } else {
-    player.vx = dir * 480 + (windTimer > 0 ? windForce * 0.6 : 0);
+    player.vx = dir * 480;
     player.x += player.vx * dt;
   }
   player.x = Math.max(10, Math.min(W - player.w - 10, player.x));
 
-  const interval = bossTimer > 0 ? 0.36 : (player.rushTimer > 0 ? 0.42 : (selectedMode === "storm" ? 0.52 : 0.65));
-  spawnTimer += dt * (player.freezeTimer > 0 ? 0.72 : 1);
+  const interval = selectedMode === "storm" ? 0.52 : 0.65;
+  spawnTimer += dt;
   if (spawnTimer >= interval) { spawnTimer = 0; spawnEntity(); }
 
   const cx = player.x + player.w / 2;
   const cy = player.y + player.h / 2;
-  const rushMult = player.rushTimer > 0 ? 1.5 : 1;
 
   for (const obj of falling) {
-    obj.x += (obj.vx + (windTimer > 0 ? windForce : 0)) * dt;
     obj.y += obj.vy * dt;
 
-    // Magnet field menarik bintang & kristal ke penangkap
-    if (player.magnetTimer > 0 && obj.kind !== "meteor" && obj.kind !== "blackhole") {
+    if (player.magnetTimer > 0 && obj.kind !== "meteor") {
       const dx = cx - obj.x, dy = cy - obj.y;
       const dist = Math.hypot(dx, dy) || 1;
       if (dist < 220) {
@@ -1041,21 +953,6 @@ function update(dt) {
       }
     }
 
-    // Black hole menyedot bintang di dekatnya
-    if (obj.kind === "blackhole") {
-      for (const other of falling) {
-        if (other !== obj && other.kind !== "blackhole") {
-          const dx = obj.x - other.x, dy = obj.y - other.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 110) {
-            other.x += (dx / dist) * 95 * dt;
-            other.y += (dy / dist) * 95 * dt;
-          }
-        }
-      }
-    }
-
-    // Cek tangkapan / tabrakan dengan penangkap
     const hitX = obj.x + obj.rad > player.x && obj.x - obj.rad < player.x + player.w;
     const hitY = obj.y + obj.rad > player.y && obj.y - obj.rad < player.y + player.h;
 
@@ -1063,46 +960,24 @@ function update(dt) {
       if (obj.kind === "meteor") {
         damagePlayer("Terkena meteor jatuh!");
         obj.caught = true;
-      } else if (obj.kind === "blackhole") {
-        combo = 0; comboTimer = 0;
-        damagePlayer("Tersedot Black Hole!");
-        obj.caught = true;
       } else {
         starsCaught++;
         combo++;
         if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.2;
-
-        let pts = 20;
-        let gemGain = player.cloverTimer > 0 ? 35 : 20;
-        if (obj.kind === "prism") { pts = 50; gemGain += 25; }
-        else if (obj.kind === "heavy") { pts = 60; gemGain += 30; }
-        else if (obj.kind === "shooting") { pts = 45; gemGain += 20; }
-        else if (obj.kind === "magnet") { player.magnetTimer = 6.0; pts = 25; }
-        else if (obj.kind === "freeze") { player.freezeTimer = 5.0; pts = 25; }
-        else if (obj.kind === "shield") { player.shield = 1; pts = 25; }
-        else if (obj.kind === "clover") { player.cloverTimer = 6.5; pts = 25; }
-
-        // Constellation link (3 bintang warna sama beruntun)
-        if (obj.kind === "star") {
-          if (lastStarColor === obj.color) sameColorStreak++;
-          else { lastStarColor = obj.color; sameColorStreak = 1; }
-          if (sameColorStreak >= 3) {
-            pts += 80; gemGain += 35; sameColorStreak = 0;
-            constLines.push({ x1: cx, y1: cy, x2: Math.max(40, cx - 90), y2: Math.max(70, cy - 110), color: obj.color, life: 0.45 });
-            beep(987.77, 0.16, "triangle", 0.18, 260);
-          }
-        }
-
-        score += pts * (1 + Math.min(combo, 10) * 0.08) * rushMult;
-        crystals += Math.round(gemGain * rushMult);
+        comboTimer = 3.0;
+        const pts = obj.gold ? 40 : 20;
+        score += pts * (1 + Math.min(combo, 10) * 0.08);
+        crystals += obj.gold ? 35 : 20;
         spawnBurst(obj.x, obj.y, obj.color || "#fde047", 10);
+        if (obj.kind === "magnet") player.magnetTimer = 6.0;
+        else if (obj.kind === "shield") player.shield = 1;
         beep(720 + Math.min(combo * 25, 300), 0.08, "sine", 0.14, 150);
         obj.caught = true;
       }
-    } else if (obj.y - obj.rad > H + 20 || obj.x < -40 || obj.x > W + 40) {
-      if (obj.kind === "star" && selectedMode !== "storm") {
+    } else if (obj.y - obj.rad > H + 20) {
+      if (obj.kind === "star") {
         combo = 0; comboTimer = 0;
+        if (selectedMode === "eclipse") damagePlayer("Bintang terlewat di mode Eclipse!");
       }
       obj.caught = true;
     }
@@ -1111,8 +986,6 @@ function update(dt) {
 
   particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
   particles = particles.filter(p => p.life > 0);
-  constLines.forEach(l => { l.life -= dt; });
-  constLines = constLines.filter(l => l.life > 0);
   bgStars.forEach(s => { s.tw += dt * 3; });
 
   syncHud();
@@ -1161,53 +1034,26 @@ function draw() {
   }
   ctx.globalAlpha = 1;
 
-  // Garis rasi bintang
-  for (const l of constLines) {
-    ctx.globalAlpha = Math.max(0, l.life / 0.45);
-    ctx.strokeStyle = l.color;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-
-  // Garis dasar
   ctx.strokeStyle = sky.accent;
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(W, floorY); ctx.stroke();
 
-  // Objek jatuh
   for (const obj of falling) {
     if (obj.kind === "meteor") {
       ctx.fillStyle = "#f97316";
       ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fde047";
       ctx.beginPath(); ctx.arc(obj.x - 3, obj.y - 3, obj.rad * 0.4, 0, Math.PI * 2); ctx.fill();
-    } else if (obj.kind === "blackhole") {
-      ctx.fillStyle = "#090314";
-      ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad * 0.72, 0, Math.PI * 2); ctx.stroke();
-    } else if (obj.kind === "prism") {
-      drawStarIcon(obj.x, obj.y, obj.rad + 2, "#f472b6");
-    } else if (obj.kind === "heavy") {
-      drawStarIcon(obj.x, obj.y, obj.rad, "#fde047");
-    } else if (obj.kind === "shooting") {
-      drawStarIcon(obj.x, obj.y, obj.rad, "#fde047");
-      ctx.strokeStyle = "rgba(253, 224, 71, 0.55)"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(obj.x, obj.y); ctx.lineTo(obj.x - obj.vx * 0.08, obj.y - obj.vy * 0.08); ctx.stroke();
     } else if (obj.kind === "star") {
       drawStarIcon(obj.x, obj.y, obj.rad, obj.color);
     } else {
-      const pColors = { magnet: "#f472b6", freeze: "#7dd3fc", shield: "#4ade80", clover: "#22c55e" };
-      const pLabels = { magnet: "M", freeze: "F", shield: "S", clover: "C" };
-      ctx.fillStyle = pColors[obj.kind] || "#fff";
+      ctx.fillStyle = obj.kind === "magnet" ? "#f472b6" : "#4ade80";
       ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#060918"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(pLabels[obj.kind] || "?", obj.x, obj.y + 1);
+      ctx.fillText(obj.kind === "magnet" ? "M" : "S", obj.x, obj.y + 1);
     }
   }
 
-  // Penangkap
   ctx.save();
   if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) ctx.globalAlpha = 0.5;
   ctx.shadowColor = catcher.glow;
@@ -1246,7 +1092,6 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 
-// --- EVENTS ---
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const t = btn.dataset.tab;

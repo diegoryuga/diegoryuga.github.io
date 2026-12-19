@@ -101,6 +101,7 @@ header {
 .tag.ruby { border-color: #fb7185bb; background: rgba(190, 18, 60, 0.55); color: #ffe4e6; }
 .tag.x2 { border-color: #fde04799; background: rgba(133, 77, 14, 0.48); color: #fef08a; }
 .tag.hc { border-color: #f43f5e99; background: rgba(159, 18, 57, 0.48); color: #fecdd3; }
+.tag.fever { border-color: #fb923cbb; background: rgba(154, 52, 18, 0.65); color: #ffedd5; }
 #comboWrap {
   position: absolute;
   top: 78px;
@@ -172,7 +173,7 @@ header {
 .overlay.hidden { display: none; }
 .card {
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   max-height: 92dvh;
   overflow-y: auto;
   background: #140826;
@@ -315,21 +316,33 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   background: #0b0416;
   border: 1px solid #c084fc88;
   border-radius: 14px;
-  padding: 14px 12px;
+  padding: 12px;
   margin-bottom: 10px;
+}
+.gacha-meta {
+  font-size: 10px;
+  color: #facc15;
+  margin-bottom: 6px;
 }
 .gacha-result {
   min-height: 44px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  gap: 4px;
+  font-size: 12px;
   font-weight: bold;
   color: #fde047;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 10px;
-  padding: 10px 8px;
+  padding: 8px;
   margin: 8px 0 10px;
+}
+.gacha-multi-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
 }
 .odds-list {
   display: grid;
@@ -338,7 +351,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   font-size: 10px;
   color: #cbd5e1;
   text-align: left;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .odds-item {
   background: rgba(255, 255, 255, 0.04);
@@ -355,6 +368,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding: 7px 10px;
   border-radius: 10px;
   background: #0b0416;
@@ -374,16 +388,17 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 }
 .btn-primary {
   width: 100%;
-  padding: 12px 16px;
+  padding: 11px 14px;
   border: none;
   border-radius: 12px;
   background: linear-gradient(90deg, #7e22ce, #06b6d4);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: bold;
   cursor: pointer;
   margin-bottom: 6px;
 }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-danger {
   width: 100%;
   padding: 9px 14px;
@@ -478,7 +493,6 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
 .reward-spark {
   position: absolute;
   font-size: 13px;
-  color: #fde047;
   pointer-events: none;
 }
 .reward-spark.s1 { top: 4px; left: 8px; color: #fde047; }
@@ -521,6 +535,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   margin-bottom: 8px;
   box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
 }
+.reward-use-btn.hidden { display: none; }
 .reward-ok-btn {
   width: 100%;
   padding: 11px 14px;
@@ -570,7 +585,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
   <div class="overlay" id="menuOverlay">
     <div class="card">
       <h1 id="menuTitle">VOID RUNNER</h1>
-      <p id="menuDesc">Bank Berlian: <b id="bankText">0</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 5s) • 🟢 Emerald (+100–200)</p>
+      <p id="menuDesc">Bank Berlian: <b id="bankText">0</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 3s) • 🟢 Emerald (+100–200)</p>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="play" type="button">MAIN</button>
@@ -603,7 +618,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
         </div>
 
         <div class="help">
-          <b>Kontrol:</b> <b>Spasi/W/↑</b> Lompat (2x) • <b>S/↓</b> Slide/Slam • <b>Shift/D/→</b> Dash • <b>E/B</b> Void Blast (saat penuh) • <b>P/Esc</b> Jeda
+          <b>Kontrol:</b> <b>Spasi/W/↑</b> Lompat • <b>S/↓</b> Slide/Slam • <b>Shift/D/→</b> Dash • <b>E/B</b> Void Blast • <b>P/Esc</b> Jeda
         </div>
         <button class="btn-primary" id="startBtn" type="button">MULAI LARI</button>
       </div>
@@ -626,6 +641,7 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
       <div class="tab-sec" id="tabGacha">
         <div class="gacha-box">
           <p>Bank Berlian kamu: <b id="gachaBank">0</b> 💎</p>
+          <div class="gacha-meta" id="gachaPityText">Pity Langka: 0 / 8 spin</div>
           <div class="odds-list">
             <div class="odds-item">🔄 1 Spin Lagi — <b>35%</b></div>
             <div class="odds-item">💎 1000 Koin — <b>23%</b></div>
@@ -635,13 +651,18 @@ p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
             <div class="odds-item">☁️ Bentuk Awan — <b>1%</b></div>
           </div>
           <div class="gacha-result" id="gachaResult">Tekan tombol di bawah untuk spin!</div>
-          <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (1000 💎)</button>
+          <div class="gacha-multi-row">
+            <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 1x (1000 💎)</button>
+            <button class="btn-primary" id="gachaSpin5Btn" type="button">✨ 5x (5000 💎)</button>
+          </div>
         </div>
         <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI LARI</button>
       </div>
 
-      <!-- TAB PROGRES & RIWAYAT -->
+      <!-- TAB PROGRES, MISI & RIWAYAT -->
       <div class="tab-sec" id="tabProg">
+        <span class="opt-label">MISI HARIAN</span>
+        <div class="list-box" id="missionList"></div>
         <span class="opt-label">PENCAPAIAN</span>
         <div class="list-box" id="achList"></div>
         <span class="opt-label">RIWAYAT 5 RONDE TERAKHIR</span>
@@ -701,11 +722,14 @@ const menuDesc = document.getElementById("menuDesc");
 const bankText = document.getElementById("bankText");
 const shopBank = document.getElementById("shopBank");
 const gachaBank = document.getElementById("gachaBank");
+const gachaPityText = document.getElementById("gachaPityText");
 const gachaResult = document.getElementById("gachaResult");
 const gachaSpinBtn = document.getElementById("gachaSpinBtn");
+const gachaSpin5Btn = document.getElementById("gachaSpin5Btn");
 const bgShopList = document.getElementById("bgShopList");
 const skinShopList = document.getElementById("skinShopList");
 const shapeShopList = document.getElementById("shapeShopList");
+const missionList = document.getElementById("missionList");
 const achList = document.getElementById("achList");
 const histList = document.getElementById("histList");
 const startBtn = document.getElementById("startBtn");
@@ -728,31 +752,36 @@ const rewardOkBtn = document.getElementById("rewardOkBtn");
 
 const GACHA_COST = 1000;
 
-// --- KATALOG TOKO (HARGA 4999–10000) & EKSKLUSIF GACHA ---
+// --- KATALOG TOKO (HARGA 4999–10000 BG/BENTUK, 8000–20000 SKIN) & EKSKLUSIF GACHA ---
 const BG_SHOP = [
-  { id: "nebula",    name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",   price: 0,     bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065" },
-  { id: "grid",      name: "Grid Neon",     desc: "Biru gelap bergaris sian",   price: 4999,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490" },
-  { id: "sunset",    name: "Sunset Synth",  desc: "Senja ungu & oranye retro",  price: 6500,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a" },
-  { id: "aurora",    name: "Aurora Void",   desc: "Hijau zamrud & biru malam",  price: 8200,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59" },
-  { id: "frutiger",  name: "Frutiger Aero", desc: "Langit cerah aqua & segar",  price: 10000, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1" },
-  { id: "nostalgia", name: "Nostalgia",     desc: "Eksklusif Gacha • Senja hangat retro", price: 0, gachaOnly: true, bgTop: "#3b235a", bgMid: "#d97757", bgBot: "#fcd34d", line: "rgba(255,245,220,0.25)", floor: "#5c2d1f" }
+  { id: "nebula",    name: "Nebula Ungu",   desc: "Latar ruang hampa klasik",          price: 0,     bgTop: "#090318", bgMid: "#1b0b38", bgBot: "#06030f", line: "rgba(192,132,252,0.16)", floor: "#2e1065", theme: "nebula" },
+  { id: "grid",      name: "Grid Neon",     desc: "Biru gelap bergaris sian",          price: 4999,  bgTop: "#021324", bgMid: "#05263d", bgBot: "#020b14", line: "rgba(34,211,238,0.18)",  floor: "#0e7490", theme: "grid" },
+  { id: "sunset",    name: "Sunset Synth",  desc: "Senja ungu & oranye retro",         price: 6500,  bgTop: "#1f0933", bgMid: "#701a75", bgBot: "#ea580c", line: "rgba(251,146,60,0.2)",   floor: "#450a0a", theme: "sunset" },
+  { id: "aurora",    name: "Aurora Void",   desc: "Hijau zamrud & biru malam",         price: 8200,  bgTop: "#022c22", bgMid: "#064e3b", bgBot: "#0f172a", line: "rgba(52,211,153,0.18)",  floor: "#115e59", theme: "aurora" },
+  { id: "frutiger",  name: "Frutiger Aero", desc: "Langit cerah aqua & segar",         price: 10000, bgTop: "#0284c7", bgMid: "#2dd4bf", bgBot: "#86efac", line: "rgba(255,255,255,0.28)", floor: "#0369a1", theme: "frutiger" },
+  { id: "cybercity", name: "Cyber City",    desc: "Kota malam berlampu neon",          price: 7500,  bgTop: "#07061a", bgMid: "#16113b", bgBot: "#2a0c4e", line: "rgba(56,189,248,0.18)",  floor: "#1e1b4b", theme: "cybercity" },
+  { id: "deepocean", name: "Deep Ocean",    desc: "Laut dalam dengan gelembung naik",   price: 8800,  bgTop: "#011627", bgMid: "#023047", bgBot: "#000d1a", line: "rgba(125,211,252,0.15)", floor: "#042f4b", theme: "deepocean" },
+  { id: "retroarc",  name: "Retro Arcade",  desc: "Horizon ungu-pink gaya arcade",    price: 9400,  bgTop: "#140424", bgMid: "#4a044e", bgBot: "#be185d", line: "rgba(244,114,182,0.22)", floor: "#3b0764", theme: "retroarc" },
+  { id: "nostalgia", name: "Nostalgia",     desc: "Eksklusif Gacha • Senja hangat retro", price: 0, gachaOnly: true, bgTop: "#3b235a", bgMid: "#d97757", bgBot: "#fcd34d", line: "rgba(255,245,220,0.25)", floor: "#5c2d1f", theme: "nostalgia" }
 ];
 
 const SKIN_SHOP = [
   { id: "cyan",   name: "Sian Void",   desc: "Cahaya sian neon klasik",   price: 0,     main: "#22d3ee", glow: "rgba(34,211,238,0.6)",  trail: "#67e8f9" },
-  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 4999,  main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
-  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 6200,  main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
-  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 7800,  main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
-  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 9500,  main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
+  { id: "rose",   name: "Magenta",     desc: "Pink neon mencolok",        price: 8000,  main: "#f472b6", glow: "rgba(244,114,182,0.6)", trail: "#fbcfe8" },
+  { id: "amber",  name: "Emas",        desc: "Kilau emas terang",         price: 11500, main: "#facc15", glow: "rgba(250,204,21,0.6)",  trail: "#fef08a" },
+  { id: "lime",   name: "Hijau Neon",  desc: "Hijau listrik segar",       price: 15000, main: "#4ade80", glow: "rgba(74,222,128,0.6)",  trail: "#bbf7d0" },
+  { id: "violet", name: "Ungu Void",   desc: "Aura ungu misterius",       price: 20000, main: "#c084fc", glow: "rgba(192,132,252,0.6)", trail: "#f3e8ff" }
 ];
 
 const SHAPE_SHOP = [
-  { id: "arrow",   name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis",              buff: "Buff: +10% Kecepatan Lari",            price: 0 },
-  { id: "orb",     name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",         buff: "Buff: Auto-Magnet +60px lebih luas",   price: 5200 },
-  { id: "diamond", name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",           buff: "Buff: +25% Bonus Skor & Berlian",      price: 6800 },
-  { id: "ship",    name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",                 buff: "Buff: Cooldown Dash -30% lebih cepat", price: 8500 },
-  { id: "star",    name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",         buff: "Buff: Charge Void Blast +40%",         price: 10000 },
-  { id: "cloud",   name: "Awan",         icon: "☁️", desc: "Eksklusif Gacha • Melayang lembut", buff: "Buff: Gravitasi -25% + Trail & Kotak Putih", price: 0, gachaOnly: true }
+  { id: "arrow",     name: "Panah Cyber",  icon: "➤",  desc: "Segitiga aerodinamis",              buff: "Buff: +4% Kecepatan Lari",              price: 0 },
+  { id: "orb",       name: "Orb Energi",   icon: "◉",  desc: "Bola inti plasma bersinar",         buff: "Buff: Magnet +20px lebih luas",         price: 5200 },
+  { id: "diamond",   name: "Berlian Void", icon: "◆",  desc: "Kristal tajam bercahaya",           buff: "Buff: +8% Bonus Skor & Berlian",        price: 6800 },
+  { id: "ship",      name: "Pesawat Jet",  icon: "🚀", desc: "Jet mini bersayap",                 buff: "Buff: Cooldown Dash -10% lebih cepat",  price: 8500 },
+  { id: "star",      name: "Bintang Neon", icon: "★",  desc: "Bintang 5 sudut bercahaya",         buff: "Buff: Charge Void Blast +12%",          price: 10000 },
+  { id: "glitchbox", name: "Kubus Glitch", icon: "▣",  desc: "Kotak glitch berdenyut",            buff: "Buff: Charge Void Blast +10% (Glitch)", price: 7800 },
+  { id: "bolt",      name: "Halilintar",   icon: "⚡", desc: "Kilat tajam berenergi",             buff: "Buff: Durasi Dash +0.05s",              price: 9200 },
+  { id: "cloud",     name: "Awan",         icon: "☁️", desc: "Eksklusif Gacha • Melayang lembut", buff: "Buff: Gravitasi -10% + Jejak Putih",   price: 0, gachaOnly: true }
 ];
 
 function randInt(min, max) {
@@ -764,6 +793,7 @@ let bestScore = Number(localStorage.getItem("vrBest") || 0);
 let crystalBank = Number(localStorage.getItem("vrBank") || 0);
 let totalCrystals = Number(localStorage.getItem("vrTotalCrystals") || 0);
 let maxDistEver = Number(localStorage.getItem("vrMaxDist") || 0);
+let gachaPity = Number(localStorage.getItem("vrGachaPity") || 0);
 
 let ownedBgs = [], ownedSkins = [], ownedShapes = [];
 try { ownedBgs = JSON.parse(localStorage.getItem("vrOwnedBgs") || '["nebula"]'); } catch (_) { ownedBgs = ["nebula"]; }
@@ -783,6 +813,15 @@ if (!ownedShapes.includes(selectedShape)) selectedShape = "arrow";
 let historyLog = [];
 try { historyLog = JSON.parse(localStorage.getItem("vrHistory") || "[]"); } catch (_) { historyLog = []; }
 
+const todayKey = new Date().toISOString().slice(0, 10);
+let missionState = { date: todayKey, doneIds: [] };
+try {
+  const parsedM = JSON.parse(localStorage.getItem("vrMissions") || "null");
+  if (parsedM && parsedM.date === todayKey && Array.isArray(parsedM.doneIds)) {
+    missionState = parsedM;
+  }
+} catch (_) {}
+
 let selectedMode = "normal";
 let scrollMult = Number(localStorage.getItem("vrScrollMult") || 1);
 let touchSize = localStorage.getItem("vrTouchSize") || "md";
@@ -792,6 +831,7 @@ function saveMeta() {
   localStorage.setItem("vrBank", String(crystalBank));
   localStorage.setItem("vrTotalCrystals", String(totalCrystals));
   localStorage.setItem("vrMaxDist", String(maxDistEver));
+  localStorage.setItem("vrGachaPity", String(gachaPity));
   localStorage.setItem("vrOwnedBgs", JSON.stringify(ownedBgs));
   localStorage.setItem("vrOwnedSkins", JSON.stringify(ownedSkins));
   localStorage.setItem("vrOwnedShapes", JSON.stringify(ownedShapes));
@@ -799,6 +839,7 @@ function saveMeta() {
   localStorage.setItem("vrSelectedSkin", selectedSkin);
   localStorage.setItem("vrSelectedShape", selectedShape);
   localStorage.setItem("vrHistory", JSON.stringify(historyLog.slice(0, 5)));
+  localStorage.setItem("vrMissions", JSON.stringify(missionState));
 }
 
 function applyTouchSize(sz) {
@@ -868,6 +909,8 @@ function renderShop() {
   shopBank.textContent = crystalBank;
   gachaBank.textContent = crystalBank;
   gachaSpinBtn.disabled = crystalBank < GACHA_COST;
+  gachaSpin5Btn.disabled = crystalBank < GACHA_COST * 5;
+  gachaPityText.textContent = `Pity Langka: ${gachaPity} / 8 spin`;
 
   bgShopList.innerHTML = "";
   BG_SHOP.forEach(item => {
@@ -959,7 +1002,7 @@ function renderShop() {
   });
 }
 
-// --- GACHA POPUP & LOGIC ---
+// --- GACHA POPUP & LOGIC (DENGAN PITY & 5X SPIN) ---
 let pendingEquipAction = null;
 
 function openRewardModal({ ribbon, visual, styleBg, title, sub, equipAction }) {
@@ -1050,88 +1093,144 @@ function grantRandomStoreItem() {
   };
 }
 
-function doGachaSpin() {
-  if (crystalBank < GACHA_COST) return;
-  crystalBank -= GACHA_COST;
-
+function rollSingleGacha() {
+  const pityBonus = gachaPity >= 7 ? 12 : gachaPity * 1.5;
   const r = Math.random() * 100;
+  let rareHit = false;
+  let res;
 
-  if (r < 35) {
-    crystalBank += GACHA_COST;
-    gachaResult.textContent = "🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)";
-    beep(660, 0.12, "triangle", 0.16, 180);
-    openRewardModal({
-      ribbon: "🔄 SPIN GRATIS",
-      visual: "🔄",
-      styleBg: "#1e1b4b",
-      title: "1 SPIN LAGI!",
-      sub: "Biaya 1000 💎 dikembalikan ke bank kamu.",
-      equipAction: null
-    });
-  } else if (r < 58) {
-    crystalBank += 1000;
-    totalCrystals += 1000;
-    gachaResult.textContent = "💎 Dapat 1000 Koin Berlian!";
-    beep(780, 0.14, "sine", 0.18, 220);
-    openRewardModal({
-      ribbon: "💎 HADIAH BERLIAN",
-      visual: "💎",
-      styleBg: "#0e7490",
-      title: "DAPET 1000 BERLIAN!",
-      sub: "Saldo berlian kamu bertambah +1000 💎.",
-      equipAction: null
-    });
-  } else if (r < 80) {
-    const res = grantRandomStoreItem();
-    gachaResult.textContent = `🎁 ${res.summary}!`;
-    beep(840, 0.16, "triangle", 0.18, 260);
-    openRewardModal(res);
-  } else if (r < 96) {
-    crystalBank += 2000;
-    totalCrystals += 2000;
-    gachaResult.textContent = "💎 JACKPOT! Dapat 2000 Koin Berlian!";
-    beep(940, 0.18, "sine", 0.2, 320);
-    openRewardModal({
-      ribbon: "👑 JACKPOT 👑",
-      visual: "💎",
-      styleBg: "#854d0e",
-      title: "JACKPOT +2000 BERLIAN!",
-      sub: "Saldo berlian kamu bertambah +2000 💎.",
-      equipAction: null
-    });
-  } else if (r < 99) {
+  if (r < 1 + pityBonus * 0.25) {
+    rareHit = true;
+    if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
+    res = {
+      short: "☁️ Bentuk Awan (Langka)",
+      summary: "☁️ SANGAT LANGKA! Bentuk Awan terbuka!",
+      ribbon: "☁️ ULTRA LANGKA (1%) ☁️",
+      visual: "☁️",
+      styleBg: "#334155",
+      title: "DAPET BENTUK AWAN!",
+      sub: "Gravitasi -10% + jejak & partikel putih.",
+      equipAction: () => { selectedShape = "cloud"; }
+    };
+  } else if (r < 4 + pityBonus) {
+    rareHit = true;
     if (!ownedBgs.includes("nostalgia")) ownedBgs.push("nostalgia");
-    gachaResult.textContent = "🌅 LANGKA! Background Nostalgia terbuka!";
-    beep(880, 0.2, "triangle", 0.2, 300);
-    openRewardModal({
+    res = {
+      short: "🌅 BG Nostalgia (Langka)",
+      summary: "🌅 LANGKA! Background Nostalgia terbuka!",
       ribbon: "★ LANGKA (3%) ★",
       visual: "🌅",
       styleBg: "linear-gradient(180deg,#3b235a,#d97757,#fcd34d)",
       title: "DAPET BG NOSTALGIA!",
       sub: "Background langka senja hangat retro.",
       equipAction: () => { selectedBg = "nostalgia"; }
-    });
+    };
+  } else if (r < 35) {
+    crystalBank += GACHA_COST;
+    res = {
+      short: "🔄 1 Spin Lagi",
+      summary: "🔄 1 SPIN LAGI! (Biaya 1000 💎 dikembalikan)",
+      ribbon: "🔄 SPIN GRATIS",
+      visual: "🔄",
+      styleBg: "#1e1b4b",
+      title: "1 SPIN LAGI!",
+      sub: "Biaya 1000 💎 dikembalikan ke bank kamu.",
+      equipAction: null
+    };
+  } else if (r < 58) {
+    crystalBank += 1000;
+    totalCrystals += 1000;
+    res = {
+      short: "💎 +1000 Berlian",
+      summary: "💎 Dapat 1000 Koin Berlian!",
+      ribbon: "💎 HADIAH BERLIAN",
+      visual: "💎",
+      styleBg: "#0e7490",
+      title: "DAPET 1000 BERLIAN!",
+      sub: "Saldo berlian kamu bertambah +1000 💎.",
+      equipAction: null
+    };
+  } else if (r < 80) {
+    const storeItem = grantRandomStoreItem();
+    res = { ...storeItem, short: storeItem.visual + " " + storeItem.title.replace(/^DAPET\s+/i, "") };
   } else {
-    if (!ownedShapes.includes("cloud")) ownedShapes.push("cloud");
-    gachaResult.textContent = "☁️ SANGAT LANGKA! Bentuk Awan terbuka!";
-    beep(1046, 0.24, "sine", 0.22, 380);
-    openRewardModal({
-      ribbon: "☁️ ULTRA LANGKA (1%) ☁️",
-      visual: "☁️",
-      styleBg: "#334155",
-      title: "DAPET BENTUK AWAN!",
-      sub: "Gravitasi -25% + jejak & partikel putih.",
-      equipAction: () => { selectedShape = "cloud"; }
-    });
+    crystalBank += 2000;
+    totalCrystals += 2000;
+    res = {
+      short: "💎 +2000 Berlian",
+      summary: "💎 JACKPOT! Dapat 2000 Koin Berlian!",
+      ribbon: "👑 JACKPOT 👑",
+      visual: "💎",
+      styleBg: "#854d0e",
+      title: "JACKPOT +2000 BERLIAN!",
+      sub: "Saldo berlian kamu bertambah +2000 💎.",
+      equipAction: null
+    };
   }
 
-  saveMeta();
-  renderShop();
-  renderProgress();
-  syncHud();
+  gachaPity = rareHit ? 0 : gachaPity + 1;
+  return res;
+}
+
+function doGachaSpin() {
+  if (crystalBank < GACHA_COST) return;
+  crystalBank -= GACHA_COST;
+  const res = rollSingleGacha();
+  gachaResult.innerHTML = `<span>${res.summary}</span>`;
+  beep(840, 0.16, "triangle", 0.18, 260);
+  saveMeta(); renderShop(); renderProgress(); syncHud();
+  openRewardModal(res);
+}
+
+function doGachaSpin5() {
+  const totalCost = GACHA_COST * 5;
+  if (crystalBank < totalCost) return;
+  crystalBank -= totalCost;
+  const results = [];
+  let lastRare = null;
+  for (let i = 0; i < 5; i++) {
+    const r = rollSingleGacha();
+    results.push(r);
+    if (r.ribbon.includes("LANGKA")) lastRare = r;
+  }
+  gachaResult.innerHTML = results.map((x, idx) => `<div>#${idx + 1}: ${x.short}</div>`).join("");
+  beep(920, 0.2, "triangle", 0.2, 320);
+  saveMeta(); renderShop(); renderProgress(); syncHud();
+  if (lastRare) {
+    openRewardModal(lastRare);
+  }
+}
+
+// --- MISI HARIAN, PENCAPAIAN & RIWAYAT ---
+const DAILY_MISSIONS = [
+  { id: "m_dist300",  label: "Capai jarak 300m dalam 1 ronde",  reward: 350, check: s => s.meters >= 300 },
+  { id: "m_cry250",   label: "Kumpulkan 250 💎 dalam 1 ronde",  reward: 400, check: s => s.crystals >= 250 },
+  { id: "m_combo6",   label: "Capai combo x6 dalam 1 ronde",    reward: 300, check: s => s.maxCombo >= 6 }
+];
+
+function evaluateDailyMissions(runStats) {
+  let bonus = 0;
+  for (const m of DAILY_MISSIONS) {
+    if (!missionState.doneIds.includes(m.id) && m.check(runStats)) {
+      missionState.doneIds.push(m.id);
+      crystalBank += m.reward;
+      totalCrystals += m.reward;
+      bonus += m.reward;
+    }
+  }
+  return bonus;
 }
 
 function renderProgress() {
+  missionList.innerHTML = DAILY_MISSIONS.map(m => {
+    const done = missionState.doneIds.includes(m.id);
+    return `
+      <div class="row-item ${done ? "done" : ""}">
+        <span>${done ? "✅" : "🎯"} ${m.label}</span>
+        <b>+${m.reward} 💎</b>
+      </div>`;
+  }).join("");
+
   const achs = [
     { name: "Pelari 500m",         ok: maxDistEver >= 500 },
     { name: "Kolektor 250 Berlian", ok: totalCrystals >= 250 },
@@ -1171,28 +1270,31 @@ resize();
 let state = "menu";
 let speed = 340, distancePx = 0, score = 0, crystals = 0;
 let combo = 0, maxRunCombo = 0, comboTimer = 0, blastCharge = 0;
-let nextCheckpoint = 500, checkpointBannerTimer = 0;
+let nextCheckpoint = 500, nextBossMeter = 1000, bossTimer = 0, checkpointBannerTimer = 0;
 let shakeTimer = 0, flashTimer = 0, lightningTimer = 0, spawnAcc = 0;
 let warningTimer = 0;
 
 const player = {
   x: 110, y: 0, w: 36, h: 38, vy: 0,
-  grounded: false, jumpsLeft: 2,
+  grounded: false, jumpsLeft: 2, maxJumps: 2,
   sliding: false, slideTimer: 0, slamming: false,
   dashTimer: 0, dashCooldown: 0,
   shieldCharges: 0, magnetTimer: 0, slowTimer: 0, lowGTimer: 0,
-  ghostTimer: 0, rubyTimer: 0, x2Timer: 0, invulnTimer: 0
+  ghostTimer: 0, rubyTimer: 0, x2Timer: 0, invulnTimer: 0,
+  gravFlipTimer: 0, overdriveTimer: 0, tripleJumpTimer: 0,
+  freezeComboTimer: 0, luckyCloverTimer: 0, feverTimer: 0
 };
 
 let obstacles = [], items = [], particles = [], trail = [];
 let bgStarsFar = Array.from({ length: 30 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: 1 + Math.random() * 1.4, sp: 0.1 }));
 let bgStarsNear = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: 1.6 + Math.random() * 2, sp: 0.3 }));
+let oceanBubbles = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 4, sp: 0.06 + Math.random() * 0.08 }));
 
 function getBaseSpeed() {
   let base = 340;
   if (selectedMode === "hardcore") base = 420;
   else if (selectedMode === "sprint") base = 370;
-  if (selectedShape === "arrow") base *= 1.1;
+  if (selectedShape === "arrow") base *= 1.04;
   return base;
 }
 
@@ -1200,17 +1302,19 @@ function resetRun() {
   speed = getBaseSpeed() * scrollMult;
   distancePx = 0; score = 0; crystals = 0;
   combo = 0; maxRunCombo = 0; comboTimer = 0; blastCharge = 0;
-  nextCheckpoint = 500; checkpointBannerTimer = 0;
+  nextCheckpoint = 500; nextBossMeter = 1000; bossTimer = 0; checkpointBannerTimer = 0;
   shakeTimer = 0; flashTimer = 0; lightningTimer = 0; warningTimer = 0; spawnAcc = 0;
 
   player.x = Math.min(130, Math.max(70, Math.round(W * 0.16)));
   player.h = 38; player.y = baseGroundY - player.h; player.vy = 0;
-  player.grounded = true; player.jumpsLeft = 2;
+  player.grounded = true; player.maxJumps = 2; player.jumpsLeft = 2;
   player.sliding = false; player.slideTimer = 0; player.slamming = false;
   player.dashTimer = 0; player.dashCooldown = 0;
   player.shieldCharges = 0; player.magnetTimer = 0; player.slowTimer = 0;
   player.lowGTimer = 0; player.ghostTimer = 0; player.rubyTimer = 0;
   player.x2Timer = 0; player.invulnTimer = 0;
+  player.gravFlipTimer = 0; player.overdriveTimer = 0; player.tripleJumpTimer = 0;
+  player.freezeComboTimer = 0; player.luckyCloverTimer = 0; player.feverTimer = 0;
 
   obstacles = []; items = []; particles = []; trail = [];
   syncHud();
@@ -1225,10 +1329,16 @@ function syncHud() {
   shopBank.textContent = crystalBank;
   gachaBank.textContent = crystalBank;
   gachaSpinBtn.disabled = crystalBank < GACHA_COST;
+  gachaSpin5Btn.disabled = crystalBank < GACHA_COST * 5;
+  gachaPityText.textContent = `Pity Langka: ${gachaPity} / 8 spin`;
 
   const tags = [];
   if (selectedMode === "hardcore") tags.push(`<span class="tag hc">☠ HARDCORE</span>`);
   else if (selectedMode === "sprint") tags.push(`<span class="tag x2">⚡ SPRINT</span>`);
+  if (bossTimer > 0) tags.push(`<span class="tag hc">👾 VOID CORE ${bossTimer.toFixed(1)}s</span>`);
+  if (player.feverTimer > 0) tags.push(`<span class="tag fever">🔥 FEVER ${player.feverTimer.toFixed(1)}s</span>`);
+  if (player.gravFlipTimer > 0) tags.push(`<span class="tag lowg">↕ FLIP ${player.gravFlipTimer.toFixed(1)}s</span>`);
+  if (player.overdriveTimer > 0) tags.push(`<span class="tag x2">🔥 OVER ${player.overdriveTimer.toFixed(1)}s</span>`);
   if (player.rubyTimer > 0) tags.push(`<span class="tag ruby">🔴 RUBY ${player.rubyTimer.toFixed(1)}s</span>`);
   if (player.shieldCharges > 0) tags.push(`<span class="tag shield">🛡 x${player.shieldCharges}</span>`);
   if (player.ghostTimer > 0) tags.push(`<span class="tag ghost">👻 ${player.ghostTimer.toFixed(1)}s</span>`);
@@ -1236,12 +1346,15 @@ function syncHud() {
   if (player.magnetTimer > 0) tags.push(`<span class="tag magnet">🧲 ${player.magnetTimer.toFixed(1)}s</span>`);
   if (player.slowTimer > 0) tags.push(`<span class="tag slow">⏳ ${player.slowTimer.toFixed(1)}s</span>`);
   if (player.lowGTimer > 0) tags.push(`<span class="tag lowg">🪐 ${player.lowGTimer.toFixed(1)}s</span>`);
+  if (player.tripleJumpTimer > 0) tags.push(`<span class="tag">⬆ 3x ${player.tripleJumpTimer.toFixed(1)}s</span>`);
+  if (player.freezeComboTimer > 0) tags.push(`<span class="tag slow">❄ ${player.freezeComboTimer.toFixed(1)}s</span>`);
+  if (player.luckyCloverTimer > 0) tags.push(`<span class="tag shield">🍀 ${player.luckyCloverTimer.toFixed(1)}s</span>`);
   if (combo >= 2) tags.push(`<span class="tag">🔥 x${combo}</span>`);
   statusBar.innerHTML = tags.join("");
 
   if (combo > 0 && comboTimer > 0) {
     comboWrap.style.display = "block";
-    comboFill.style.width = Math.min(100, (comboTimer / 3.5) * 100) + "%";
+    comboFill.style.width = Math.min(100, (comboTimer / 3.0) * 100) + "%";
   } else {
     comboWrap.style.display = "none";
   }
@@ -1261,53 +1374,57 @@ function spawnBurst(x, y, color, count = 12) {
 function doJump() {
   if (state !== "playing" || player.jumpsLeft <= 0) return;
   player.sliding = false; player.h = 38; player.slamming = false;
-  const mult = (player.lowGTimer > 0 ? 1.18 : 1) * (selectedShape === "cloud" ? 1.06 : 1);
-  player.vy = (player.jumpsLeft === 2 ? -560 : -500) * mult;
+  const dir = player.gravFlipTimer > 0 ? -1 : 1;
+  const mult = (player.lowGTimer > 0 ? 1.08 : 1) * (selectedShape === "cloud" ? 1.03 : 1);
+  player.vy = (player.jumpsLeft === player.maxJumps ? -540 : -485) * mult * dir;
   player.grounded = false; player.jumpsLeft--;
   const sk = SKIN_SHOP.find(s => s.id === selectedSkin) || SKIN_SHOP[0];
   const burstColor = selectedShape === "cloud" ? "#ffffff" : sk.trail;
-  spawnBurst(player.x + player.w / 2, player.y + player.h, burstColor, selectedShape === "cloud" ? 12 : 7);
-  beep(player.jumpsLeft === 1 ? 460 : 620, 0.09, "sine", 0.15, 160);
+  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, burstColor, selectedShape === "cloud" ? 10 : 6);
+  beep(player.jumpsLeft >= 1 ? 460 : 620, 0.09, "sine", 0.14, 160);
 }
 
 function doSlideOrSlam() {
   if (state !== "playing") return;
+  const dir = player.gravFlipTimer > 0 ? -1 : 1;
   if (!player.grounded) {
-    player.slamming = true; player.vy = Math.max(player.vy, 760);
-    beep(320, 0.08, "triangle", 0.14, -120);
+    player.slamming = true;
+    player.vy = dir > 0 ? Math.max(player.vy, 720) : Math.min(player.vy, -720);
+    beep(320, 0.08, "triangle", 0.13, -120);
   } else if (!player.sliding) {
-    player.sliding = true; player.slideTimer = 0.55;
-    player.h = 22; player.y = baseGroundY - player.h;
+    player.sliding = true; player.slideTimer = 0.45;
+    player.h = 22;
+    if (player.gravFlipTimer <= 0) player.y = baseGroundY - player.h;
     beep(260, 0.07, "sine", 0.12, -50);
   }
 }
 
 function doDash() {
   if (state !== "playing" || player.dashCooldown > 0 || player.dashTimer > 0) return;
-  player.dashTimer = 0.18;
-  player.dashCooldown = selectedShape === "ship" ? 0.77 : 1.1;
-  player.invulnTimer = Math.max(player.invulnTimer, 0.22);
+  player.dashTimer = 0.16 + (selectedShape === "bolt" ? 0.05 : 0);
+  player.dashCooldown = selectedShape === "ship" ? 1.05 : 1.18;
+  player.invulnTimer = Math.max(player.invulnTimer, 0.18);
   player.vy = 0;
   const dashColor = selectedShape === "cloud" ? "#ffffff" : "#67e8f9";
-  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, dashColor, 10);
+  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, dashColor, 9);
   beep(820, 0.09, "sawtooth", 0.13, 240);
 }
 
 function doVoidBlast() {
   if (state !== "playing" || blastCharge < 100) return;
-  blastCharge = 0; shakeTimer = 0.28; lightningTimer = 0.25;
-  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, "#facc15", 26);
-  beep(260, 0.22, "sawtooth", 0.2, 420);
+  blastCharge = 0; shakeTimer = 0.25; lightningTimer = 0.22;
+  spawnBurst(player.x + player.w / 2, player.y + player.h / 2, "#facc15", 22);
+  beep(260, 0.22, "sawtooth", 0.18, 420);
   let destroyed = 0;
   obstacles = obstacles.filter(o => {
-    if (o.type !== "platform" && o.type !== "deck" && o.x > player.x - 40 && o.x < player.x + 440) {
-      spawnBurst(o.x + o.w / 2, o.y + o.h / 2, "#f472b6", 10);
+    if (o.type !== "platform" && o.type !== "deck" && o.x > player.x - 30 && o.x < player.x + 380) {
+      spawnBurst(o.x + o.w / 2, o.y + o.h / 2, "#f472b6", 9);
       destroyed++;
       return false;
     }
     return true;
   });
-  score += destroyed * 45;
+  score += destroyed * 35;
   syncHud();
 }
 
@@ -1330,7 +1447,7 @@ function returnToMenu() {
   pauseOverlay.classList.add("hidden");
   state = "menu";
   menuTitle.textContent = "VOID RUNNER";
-  menuDesc.innerHTML = `Bank Berlian: <b id="bankText">${crystalBank}</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 5s) • 🟢 Emerald (+100–200)`;
+  menuDesc.innerHTML = `Bank Berlian: <b id="bankText">${crystalBank}</b> 💎 • 💎 25–50 • 🔴 Ruby (Kebal 3s) • 🟢 Emerald (+100–200)`;
   startBtn.textContent = "MULAI LARI";
   renderShop();
   renderProgress();
@@ -1348,6 +1465,8 @@ function gameOver(reason) {
 
   const finalScore = Math.floor(score);
   const meters = Math.floor(distancePx / 18);
+  const missionBonus = evaluateDailyMissions({ meters, crystals, maxCombo: maxRunCombo });
+
   crystalBank += crystals;
   totalCrystals += crystals;
   if (meters > maxDistEver) maxDistEver = meters;
@@ -1363,9 +1482,10 @@ function gameOver(reason) {
 
   hudBest.textContent = bestScore;
   menuTitle.textContent = "GAME OVER";
+  const mText = missionBonus > 0 ? ` • Misi +<b>${missionBonus}</b> 💎` : "";
   menuDesc.innerHTML =
     `${reason}<br>Skor: <b>${finalScore}</b> • Jarak: <b>${meters}m</b> • Combo Max: <b>x${maxRunCombo}</b><br>` +
-    `+<b>${crystals}</b> 💎 (Bank: <b>${crystalBank}</b> 💎)`;
+    `+<b>${crystals}</b> 💎${mText} (Bank: <b>${crystalBank}</b> 💎)`;
   startBtn.textContent = "LARI LAGI";
   menuOverlay.classList.remove("hidden");
 }
@@ -1374,53 +1494,75 @@ function spawnPattern() {
   const roll = Math.random();
   const xStart = W + 40;
 
-  if (roll < 0.14) {
+  if (roll < 0.12) {
     obstacles.push({ type: "spinner", x: xStart, y: baseGroundY - 58, w: 46, h: 46, angle: 0 });
-  } else if (roll < 0.28) {
+  } else if (roll < 0.24) {
     obstacles.push({ type: "wave", x: xStart, y: baseGroundY - 26, w: 30, h: 26 });
-    warningTimer = 0.6;
-  } else if (roll < 0.42) {
+    warningTimer = 0.55;
+  } else if (roll < 0.36) {
     obstacles.push({ type: "laser", x: xStart, y: baseGroundY - 90, w: 16, h: 90, cycle: Math.random() * 2 });
-    warningTimer = 0.6;
-  } else if (roll < 0.56) {
+    warningTimer = 0.55;
+  } else if (roll < 0.48) {
+    obstacles.push({ type: "sweep", x: xStart, y: baseGroundY - 56, baseY: baseGroundY - 56, w: 86, h: 10, phase: Math.random() * 6 });
+  } else if (roll < 0.60) {
     obstacles.push({ type: "deck", x: xStart, y: baseGroundY - 125, w: 160, h: 14 });
-    items.push({ kind: "crystal", x: xStart + 40, y: baseGroundY - 150, r: 10 });
-    items.push({ kind: "crystal", x: xStart + 85, y: baseGroundY - 150, r: 10 });
-    items.push({ kind: "giant", x: xStart + 130, y: baseGroundY - 155, r: 15 });
-  } else if (roll < 0.70) {
+    items.push({ kind: "crystal", x: xStart + 45, y: baseGroundY - 150, r: 10 });
+    items.push({ kind: "crystal", x: xStart + 105, y: baseGroundY - 150, r: 10 });
+  } else if (roll < 0.72) {
     obstacles.push({ type: "drone", x: xStart, y: baseGroundY - 70, w: 44, h: 26 });
   } else if (roll < 0.84) {
     obstacles.push({ type: "platform", x: xStart, y: baseGroundY - 95, baseY: baseGroundY - 95, w: 96, h: 14, phase: Math.random() * 6 });
-  } else {
+  } else if (roll < 0.92) {
     obstacles.push({ type: "fragile", x: xStart, y: baseGroundY, w: 110, h: 16, crumble: 0, fallen: false });
+  } else {
+    obstacles.push({ type: "phasegate", x: xStart, y: baseGroundY - 92, w: 18, h: 92 });
   }
 
+  // Meteor Shower sesekali
   if (Math.random() < 0.16) {
+    const mx = xStart + 70 + Math.random() * 140;
+    obstacles.push({ type: "meteor", x: mx, y: 56, targetY: baseGroundY - 24, w: 22, h: 22, warn: 0.45 });
+  }
+
+  // Gravity Flip Zone sesekali
+  if (Math.random() < 0.11) {
+    items.push({ kind: "gravflip", x: xStart + 130, y: baseGroundY - 75, r: 15 });
+  }
+
+  // Bounce Pad Diagonal sesekali
+  if (Math.random() < 0.16) {
+    items.push({ kind: "bouncepad", x: xStart - 15, y: baseGroundY - 10, r: 18 });
+  }
+
+  if (Math.random() < 0.14) {
     items.push({ kind: "wind", x: xStart + 90, y: baseGroundY - 65, r: 22, push: Math.random() < 0.5 ? 1 : -1 });
   }
-  if (Math.random() < 0.22) {
+  if (Math.random() < 0.18) {
     items.push({ kind: "jumppad", x: xStart - 20, y: baseGroundY - 10, r: 18 });
   }
-  if (Math.random() < 0.18) {
+  if (Math.random() < 0.14) {
     items.push({ kind: "switch", x: xStart + 120, y: baseGroundY - 12, r: 14 });
   }
 
   for (let i = 0; i < 3; i++) {
-    items.push({ kind: "crystal", x: xStart + i * 34, y: baseGroundY - 72 - Math.sin(i * 0.8) * 24, r: 10 });
+    items.push({ kind: "crystal", x: xStart + i * 36, y: baseGroundY - 72 - Math.sin(i * 0.8) * 20, r: 10 });
   }
 
-  if (Math.random() < 0.22) {
-    items.push({ kind: "ruby", x: xStart + 150, y: baseGroundY - 105, r: 14 });
+  if (Math.random() < 0.14) {
+    items.push({ kind: "ruby", x: xStart + 155, y: baseGroundY - 105, r: 14 });
   }
-  if (Math.random() < 0.22) {
+  if (Math.random() < 0.14) {
     items.push({ kind: "emerald", x: xStart + 185, y: baseGroundY - 90, r: 14 });
   }
-
-  if (Math.random() < 0.18) {
+  if (Math.random() < 0.12) {
     items.push({ kind: "portal", x: xStart + 165, y: baseGroundY - 68, r: 16 });
   }
-  if (Math.random() < 0.28) {
-    const pKinds = selectedMode === "hardcore" ? ["magnet", "slow", "lowg", "ghost", "x2"] : ["shield", "magnet", "slow", "lowg", "ghost", "x2"];
+
+  // Power-up reguler & baru (peluang lebih terukur & durasi singkat)
+  if (Math.random() < 0.22) {
+    const pKinds = selectedMode === "hardcore"
+      ? ["magnet", "slow", "lowg", "ghost", "x2", "overdrive", "triplejump", "pulse", "freeze", "clover"]
+      : ["shield", "magnet", "slow", "lowg", "ghost", "x2", "overdrive", "triplejump", "pulse", "freeze", "clover"];
     items.push({ kind: pKinds[Math.floor(Math.random() * pKinds.length)], x: xStart + 140, y: baseGroundY - 102, r: 14 });
   }
 }
@@ -1431,16 +1573,31 @@ function hitTest(ax, ay, aw, ah, bx, by, bw, bh) {
 
 function handleObstacleHit(obs) {
   if (player.invulnTimer > 0 || player.ghostTimer > 0 || player.rubyTimer > 0) return;
+
+  if (obs.type === "phasegate") {
+    const canPass = player.dashTimer > 0 || player.ghostTimer > 0 || player.rubyTimer > 0 || player.overdriveTimer > 0;
+    if (canPass) return;
+  }
+
+  if (player.overdriveTimer > 0 && obs.type !== "platform" && obs.type !== "deck" && obs.type !== "fragile") {
+    spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#fb923c", 12);
+    score += 25;
+    obs.x = -200;
+    beep(600, 0.08, "triangle", 0.14, 140);
+    return;
+  }
+
   if (player.shieldCharges > 0 && selectedMode !== "hardcore") {
     player.shieldCharges--;
-    player.invulnTimer = 0.85;
-    comboTimer = Math.max(comboTimer, 2.5);
+    player.invulnTimer = 0.75;
+    comboTimer = Math.max(comboTimer, 2.0);
     shakeTimer = 0.2;
     spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#4ade80", 16);
     beep(700, 0.14, "triangle", 0.18, -220);
     obs.x = -200;
     return;
   }
+
   gameOver("Menabrak rintangan ruang hampa!");
 }
 
@@ -1455,45 +1612,84 @@ function update(dt) {
   if (player.x2Timer > 0) player.x2Timer = Math.max(0, player.x2Timer - dt);
   if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
   if (player.dashCooldown > 0) player.dashCooldown = Math.max(0, player.dashCooldown - dt);
+  if (player.gravFlipTimer > 0) player.gravFlipTimer = Math.max(0, player.gravFlipTimer - dt);
+  if (player.overdriveTimer > 0) player.overdriveTimer = Math.max(0, player.overdriveTimer - dt);
+  if (player.tripleJumpTimer > 0) player.tripleJumpTimer = Math.max(0, player.tripleJumpTimer - dt);
+  if (player.freezeComboTimer > 0) player.freezeComboTimer = Math.max(0, player.freezeComboTimer - dt);
+  if (player.luckyCloverTimer > 0) player.luckyCloverTimer = Math.max(0, player.luckyCloverTimer - dt);
+  if (player.feverTimer > 0) player.feverTimer = Math.max(0, player.feverTimer - dt);
+  if (bossTimer > 0) bossTimer = Math.max(0, bossTimer - dt);
+
+  player.maxJumps = player.tripleJumpTimer > 0 ? 3 : 2;
+
   if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
   if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - dt);
   if (lightningTimer > 0) lightningTimer = Math.max(0, lightningTimer - dt);
   if (warningTimer > 0) warningTimer = Math.max(0, warningTimer - dt);
   if (checkpointBannerTimer > 0) checkpointBannerTimer = Math.max(0, checkpointBannerTimer - dt);
-  if (comboTimer > 0) {
+
+  if (comboTimer > 0 && player.freezeComboTimer <= 0) {
     comboTimer = Math.max(0, comboTimer - dt);
     if (comboTimer === 0) combo = 0;
   }
 
+  if (combo >= 10 && player.feverTimer <= 0) {
+    player.feverTimer = 3.0;
+    combo = 0;
+    spawnBurst(player.x + player.w / 2, player.y + player.h / 2, "#fb923c", 18);
+    beep(880, 0.16, "triangle", 0.18, 280);
+  }
+
   const rampFactor = selectedMode === "sprint" ? 0.0085 : 0.0045;
   const baseRamp = (getBaseSpeed() + Math.min(380, distancePx * rampFactor)) * scrollMult;
-  speed = baseRamp * (player.slowTimer > 0 ? 0.62 : 1) * (player.dashTimer > 0 ? 1.85 : 1);
+  const overdriveMult = player.overdriveTimer > 0 ? 1.18 : 1;
+  speed = baseRamp * overdriveMult * (player.slowTimer > 0 ? 0.72 : 1) * (player.dashTimer > 0 ? 1.75 : 1);
   if (player.dashTimer > 0) player.dashTimer = Math.max(0, player.dashTimer - dt);
 
   if (speed > 540 && Math.random() < 0.008) lightningTimer = 0.14;
 
   const moveStep = speed * dt;
-  const shapeBonusMult = selectedShape === "diamond" ? 1.25 : 1;
+  const shapeBonusMult = selectedShape === "diamond" ? 1.08 : 1;
+  const feverBonusMult = player.feverTimer > 0 ? 1.25 : 1;
   distancePx += moveStep;
-  score += moveStep * 0.05 * (1 + Math.floor(combo / 3) * 0.25) * shapeBonusMult;
+  score += moveStep * 0.05 * (1 + Math.min(combo, 10) * 0.04) * shapeBonusMult * feverBonusMult;
 
   const meters = Math.floor(distancePx / 18);
   if (meters >= nextCheckpoint) {
-    score += 100 * shapeBonusMult; checkpointBannerTimer = 1.6; nextCheckpoint += 500;
+    score += 75 * shapeBonusMult; checkpointBannerTimer = 1.5; nextCheckpoint += 500;
     beep(880, 0.14, "sine", 0.18, 220);
+  }
+
+  // Mini Boss / Void Core tiap 1000m
+  if (meters >= nextBossMeter) {
+    bossTimer = 5.0;
+    nextBossMeter += 1000;
+    shakeTimer = 0.25;
+    spawnBurst(W - 80, baseGroundY - 90, "#f43f5e", 20);
+    beep(220, 0.24, "sawtooth", 0.18, 160);
+    for (let b = 0; b < 3; b++) {
+      obstacles.push({
+        type: "drone",
+        x: W + 60 + b * 150,
+        y: baseGroundY - 58 - (b % 2) * 38,
+        w: 44,
+        h: 26
+      });
+    }
   }
 
   if (player.sliding) {
     player.slideTimer -= dt;
     if (player.slideTimer <= 0) {
       player.sliding = false; player.h = 38;
-      if (player.grounded) player.y = baseGroundY - player.h;
+      if (player.grounded && player.gravFlipTimer <= 0) player.y = baseGroundY - player.h;
     }
   }
 
-  const gravMult = (player.lowGTimer > 0 ? 0.58 : 1) * (selectedShape === "cloud" ? 0.75 : 1);
+  const gravDir = player.gravFlipTimer > 0 ? -1 : 1;
+  const gravMult = (player.lowGTimer > 0 ? 0.78 : 1) * (selectedShape === "cloud" ? 0.9 : 1);
   if (player.dashTimer <= 0) {
-    player.vy += 1480 * gravMult * dt;
+    player.vy += 1480 * gravMult * gravDir * dt;
     player.y += player.vy * dt;
   }
 
@@ -1501,23 +1697,34 @@ function update(dt) {
   for (const o of obstacles) {
     if ((o.type === "fragile" && !o.fallen) || o.type === "platform" || o.type === "deck") {
       const overX = player.x + player.w > o.x && player.x < o.x + o.w;
-      if (overX && player.y + player.h >= o.y && player.y + player.h <= o.y + 22 && player.vy >= 0) {
+      if (gravDir > 0 && overX && player.y + player.h >= o.y && player.y + player.h <= o.y + 22 && player.vy >= 0) {
         player.y = o.y - player.h; player.vy = 0; player.grounded = true;
-        player.slamming = false; player.jumpsLeft = 2; onSolid = true;
+        player.slamming = false; player.jumpsLeft = player.maxJumps; onSolid = true;
         if (o.type === "fragile") { o.crumble += dt; if (o.crumble > 0.45) o.fallen = true; }
       }
     }
   }
 
   if (!onSolid) {
-    if (player.y + player.h >= baseGroundY) {
-      player.y = baseGroundY - player.h; player.vy = 0;
-      player.grounded = true; player.slamming = false; player.jumpsLeft = 2;
+    if (gravDir > 0) {
+      if (player.y + player.h >= baseGroundY) {
+        player.y = baseGroundY - player.h; player.vy = 0;
+        player.grounded = true; player.slamming = false; player.jumpsLeft = player.maxJumps;
+      } else {
+        player.grounded = false;
+      }
     } else {
-      player.grounded = false;
+      const ceilY = 52;
+      if (player.y <= ceilY) {
+        player.y = ceilY; player.vy = 0;
+        player.grounded = true; player.slamming = false; player.jumpsLeft = player.maxJumps;
+      } else {
+        player.grounded = false;
+      }
     }
   }
-  if (player.y < 48) { player.y = 48; player.vy = Math.max(0, player.vy); }
+  if (player.y < 48) { player.y = 48; if (player.vy < 0) player.vy = 0; }
+  if (player.y + player.h > H - 8) { player.y = H - 8 - player.h; if (player.vy > 0) player.vy = 0; }
 
   if (selectedShape === "cloud") {
     trail.push({
@@ -1564,40 +1771,53 @@ function update(dt) {
   trail.forEach(t => { t.x -= moveStep * 0.65; t.life -= dt; });
   trail = trail.filter(t => t.life > 0);
 
-  spawnAcc += dt * (player.slowTimer > 0 ? 0.72 : 1);
-  if (spawnAcc >= 1.15) { spawnAcc = 0; spawnPattern(); }
+  spawnAcc += dt * (player.slowTimer > 0 ? 0.78 : 1);
+  if (spawnAcc >= 1.12) { spawnAcc = 0; spawnPattern(); }
 
   for (const o of obstacles) {
-    const extra = o.type === "wave" ? 130 * dt : 0;
+    const extra = o.type === "wave" ? 120 * dt : 0;
     o.x -= moveStep + extra;
-    if (o.type === "platform") { o.phase += dt * 2.2; o.y = o.baseY + Math.sin(o.phase) * 28; }
+    if (o.type === "platform") { o.phase += dt * 2.2; o.y = o.baseY + Math.sin(o.phase) * 26; }
+    else if (o.type === "sweep") { o.phase += dt * 2.8; o.y = o.baseY + Math.sin(o.phase) * 28; }
     else if (o.type === "laser") { o.cycle = (o.cycle + dt) % 2.2; }
     else if (o.type === "spinner") { o.angle += dt * 5; }
     else if (o.type === "fragile" && o.fallen) { o.y += 280 * dt; }
+    else if (o.type === "meteor") {
+      if (o.warn > 0) o.warn -= dt;
+      else o.y = Math.min(o.targetY, o.y + 420 * dt);
+    }
 
     const activeHazard = o.type !== "laser" || o.cycle < 1.25;
     if (o.type !== "fragile" && o.type !== "platform" && o.type !== "deck" && activeHazard) {
       if (hitTest(player.x + 5, player.y + 5, player.w - 10, player.h - 10, o.x + 4, o.y + 4, o.w - 8, o.h - 8)) {
         handleObstacleHit(o);
+      } else if (!o.passed && o.x + o.w < player.x) {
+        o.passed = true;
+        if (player.luckyCloverTimer > 0 && Math.random() < 0.22) {
+          crystals += 15;
+          spawnBurst(player.x + player.w / 2, player.y, "#4ade80", 6);
+        }
       }
     }
   }
   obstacles = obstacles.filter(o => o.x + o.w > -80 && o.y < H + 120);
 
-  const cMult = (player.x2Timer > 0 ? 2 : 1) * shapeBonusMult;
-  const blastGainMult = selectedShape === "star" ? 1.4 : 1;
-  const magnetBonus = selectedShape === "orb" ? 60 : 0;
+  const cMult = (player.x2Timer > 0 ? 1.5 : 1) * shapeBonusMult * feverBonusMult;
+  let blastGainMult = 1;
+  if (selectedShape === "star") blastGainMult += 0.12;
+  if (selectedShape === "glitchbox") blastGainMult += 0.10;
+  const magnetBonus = selectedShape === "orb" ? 20 : 0;
 
   for (const it of items) {
     it.x -= moveStep;
     const isCry = it.kind === "crystal" || it.kind === "giant" || it.kind === "emerald";
-    const pullRad = (player.magnetTimer > 0 ? 250 : 88) + magnetBonus;
+    const pullRad = (player.magnetTimer > 0 ? 155 : 68) + magnetBonus;
     if (isCry) {
       const dx = (player.x + player.w / 2) - it.x;
       const dy = (player.y + player.h / 2) - it.y;
       const dist = Math.hypot(dx, dy) || 1;
       if (dist < pullRad) {
-        const pullSpd = player.magnetTimer > 0 ? 500 : 280;
+        const pullSpd = player.magnetTimer > 0 ? 340 : 210;
         it.x += (dx / dist) * pullSpd * dt;
         it.y += (dy / dist) * pullSpd * dt;
       }
@@ -1608,63 +1828,103 @@ function update(dt) {
       if (it.kind === "crystal") {
         crystals += Math.round(randInt(25, 50) * cMult);
         combo++; if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 10 * blastGainMult);
-        score += (25 + Math.min(combo * 5, 50)) * shapeBonusMult;
+        comboTimer = 3.0; blastCharge = Math.min(100, blastCharge + 9 * blastGainMult);
+        score += (20 + Math.min(combo * 3, 30)) * shapeBonusMult * feverBonusMult;
         spawnBurst(it.x, it.y, "#67e8f9", 8);
-        beep(840 + Math.min(combo * 30, 300), 0.08, "sine", 0.14, 160);
+        beep(840 + Math.min(combo * 25, 250), 0.08, "sine", 0.14, 160);
       } else if (it.kind === "giant") {
-        crystals += Math.round(randInt(25, 50) * 2 * cMult);
+        crystals += Math.round(randInt(25, 50) * 1.6 * cMult);
         combo += 2; if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.5; blastCharge = Math.min(100, blastCharge + 25 * blastGainMult);
-        score += 100 * shapeBonusMult;
-        spawnBurst(it.x, it.y, "#fde047", 14);
+        comboTimer = 3.0; blastCharge = Math.min(100, blastCharge + 18 * blastGainMult);
+        score += 75 * shapeBonusMult * feverBonusMult;
+        spawnBurst(it.x, it.y, "#fde047", 12);
         beep(980, 0.14, "triangle", 0.16, 220);
       } else if (it.kind === "ruby") {
-        player.rubyTimer = 5;
-        score += 60 * shapeBonusMult;
-        spawnBurst(it.x, it.y, "#fb7185", 16);
+        player.rubyTimer = 3.0;
+        score += 45 * shapeBonusMult;
+        spawnBurst(it.x, it.y, "#fb7185", 14);
         beep(780, 0.14, "triangle", 0.18, 260);
       } else if (it.kind === "emerald") {
         crystals += Math.round(randInt(100, 200) * cMult);
-        score += 80 * shapeBonusMult;
-        spawnBurst(it.x, it.y, "#34d399", 16);
+        score += 60 * shapeBonusMult;
+        spawnBurst(it.x, it.y, "#34d399", 14);
         beep(920, 0.14, "sine", 0.18, 240);
+      } else if (it.kind === "bouncepad") {
+        const dir = player.gravFlipTimer > 0 ? -1 : 1;
+        player.vy = -720 * dir;
+        player.dashTimer = Math.max(player.dashTimer, 0.12);
+        player.grounded = false; player.jumpsLeft = player.maxJumps;
+        spawnBurst(it.x, it.y, "#38bdf8", 12);
+        beep(580, 0.12, "triangle", 0.16, 360);
+      } else if (it.kind === "gravflip") {
+        player.gravFlipTimer = 3.2;
+        player.vy = -120; player.grounded = false;
+        spawnBurst(it.x, it.y, "#c084fc", 14);
+        beep(660, 0.12, "sine", 0.16, -200);
+      } else if (it.kind === "overdrive") {
+        player.overdriveTimer = 3.0;
+        score += 40 * shapeBonusMult;
+        spawnBurst(it.x, it.y, "#fb923c", 14);
+        beep(760, 0.12, "sawtooth", 0.15, 220);
+      } else if (it.kind === "triplejump") {
+        player.tripleJumpTimer = 4.0;
+        player.jumpsLeft = 3;
+        spawnBurst(it.x, it.y, "#67e8f9", 12);
+        beep(680, 0.11, "sine", 0.15, 200);
+      } else if (it.kind === "pulse") {
+        for (const other of items) {
+          if (other.kind === "crystal" || other.kind === "giant" || other.kind === "emerald") {
+            other.x = player.x + player.w / 2;
+            other.y = player.y + player.h / 2;
+          }
+        }
+        spawnBurst(px, py, "#f472b6", 16);
+        beep(820, 0.12, "triangle", 0.16, 240);
+      } else if (it.kind === "freeze") {
+        player.freezeComboTimer = 3.5;
+        spawnBurst(it.x, it.y, "#bae6fd", 10);
+        beep(640, 0.1, "sine", 0.14, 120);
+      } else if (it.kind === "clover") {
+        player.luckyCloverTimer = 4.0;
+        spawnBurst(it.x, it.y, "#4ade80", 12);
+        beep(720, 0.11, "triangle", 0.15, 160);
       } else if (it.kind === "jumppad") {
-        player.vy = -760; player.grounded = false; player.jumpsLeft = 2;
+        const dir = player.gravFlipTimer > 0 ? -1 : 1;
+        player.vy = -720 * dir; player.grounded = false; player.jumpsLeft = player.maxJumps;
         spawnBurst(it.x, it.y, "#38bdf8", 12);
         beep(520, 0.12, "triangle", 0.16, 360);
       } else if (it.kind === "switch") {
-        score += 80 * shapeBonusMult;
+        score += 60 * shapeBonusMult;
         for (let k = 1; k <= 3; k++) {
           items.push({ kind: "crystal", x: player.x + 150 + k * 42, y: baseGroundY - 60, r: 10 });
         }
         spawnBurst(it.x, it.y, "#4ade80", 12);
         beep(740, 0.11, "sine", 0.15, 180);
       } else if (it.kind === "wind") {
-        player.x = Math.max(50, Math.min(W * 0.35, player.x + it.push * 24));
+        player.x = Math.max(50, Math.min(W * 0.35, player.x + it.push * 20));
         spawnBurst(it.x, it.y, "#e2e8f0", 8);
       } else if (it.kind === "portal") {
-        distancePx += 420; score += 75 * shapeBonusMult; player.invulnTimer = 0.65;
-        spawnBurst(player.x + 20, player.y + 20, "#c084fc", 18);
+        distancePx += 320; score += 60 * shapeBonusMult; player.invulnTimer = 0.55;
+        spawnBurst(player.x + 20, player.y + 20, "#c084fc", 16);
         beep(640, 0.16, "sine", 0.18, 420);
       } else if (it.kind === "shield") {
-        player.shieldCharges = Math.min(2, player.shieldCharges + 1);
-        score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#4ade80", 12);
+        player.shieldCharges = 1;
+        score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#4ade80", 12);
         beep(660, 0.12, "triangle", 0.15, 200);
       } else if (it.kind === "ghost") {
-        player.ghostTimer = 4.5; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#f8fafc", 12);
+        player.ghostTimer = 3.0; score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#f8fafc", 12);
         beep(780, 0.12, "sine", 0.15, 180);
       } else if (it.kind === "x2") {
-        player.x2Timer = 7; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#fde047", 12);
+        player.x2Timer = 4.0; score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#fde047", 12);
         beep(880, 0.12, "triangle", 0.15, 180);
       } else if (it.kind === "magnet") {
-        player.magnetTimer = 7; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#f472b6", 12);
+        player.magnetTimer = 4.0; score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#f472b6", 12);
         beep(720, 0.12, "sine", 0.15, 180);
       } else if (it.kind === "slow") {
-        player.slowTimer = 5; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#facc15", 12);
+        player.slowTimer = 3.2; score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#facc15", 12);
         beep(520, 0.14, "sine", 0.15, -140);
       } else if (it.kind === "lowg") {
-        player.lowGTimer = 6; score += 40 * shapeBonusMult; spawnBurst(it.x, it.y, "#c084fc", 12);
+        player.lowGTimer = 3.8; score += 30 * shapeBonusMult; spawnBurst(it.x, it.y, "#c084fc", 12);
         beep(580, 0.12, "sine", 0.15, 150);
       }
       it.collected = true;
@@ -1676,6 +1936,12 @@ function update(dt) {
   particles = particles.filter(p => p.life > 0);
   bgStarsFar.forEach(s => { s.x -= s.sp * dt * (speed / 340); if (s.x < 0) s.x += 1; });
   bgStarsNear.forEach(s => { s.x -= s.sp * dt * (speed / 340); if (s.x < 0) s.x += 1; });
+  oceanBubbles.forEach(b => {
+    b.y -= b.sp * dt;
+    b.x -= 0.05 * dt * (speed / 340);
+    if (b.y < 0.05) { b.y = 0.78; b.x = Math.random(); }
+    if (b.x < 0) b.x += 1;
+  });
 
   syncHud();
 }
@@ -1704,6 +1970,19 @@ function drawPlayerShape(w, h) {
       if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
       else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
+    ctx.closePath(); ctx.fill();
+  } else if (selectedShape === "glitchbox") {
+    const jx = (Math.random() - 0.5) * 3;
+    const jy = (Math.random() - 0.5) * 3;
+    ctx.fillRect(-w * 0.45 + jx, -h * 0.45 + jy, w * 0.9, h * 0.9);
+  } else if (selectedShape === "bolt") {
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, -h * 0.15);
+    ctx.lineTo(-w * 0.05, -h * 0.15);
+    ctx.lineTo(w * 0.15, -h * 0.55);
+    ctx.lineTo(-w * 0.5, h * 0.12);
+    ctx.lineTo(w * 0.05, h * 0.12);
+    ctx.lineTo(-w * 0.15, h * 0.55);
     ctx.closePath(); ctx.fill();
   } else if (selectedShape === "cloud") {
     ctx.fillStyle = "#ffffff";
@@ -1735,6 +2014,33 @@ function draw() {
   grad.addColorStop(0, th.bgTop); grad.addColorStop(0.6, th.bgMid); grad.addColorStop(1, th.bgBot);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
+  if (th.theme === "cybercity") {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    const bOffset = (distancePx * 0.22) % 90;
+    for (let bx = -bOffset; bx < W + 90; bx += 90) {
+      const bh = 70 + ((Math.abs(Math.floor((bx + distancePx * 0.22) / 90)) * 37) % 95);
+      ctx.fillRect(bx, baseGroundY - bh, 64, bh);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.fillRect(bx + 10, baseGroundY - bh + 12, 8, 8);
+      ctx.fillRect(bx + 28, baseGroundY - bh + 26, 8, 8);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    }
+  } else if (th.theme === "deepocean") {
+    ctx.strokeStyle = "rgba(125, 211, 252, 0.5)";
+    ctx.lineWidth = 1.5;
+    for (const b of oceanBubbles) {
+      ctx.beginPath();
+      ctx.arc(b.x * W, b.y * H, b.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  } else if (th.theme === "retroarc") {
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(W * 0.75, baseGroundY - 85, 42, Math.PI, 0);
+    ctx.stroke();
+  }
+
   if (lightningTimer > 0) {
     ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 2;
     const lx = W * (0.25 + Math.random() * 0.5);
@@ -1755,6 +2061,12 @@ function draw() {
   ctx.fillStyle = th.floor; ctx.fillRect(0, baseGroundY, W, H - baseGroundY);
   ctx.strokeStyle = sk.main; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, baseGroundY); ctx.lineTo(W, baseGroundY); ctx.stroke();
+
+  if (player.gravFlipTimer > 0) {
+    ctx.strokeStyle = "rgba(192, 132, 252, 0.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 50); ctx.lineTo(W, 50); ctx.stroke();
+  }
 
   for (const t of trail) {
     const ratio = Math.max(0, t.life / (t.maxLife || 0.22));
@@ -1794,6 +2106,15 @@ function draw() {
       ctx.beginPath(); ctx.moveTo(0, -it.r); ctx.lineTo(it.r * 0.9, 0); ctx.lineTo(0, it.r); ctx.lineTo(-it.r * 0.9, 0); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.font = "bold 10px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("E", 0, 1);
+    } else if (it.kind === "bouncepad") {
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(-16, -6, 32, 10);
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-8, -8); ctx.lineTo(8, -16); ctx.stroke();
+    } else if (it.kind === "gravflip") {
+      ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#e9d5ff"; ctx.font = "bold 10px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("↕", 0, 1);
     } else if (it.kind === "jumppad") {
       ctx.fillStyle = "#38bdf8"; ctx.fillRect(-16, -6, 32, 10);
     } else if (it.kind === "switch") {
@@ -1805,11 +2126,18 @@ function draw() {
       ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.ellipse(0, 0, 10, 18, 0, 0, Math.PI * 2); ctx.stroke();
     } else {
-      const colors = { shield: "#4ade80", magnet: "#f472b6", slow: "#facc15", lowg: "#c084fc", ghost: "#e2e8f0", x2: "#fde047" };
-      const labels = { shield: "S", magnet: "M", slow: "T", lowg: "G", ghost: "P", x2: "2x" };
+      const colors = {
+        shield: "#4ade80", magnet: "#f472b6", slow: "#facc15", lowg: "#c084fc",
+        ghost: "#e2e8f0", x2: "#fde047", overdrive: "#fb923c", triplejump: "#38bdf8",
+        pulse: "#ec4899", freeze: "#7dd3fc", clover: "#22c55e"
+      };
+      const labels = {
+        shield: "S", magnet: "M", slow: "T", lowg: "G", ghost: "P", x2: "2x",
+        overdrive: "O", triplejump: "3J", pulse: "MP", freeze: "F", clover: "C"
+      };
       ctx.fillStyle = colors[it.kind] || "#fff";
       ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#090514"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#090514"; ctx.font = "bold 10px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(labels[it.kind] || "?", 0, 1);
     }
     ctx.restore();
@@ -1818,7 +2146,21 @@ function draw() {
   for (const o of obstacles) {
     if (o.type === "fragile") { ctx.fillStyle = o.fallen ? "#475569" : "#a855f7"; ctx.fillRect(o.x, o.y, o.w, o.h); }
     else if (o.type === "platform" || o.type === "deck") { ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 6); ctx.fill(); }
-    else if (o.type === "laser") { ctx.fillStyle = o.cycle < 1.25 ? "#f43f5e" : "rgba(244,63,94,0.18)"; ctx.fillRect(o.x, o.y, o.w, o.h); }
+    else if (o.type === "sweep") { ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 5); ctx.fill(); }
+    else if (o.type === "phasegate") {
+      ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.fillRect(o.x, o.y, o.w, o.h);
+      ctx.strokeRect(o.x, o.y, o.w, o.h);
+    } else if (o.type === "meteor") {
+      if (o.warn > 0) {
+        ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.targetY + o.h / 2, 12, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = "#fb923c";
+      ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, o.w / 2, 0, Math.PI * 2); ctx.fill();
+    } else if (o.type === "laser") { ctx.fillStyle = o.cycle < 1.25 ? "#f43f5e" : "rgba(244,63,94,0.18)"; ctx.fillRect(o.x, o.y, o.w, o.h); }
     else if (o.type === "spinner") {
       ctx.save(); ctx.translate(o.x + o.w / 2, o.y + o.h / 2); ctx.rotate(o.angle);
       ctx.fillStyle = "#fb7185"; ctx.fillRect(-o.w / 2, -6, o.w, 12); ctx.fillRect(-6, -o.h / 2, 12, o.h);
@@ -1836,6 +2178,7 @@ function draw() {
   if (player.ghostTimer > 0) ctx.globalAlpha = 0.45;
   else if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) ctx.globalAlpha = 0.5;
   ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+  if (player.gravFlipTimer > 0) ctx.scale(1, -1);
   if (player.dashTimer > 0) ctx.scale(1.24, 0.82);
   else if (player.sliding) ctx.scale(1.18, 0.65);
   else if (!player.grounded) ctx.rotate(Math.max(-0.26, Math.min(0.26, player.vy * 0.00045)));
@@ -1849,8 +2192,8 @@ function draw() {
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(0, 0, Math.max(player.w, player.h) * 0.8, 0, Math.PI * 2); ctx.stroke();
   } else if (player.shieldCharges > 0) {
-    ctx.strokeStyle = player.shieldCharges === 2 ? "#22d3ee" : "#4ade80";
-    ctx.lineWidth = player.shieldCharges === 2 ? 3.5 : 2.5;
+    ctx.strokeStyle = "#4ade80";
+    ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(0, 0, Math.max(player.w, player.h) * 0.72, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.restore();
@@ -1867,7 +2210,7 @@ function draw() {
   }
   if (checkpointBannerTimer > 0) {
     ctx.fillStyle = "#fde047"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center";
-    ctx.fillText("CHECKPOINT! +100 SKOR", W / 2, 118);
+    ctx.fillText("CHECKPOINT! +75 SKOR", W / 2, 118);
   }
   if (flashTimer > 0) {
     ctx.fillStyle = `rgba(239,68,68,${flashTimer * 0.9})`; ctx.fillRect(0, 0, W, H);
@@ -1925,10 +2268,12 @@ document.querySelectorAll("#sizeGroup .opt-btn").forEach(btn => {
 });
 
 gachaSpinBtn.addEventListener("click", doGachaSpin);
+gachaSpin5Btn.addEventListener("click", doGachaSpin5);
 
 resetProgBtn.addEventListener("click", () => {
   if (!confirm("Yakin ingin mereset semua skor, bank berlian, dan item toko?")) return;
-  bestScore = 0; crystalBank = 0; totalCrystals = 0; maxDistEver = 0;
+  bestScore = 0; crystalBank = 0; totalCrystals = 0; maxDistEver = 0; gachaPity = 0;
+  missionState = { date: todayKey, doneIds: [] };
   ownedBgs = ["nebula"]; ownedSkins = ["cyan"]; ownedShapes = ["arrow"];
   selectedBg = "nebula"; selectedSkin = "cyan"; selectedShape = "arrow";
   historyLog = [];

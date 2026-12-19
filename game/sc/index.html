@@ -2,1186 +2,560 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>STAR CATCHER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090014">
+<title>STAR CATCHER DELUXE</title>
 <style>
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-body {
-  background: #040511;
-  color: #f8fafc;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-}
-#wrap {
-  width: 100%;
-  height: 100dvh;
-  position: relative;
-  overflow: hidden;
-  touch-action: none;
-}
-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  padding: 10px;
-  pointer-events: none;
-}
-.hud-group {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-.pill {
-  background: rgba(8, 12, 28, 0.78);
-  border: 1px solid rgba(125, 211, 252, 0.42);
-  border-radius: 10px;
-  padding: 5px 8px;
-  font-size: 11px;
-  backdrop-filter: blur(4px);
-}
-.pill b { color: #fde047; }
-.hud-actions {
-  display: flex;
-  gap: 5px;
-  pointer-events: auto;
-}
-.icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(8, 12, 28, 0.82);
-  color: #fff;
-  font-size: 14px;
-  cursor: pointer;
-}
-#statusBar {
-  position: absolute;
-  top: 52px;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 0 10px;
-  pointer-events: none;
-}
-.tag {
-  font-size: 10px;
-  font-weight: bold;
-  padding: 3px 8px;
-  border-radius: 99px;
-  border: 1px solid #38bdf888;
-  background: rgba(14, 116, 144, 0.45);
-  color: #bae6fd;
-}
-.tag.rush { border-color: #fb923cbb; background: rgba(154, 52, 18, 0.65); color: #ffedd5; }
-.tag.boss { border-color: #f43f5e99; background: rgba(159, 18, 57, 0.65); color: #fecdd3; }
-.tag.shield { border-color: #4ade8099; background: rgba(21, 128, 61, 0.45); color: #bbf7d0; }
-.tag.magnet { border-color: #f472b699; background: rgba(157, 23, 77, 0.45); color: #fbcfe8; }
-#comboWrap {
-  position: absolute;
-  top: 78px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 140px;
-  height: 6px;
-  border-radius: 99px;
-  background: rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  z-index: 3;
-  display: none;
-}
-#comboFill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, #fde047, #f472b6);
-}
-#touchBar {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.t-btn {
-  pointer-events: auto;
-  padding: 12px 18px;
-  border-radius: 14px;
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  background: rgba(10, 16, 38, 0.8);
-  color: #e0f2fe;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.t-btn:active { transform: scale(0.96); background: rgba(2, 132, 199, 0.55); }
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(4, 6, 18, 0.86);
-  padding: 14px;
-}
-.overlay.hidden { display: none; }
-.card {
-  width: 100%;
-  max-width: 440px;
-  max-height: 92dvh;
-  overflow-y: auto;
-  background: #0d1329;
-  border: 1px solid #38bdf8;
-  border-radius: 20px;
-  padding: 18px 15px;
-  text-align: center;
-  box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
-}
-h1 { font-size: 24px; color: #fef08a; margin-bottom: 6px; }
-p { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-bottom: 12px;
-}
-.tab-btn {
-  padding: 8px 2px;
-  border-radius: 10px;
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  background: #070b1a;
-  color: #bae6fd;
-  font-size: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.tab-btn.active {
-  background: linear-gradient(90deg, #0284c7, #7e22ce);
-  color: #fff;
-  border-color: #fde047;
-}
-.subtabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin: 6px 0 10px;
-}
-.subtab-btn {
-  padding: 7px 6px;
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  background: #070b1a;
-  color: #cbd5e1;
-  font-size: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.subtab-btn.active {
-  background: #172554;
-  border-color: #fde047;
-  color: #fff;
-}
-.tab-sec, .shop-sec { display: none; }
-.tab-sec.active, .shop-sec.active { display: block; }
-.opt-label {
-  display: block;
-  text-align: left;
-  font-size: 10px;
-  color: #7dd3fc;
-  margin: 8px 0 4px;
-  font-weight: bold;
-}
-.opt-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  margin-bottom: 6px;
-}
-.opt-btn {
-  padding: 7px 5px;
-  border-radius: 9px;
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  background: #070b1a;
-  color: #e2e8f0;
-  font-size: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.opt-btn.active {
-  border-color: #fde047;
-  background: #172554;
-  color: #fff;
-}
-.shop-list, .list-box {
-  display: grid;
-  gap: 7px;
-  text-align: left;
-  margin: 6px 0 12px;
-}
-.shop-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: #070b1a;
-  border: 1px solid rgba(125, 211, 252, 0.3);
-}
-.shop-item.active {
-  border-color: #fde047;
-  background: #131d3b;
-}
-.shop-left {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.swatch {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  background: #172554;
-}
-.shop-info strong { display: block; font-size: 12px; color: #fff; }
-.shop-info small { display: block; font-size: 10px; color: #94a3b8; }
-.buy-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(90deg, #0284c7, #7e22ce);
-  color: #fff;
-  flex-shrink: 0;
-}
-.buy-btn.used { background: #1e3a8a; color: #fde047; }
-.buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.gacha-box {
-  background: #070b1a;
-  border: 1px solid rgba(253, 224, 71, 0.55);
-  border-radius: 14px;
-  padding: 12px;
-  margin-bottom: 10px;
-}
-.gacha-result {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: bold;
-  color: #fde047;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 10px;
-  padding: 8px;
-  margin: 8px 0 10px;
-}
-.row-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: #070b1a;
-  border: 1px solid rgba(125, 211, 252, 0.25);
-  font-size: 11px;
-}
-.row-item.done { border-color: #4ade80; background: #0c241b; }
-.help {
-  font-size: 10px;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin: 8px 0 12px;
-  text-align: left;
-  line-height: 1.45;
-}
-.btn-primary {
-  width: 100%;
-  padding: 11px 14px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #0284c7, #7e22ce);
-  color: #fff;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 6px;
-}
-.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-danger {
-  width: 100%;
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1px solid #f43f5e88;
-  background: rgba(159, 18, 57, 0.3);
-  color: #fecdd3;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-.btn-ghost {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(125, 211, 252, 0.45);
-  background: transparent;
-  color: #e0f2fe;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 6px;
-}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--a:#bd65ff;--b:#32105b;--c:#090014}
+body{background:var(--c);color:white;font-family:Arial,sans-serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#game{height:100dvh;width:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--b),var(--c) 75%)}
+#starsbg{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;border-radius:50%;background:white;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+header{display:flex;justify-content:space-around;align-items:center;padding:15px 5px;position:relative;z-index:2;gap:5px}
+.stat{background:#ffffff12;border:1px solid #bd65ff66;border-radius:12px;padding:9px 12px;min-width:65px;text-align:center}
+.stat small{display:block;color:#d4a9ff;font-size:11px;margin-bottom:5px}
+.stat strong{font-size:22px}
+#pauseBtn{display:none;background:#8d35d8;color:white;border:1px solid #d9a4ff;border-radius:10px;padding:10px 12px;font-size:16px}
+#arena{position:absolute;inset:90px 0 0;overflow:hidden}
+.star{position:absolute;border:0;background:none;font-size:38px;filter:drop-shadow(0 0 12px var(--a));animation:pop .2s;touch-action:manipulation}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#hint{position:absolute;bottom:15px;width:100%;text-align:center;color:#c9a5e8;font-size:12px;pointer-events:none}
+#menu{position:absolute;inset:0;z-index:5;background:#080014e8;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.panel{width:100%;max-width:390px;max-height:95%;overflow:auto;background:#1b0930;border:1px solid var(--a);border-radius:22px;padding:24px 18px;text-align:center;box-shadow:0 0 35px #8e29ff55}
+h1{font-size:30px;color:#e0b7ff;text-shadow:0 0 18px var(--a);margin-bottom:10px}
+p{color:#d7c3eb;line-height:1.5;margin:10px 0 18px;font-size:14px}
+.mainbtn{border:0;border-radius:12px;background:linear-gradient(90deg,#8525ee,#d04cff);color:white;font-weight:bold;font-size:15px;padding:13px 22px;box-shadow:0 0 15px #a52cff66}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.smallbtn{background:#ffffff12;border:1px solid #a94cff66;color:white;border-radius:10px;padding:11px 5px;font-size:12px}
+.smallbtn:active,.mainbtn:active{transform:scale(.96)}
+.page{display:none;text-align:left}
+.page h2{text-align:center;color:#dfb5ff;margin-bottom:15px}
+.item{background:#ffffff0c;border:1px solid #ffffff20;border-radius:10px;padding:11px;margin:7px 0;font-size:13px}
+.item button{float:right;background:#8d35d8;color:white;border:0;border-radius:7px;padding:6px 9px}
+.back{margin-top:12px;width:100%}
+select,input{background:#17072c;color:white;border:1px solid var(--a);padding:9px;border-radius:8px;max-width:100%}
+#pause{display:none;position:absolute;inset:0;z-index:4;background:#080014dd;align-items:center;justify-content:center;padding:15px}
+#pause .panel{max-width:300px}
+#toast{position:absolute;top:80px;left:50%;transform:translateX(-50%);background:#57218b;padding:10px 17px;border-radius:20px;z-index:8;opacity:0;pointer-events:none;transition:.3s;font-size:13px;white-space:nowrap}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
-<div id="wrap">
-  <canvas id="c"></canvas>
+<div id="game">
+<div id="starsbg"></div>
 
-  <header>
-    <div class="hud-group">
-      <div class="pill">SKOR <b id="hudScore">0</b></div>
-      <div class="pill">NYAWA <b id="hudLives">3</b></div>
-      <div class="pill">💎 <b id="hudCrystal">0</b></div>
-      <div class="pill">BEST <b id="hudBest">0</b></div>
-    </div>
-    <div class="hud-actions">
-      <button class="icon-btn" id="bgmBtn" type="button" title="Musik">🎵</button>
-      <button class="icon-btn" id="sfxBtn" type="button" title="SFX">🔊</button>
-      <button class="icon-btn" id="pauseBtn" type="button" title="Jeda (P)">⏸</button>
-    </div>
-  </header>
+<header>
+  <div class="stat"><small>SKOR</small><strong id="score">0</strong></div>
+  <div class="stat"><small>WAKTU</small><strong id="time">30</strong></div>
+  <div class="stat"><small>BEST</small><strong id="best">0</strong></div>
+  <div class="stat"><small>KOIN</small><strong id="coins">0</strong></div>
+  <button id="pauseBtn" onclick="pauseGame()">Ⅱ</button>
+</header>
 
-  <div id="statusBar"></div>
-  <div id="comboWrap"><div id="comboFill"></div></div>
+<div id="arena"></div>
+<div id="hint">TAP BINTANG UNTUK MENDAPATKAN SKOR ⭐</div>
+<div id="toast"></div>
 
-  <div id="touchBar">
-    <button class="t-btn" id="btnLeft" type="button">⬅ KIRI</button>
-    <button class="t-btn" id="btnRight" type="button">KANAN ➡</button>
-  </div>
-
-  <div class="overlay" id="menuOverlay">
-    <div class="card">
-      <h1 id="menuTitle">STAR CATCHER</h1>
-      <p id="menuDesc">Tangkap bintang jatuh dan hindari meteor sebelum nyawa habis!</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="play" type="button">MAIN</button>
-        <button class="tab-btn" data-tab="shop" type="button">🛍️ TOKO</button>
-        <button class="tab-btn" data-tab="gacha" type="button">🎰 GACHA</button>
-        <button class="tab-btn" data-tab="prog" type="button">🏅 PROGRES</button>
-      </div>
-
-      <div class="tab-sec active" id="tabPlay">
-        <span class="opt-label">MODE</span>
-        <div class="opt-row" id="modeGroup">
-          <button class="opt-btn active" data-mode="normal" type="button">NORMAL</button>
-          <button class="opt-btn" data-mode="eclipse" type="button">ECLIPSE</button>
-          <button class="opt-btn" data-mode="storm" type="button">METEOR</button>
-        </div>
-
-        <span class="opt-label">KECEPATAN JATUH</span>
-        <div class="opt-row" id="speedGroup">
-          <button class="opt-btn" data-speed="0.85" type="button">0.85x</button>
-          <button class="opt-btn active" data-speed="1" type="button">1.0x</button>
-          <button class="opt-btn" data-speed="1.2" type="button">1.2x</button>
-        </div>
-
-        <div class="help">
-          <b>Kontrol:</b> Geser layar / sentuh / <b>A-D</b> atau <b>←-→</b> untuk menggerakkan penangkap • <b>P/Esc</b> Jeda.
-        </div>
-        <button class="btn-primary" id="startBtn" type="button">MULAI TANGKAP</button>
-      </div>
-
-      <div class="tab-sec" id="tabShop">
-        <p>Bank Berlian kamu: <b id="shopBank">0</b> 💎</p>
-        <div class="subtabs">
-          <button class="subtab-btn active" data-shop="sky" type="button">🌌 Tema Langit</button>
-          <button class="subtab-btn" data-shop="catcher" type="button">🛸 Skin Penangkap</button>
-        </div>
-        <div class="shop-sec active" id="shopSkySec"><div class="shop-list" id="skyShopList"></div></div>
-        <div class="shop-sec" id="shopCatcherSec"><div class="shop-list" id="catcherShopList"></div></div>
-        <button class="btn-primary" id="shopStartBtn" type="button">MULAI TANGKAP</button>
-      </div>
-
-      <div class="tab-sec" id="tabGacha">
-        <div class="gacha-box">
-          <p>Bank Berlian kamu: <b id="gachaBank">0</b> 💎</p>
-          <p>Hadiah: <b>1.500 💎</b>, <b>3.000 💎</b>, atau <b>Item Toko acak</b>.</p>
-          <div class="gacha-result" id="gachaResult">Tekan tombol di bawah untuk spin!</div>
-          <button class="btn-primary" id="gachaSpinBtn" type="button">🎰 SPIN GACHA (1000 💎)</button>
-        </div>
-        <button class="btn-ghost" id="gachaStartBtn" type="button">MULAI TANGKAP</button>
-      </div>
-
-      <div class="tab-sec" id="tabProg">
-        <span class="opt-label">MISI HARIAN</span>
-        <div class="list-box" id="missionList"></div>
-        <span class="opt-label">PENCAPAIAN</span>
-        <div class="list-box" id="achList"></div>
-        <span class="opt-label">RIWAYAT 5 RONDE TERAKHIR</span>
-        <div class="list-box" id="histList"></div>
-        <button class="btn-danger" id="resetProgBtn" type="button">🗑️ RESET DATA PROGRES</button>
-        <button class="btn-primary" id="progStartBtn" type="button">MULAI TANGKAP</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay hidden" id="pauseOverlay">
-    <div class="card">
-      <h1>⏸ DIJEDA</h1>
-      <p>Permainan dihentikan sementara.</p>
-      <button class="btn-primary" id="resumeBtn" type="button">LANJUTKAN</button>
-      <button class="btn-ghost" id="restartBtn" type="button">ULANG DARI AWAL</button>
-      <button class="btn-ghost" id="toMenuBtn" type="button">KEMBALI KE MENU</button>
-    </div>
+<div id="pause">
+  <div class="panel">
+    <h1>⏸ PAUSED</h1>
+    <p>Permainan sedang dijeda.</p>
+    <button class="mainbtn" onclick="resumeGame()">▶ LANJUTKAN</button>
+    <button class="smallbtn back" onclick="returnToMenu()">🏠 KEMBALI KE MENU</button>
   </div>
 </div>
 
+<div id="menu">
+<div class="panel">
+
+<div id="home">
+<h1 id="gameTitle">⭐ STAR CATCHER</h1>
+<p id="welcome">Tangkap bintang sebanyak mungkin dalam 30 detik!</p>
+<button class="mainbtn" onclick="startGame()">MULAI MAIN</button>
+
+<div class="grid">
+<button class="smallbtn" onclick="showPage('profile')">👤 PROFIL</button>
+<button class="smallbtn" onclick="showPage('stats')">📊 STATISTIK</button>
+<button class="smallbtn" onclick="showPage('themes')">🎨 TEMA</button>
+<button class="smallbtn" onclick="showPage('collection')">🌟 KOLEKSI</button>
+<button class="smallbtn" onclick="showPage('achievements')">🏆 PENCAPAIAN</button>
+<button class="smallbtn" onclick="showPage('history')">📜 RIWAYAT</button>
+<button class="smallbtn" onclick="showPage('settings')">⚙️ PENGATURAN</button>
+<button class="smallbtn" onclick="showPage('help')">❔ BANTUAN</button>
+</div>
+<p style="font-size:11px;margin-bottom:0">STAR CATCHER DELUXE • v2.1</p>
+</div>
+
+<div class="page" id="profile">
+<h2>👤 PROFIL PEMAIN</h2>
+<div class="item">Nama: <input id="playerName" maxlength="18" placeholder="Nama kamu"></div>
+<div class="item">Level: <b id="level">1</b></div>
+<div class="item">Total XP: <b id="xp">0</b></div>
+<div class="item">Total permainan: <b id="games">0</b></div>
+<div class="item">Total bintang: <b id="totalStars">0</b></div>
+<button class="mainbtn" onclick="saveName()">SIMPAN NAMA</button>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="stats">
+<h2>📊 STATISTIK</h2>
+<div class="item">Skor tertinggi: <b id="sBest">0</b></div>
+<div class="item">Total permainan: <b id="sGames">0</b></div>
+<div class="item">Total bintang: <b id="sStars">0</b></div>
+<div class="item">Rata-rata skor: <b id="average">0</b></div>
+<div class="item">Waktu bermain: <b id="totalTime">0</b> detik</div>
+<div class="item">Rekor baru: <b id="records">0</b></div>
+<button class="smallbtn back" onclick="resetStats()">RESET STATISTIK</button>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="themes">
+<h2>🛍️ TOKO BINTANG</h2>
+<p style="text-align:center">Koin: <b id="shopCoins">0</b> 🪙</p>
+<h3 style="color:#dfb5ff;margin:14px 0 8px">🌌 BACKGROUND</h3>
+<div id="backgroundList"></div>
+<h3 style="color:#dfb5ff;margin:18px 0 8px">⭐ TEMA IKON BINTANG</h3>
+<div id="themeList"></div>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="collection">
+<h2>🌟 KOLEKSI BINTANG</h2>
+<div id="collectionList"></div>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="achievements">
+<h2>🏆 PENCAPAIAN</h2>
+<div id="achievementList"></div>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="history">
+<h2>📜 RIWAYAT PERMAINAN</h2>
+<div id="historyList"></div>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="settings">
+<h2>⚙️ PENGATURAN</h2>
+<div class="item">Musik <button id="musicToggle" onclick="toggleMusic()">ON</button></div>
+<div class="item">Efek suara <button id="soundToggle" onclick="toggleSound()">ON</button></div>
+<div class="item">Volume <input id="volume" type="range" min="0" max="100" value="35" onchange="saveSettings()"></div>
+<div class="item">Animasi <button onclick="toggleAnimation()">GANTI</button></div>
+<button class="smallbtn back" onclick="exportData()">EKSPOR DATA</button>
+<button class="smallbtn back" onclick="resetAll()">HAPUS SEMUA DATA</button>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="help">
+<h2>❔ CARA BERMAIN</h2>
+<div class="item">1. Tekan Mulai Main.</div>
+<div class="item">2. Tap bintang yang muncul.</div>
+<div class="item">3. Setiap bintang bernilai 1 poin.</div>
+<div class="item">4. Kumpulkan skor dalam 30 detik.</div>
+<div class="item">5. Tekan tombol Ⅱ untuk pause.</div>
+<button class="smallbtn back" onclick="showPage('home')">KEMBALI</button>
+</div>
+
+<div class="page" id="result">
+<h2>🎉 GAME OVER!</h2>
+<p id="resultText"></p>
+<button class="mainbtn" onclick="startGame()">MAIN LAGI</button>
+<button class="smallbtn back" onclick="showPage('home')">MENU UTAMA</button>
+<button class="smallbtn back" onclick="shareScore()">BAGIKAN SKOR</button>
+</div>
+
+</div>
+</div>
+</div>
+
 <script>
-const canvas = document.getElementById("c");
-const ctx = canvas.getContext("2d");
+"use strict";
 
-const hudScore = document.getElementById("hudScore");
-const hudLives = document.getElementById("hudLives");
-const hudCrystal = document.getElementById("hudCrystal");
-const hudBest = document.getElementById("hudBest");
-const statusBar = document.getElementById("statusBar");
-const comboWrap = document.getElementById("comboWrap");
-const comboFill = document.getElementById("comboFill");
-const menuOverlay = document.getElementById("menuOverlay");
-const pauseOverlay = document.getElementById("pauseOverlay");
-const menuTitle = document.getElementById("menuTitle");
-const menuDesc = document.getElementById("menuDesc");
-const shopBank = document.getElementById("shopBank");
-const gachaBank = document.getElementById("gachaBank");
-const gachaResult = document.getElementById("gachaResult");
-const gachaSpinBtn = document.getElementById("gachaSpinBtn");
-const skyShopList = document.getElementById("skyShopList");
-const catcherShopList = document.getElementById("catcherShopList");
-const missionList = document.getElementById("missionList");
-const achList = document.getElementById("achList");
-const histList = document.getElementById("histList");
-const startBtn = document.getElementById("startBtn");
-const bgmBtn = document.getElementById("bgmBtn");
-const sfxBtn = document.getElementById("sfxBtn");
-const pauseBtn = document.getElementById("pauseBtn");
-const resumeBtn = document.getElementById("resumeBtn");
-const restartBtn = document.getElementById("restartBtn");
-const toMenuBtn = document.getElementById("toMenuBtn");
-const resetProgBtn = document.getElementById("resetProgBtn");
-
-const GACHA_COST = 1000;
-
-const SKY_SHOP = [
-  { id: "deepspace", name: "Deep Space",    desc: "Langit malam biru tua berbintang",   price: 0,     top: "#040614", mid: "#0c1736", bot: "#060918", accent: "#38bdf8" },
-  { id: "aurora",    name: "Aurora Sky",    desc: "Cahaya kutub hijau & sian lembut",   price: 8000,  top: "#031d24", mid: "#0b3b3c", bot: "#061224", accent: "#4ade80" },
-  { id: "sunsetneb", name: "Sunset Nebula", desc: "Awan nebula ungu & jingga hangat",   price: 13500, top: "#1e0936", mid: "#6b175e", bot: "#c2410c", accent: "#f472b6" },
-  { id: "retrogrid", name: "Retro Grid",    desc: "Grid neon ungu-pink klasik",        price: 20000, top: "#130524", mid: "#3b0764", bot: "#831843", accent: "#facc15" }
-];
-
-const CATCHER_SHOP = [
-  { id: "net",     name: "Jaring Cahaya",     desc: "Busur energi sian standar",       price: 0,     color: "#38bdf8", glow: "rgba(56,189,248,0.55)" },
-  { id: "dome",    name: "Kubah Energi",      desc: "Kubah pelindung bercahaya hijau",  price: 8500,  color: "#4ade80", glow: "rgba(74,222,128,0.55)" },
-  { id: "crystal", name: "Keranjang Kristal", desc: "Wadah kristal pink berkilau",     price: 14000, color: "#f472b6", glow: "rgba(244,114,182,0.55)" },
-  { id: "plasma",  name: "Cincin Plasma",     desc: "Cincin emas energi tinggi",       price: 20000, color: "#facc15", glow: "rgba(250,204,21,0.6)" }
-];
-
-let bestScore = Number(localStorage.getItem("scBest") || 0);
-let crystalBank = Number(localStorage.getItem("scBank") || 0);
-let totalStarsCaught = Number(localStorage.getItem("scTotalStars") || 0);
-let maxComboEver = Number(localStorage.getItem("scMaxCombo") || 0);
-
-let ownedSkies = ["deepspace"];
-let ownedCatchers = ["net"];
-try { ownedSkies = JSON.parse(localStorage.getItem("scOwnedSkies") || '["deepspace"]'); } catch (_) {}
-try { ownedCatchers = JSON.parse(localStorage.getItem("scOwnedCatchers") || '["net"]'); } catch (_) {}
-if (!ownedSkies.includes("deepspace")) ownedSkies.push("deepspace");
-if (!ownedCatchers.includes("net")) ownedCatchers.push("net");
-
-let selectedSky = localStorage.getItem("scSelectedSky") || "deepspace";
-let selectedCatcher = localStorage.getItem("scSelectedCatcher") || "net";
-if (!ownedSkies.includes(selectedSky)) selectedSky = "deepspace";
-if (!ownedCatchers.includes(selectedCatcher)) selectedCatcher = "net";
-
-let historyLog = [];
-try { historyLog = JSON.parse(localStorage.getItem("scHistory") || "[]"); } catch (_) {}
-
-const todayKey = new Date().toISOString().slice(0, 10);
-let missionState = { date: todayKey, doneIds: [] };
-try {
-  const m = JSON.parse(localStorage.getItem("scMissions") || "null");
-  if (m && m.date === todayKey && Array.isArray(m.doneIds)) missionState = m;
-} catch (_) {}
-
-let selectedMode = "normal";
-let speedMult = Number(localStorage.getItem("scSpeedMult") || 1);
-document.querySelectorAll("#speedGroup .opt-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.speed) === speedMult));
-
-function saveMeta() {
-  localStorage.setItem("scBest", String(bestScore));
-  localStorage.setItem("scBank", String(crystalBank));
-  localStorage.setItem("scTotalStars", String(totalStarsCaught));
-  localStorage.setItem("scMaxCombo", String(maxComboEver));
-  localStorage.setItem("scOwnedSkies", JSON.stringify(ownedSkies));
-  localStorage.setItem("scOwnedCatchers", JSON.stringify(ownedCatchers));
-  localStorage.setItem("scSelectedSky", selectedSky);
-  localStorage.setItem("scSelectedCatcher", selectedCatcher);
-  localStorage.setItem("scHistory", JSON.stringify(historyLog.slice(0, 5)));
-  localStorage.setItem("scMissions", JSON.stringify(missionState));
+const $=id=>document.getElementById(id);
+function get(k,d){
+ try{
+  const v=localStorage.getItem("sc_"+k);
+  return v===null?d:JSON.parse(v);
+ }catch(e){return d}
+}
+function put(k,v){
+ try{localStorage.setItem("sc_"+k,JSON.stringify(v))}catch(e){}
 }
 
-let actx = null, bgmTimer = null, bgmStep = 0;
-let bgmOn = localStorage.getItem("scBgm") !== "0";
-let sfxOn = localStorage.getItem("scSfx") !== "0";
-function syncAudioBtns() {
-  bgmBtn.textContent = bgmOn ? "🎵" : "🔕";
-  sfxBtn.textContent = sfxOn ? "🔊" : "🔇";
-}
-syncAudioBtns();
-
-function beep(freq, dur, type = "sine", vol = 0.14, slide = 0, isBgm = false) {
-  if (isBgm ? !bgmOn : !sfxOn) return;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  if (!actx) actx = new AC();
-  if (actx.state === "suspended") actx.resume().catch(() => {});
-  if (actx.state !== "running") return;
-  const now = actx.currentTime;
-  const osc = actx.createOscillator(), g = actx.createGain();
-  osc.type = type; osc.frequency.setValueAtTime(freq, now);
-  if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(60, freq + slide), now + dur);
-  g.gain.setValueAtTime(0.001, now);
-  g.gain.exponentialRampToValueAtTime(vol, now + 0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-  osc.connect(g); g.connect(actx.destination);
-  osc.start(now); osc.stop(now + dur + 0.02);
-}
-
-const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
-function startBgm() {
-  stopBgm();
-  if (!bgmOn || state !== "playing") return;
-  bgmTimer = setInterval(() => {
-    if (state !== "playing" || !bgmOn) return;
-    beep(notes[bgmStep % notes.length], 0.2, "triangle", 0.045, 0, true);
-    bgmStep++;
-  }, 270);
-}
-function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
-
-bgmBtn.addEventListener("click", () => {
-  bgmOn = !bgmOn; localStorage.setItem("scBgm", bgmOn ? "1" : "0");
-  syncAudioBtns(); if (bgmOn && state === "playing") startBgm(); else stopBgm();
-});
-sfxBtn.addEventListener("click", () => {
-  sfxOn = !sfxOn; localStorage.setItem("scSfx", sfxOn ? "1" : "0");
-  syncAudioBtns(); if (sfxOn) beep(640, 0.07, "triangle", 0.14, 120);
-});
-
-function renderShop() {
-  shopBank.textContent = crystalBank;
-  gachaBank.textContent = crystalBank;
-  gachaSpinBtn.disabled = crystalBank < GACHA_COST;
-
-  skyShopList.innerHTML = "";
-  SKY_SHOP.forEach(item => {
-    const owned = ownedSkies.includes(item.id), active = selectedSky === item.id;
-    const row = document.createElement("div");
-    row.className = "shop-item" + (active ? " active" : "");
-    row.innerHTML = `
-      <div class="shop-left">
-        <div class="swatch" style="background:linear-gradient(180deg,${item.top},${item.mid},${item.bot})"></div>
-        <div class="shop-info"><strong>${item.name}</strong><small>${item.desc}</small></div>
-      </div>`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "buy-btn" + (active ? " used" : "");
-    if (active) { btn.textContent = "DIPAKAI"; btn.disabled = true; }
-    else if (owned) {
-      btn.textContent = "PAKAI";
-      btn.onclick = () => { selectedSky = item.id; saveMeta(); renderShop(); beep(560, 0.07, "triangle", 0.14, 90); };
-    } else {
-      btn.textContent = `BELI ${item.price} 💎`;
-      btn.disabled = crystalBank < item.price;
-      btn.onclick = () => {
-        if (crystalBank < item.price) return;
-        crystalBank -= item.price; ownedSkies.push(item.id); selectedSky = item.id;
-        saveMeta(); renderShop(); beep(780, 0.12, "sine", 0.18, 220);
-      };
-    }
-    row.appendChild(btn); skyShopList.appendChild(row);
-  });
-
-  catcherShopList.innerHTML = "";
-  CATCHER_SHOP.forEach(item => {
-    const owned = ownedCatchers.includes(item.id), active = selectedCatcher === item.id;
-    const row = document.createElement("div");
-    row.className = "shop-item" + (active ? " active" : "");
-    row.innerHTML = `
-      <div class="shop-left">
-        <div class="swatch" style="color:${item.color};box-shadow:0 0 12px ${item.glow}">✦</div>
-        <div class="shop-info"><strong>${item.name}</strong><small>${item.desc}</small></div>
-      </div>`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "buy-btn" + (active ? " used" : "");
-    if (active) { btn.textContent = "DIPAKAI"; btn.disabled = true; }
-    else if (owned) {
-      btn.textContent = "PAKAI";
-      btn.onclick = () => { selectedCatcher = item.id; saveMeta(); renderShop(); beep(560, 0.07, "triangle", 0.14, 90); };
-    } else {
-      btn.textContent = `BELI ${item.price} 💎`;
-      btn.disabled = crystalBank < item.price;
-      btn.onclick = () => {
-        if (crystalBank < item.price) return;
-        crystalBank -= item.price; ownedCatchers.push(item.id); selectedCatcher = item.id;
-        saveMeta(); renderShop(); beep(780, 0.12, "sine", 0.18, 220);
-      };
-    }
-    row.appendChild(btn); catcherShopList.appendChild(row);
-  });
-}
-
-function doGachaSpin() {
-  if (crystalBank < GACHA_COST) return;
-  crystalBank -= GACHA_COST;
-  const r = Math.random() * 100;
-  if (r < 42) {
-    crystalBank += 1500;
-    gachaResult.textContent = "💎 Dapat 1500 Berlian!";
-    beep(760, 0.14, "sine", 0.18, 200);
-  } else if (r < 68) {
-    crystalBank += 3000;
-    gachaResult.textContent = "👑 JACKPOT! Dapat 3000 Berlian!";
-    beep(920, 0.18, "triangle", 0.2, 300);
-  } else {
-    const pool = [];
-    SKY_SHOP.filter(s => s.price > 0 && !ownedSkies.includes(s.id)).forEach(s => pool.push({ kind: "sky", item: s }));
-    CATCHER_SHOP.filter(c => c.price > 0 && !ownedCatchers.includes(c.id)).forEach(c => pool.push({ kind: "catcher", item: c }));
-    if (!pool.length) {
-      crystalBank += 2500;
-      gachaResult.textContent = "💎 Semua item toko sudah dimiliki! Bonus +2500 💎";
-    } else {
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      if (picked.kind === "sky") { ownedSkies.push(picked.item.id); selectedSky = picked.item.id; }
-      else { ownedCatchers.push(picked.item.id); selectedCatcher = picked.item.id; }
-      gachaResult.textContent = `🎁 Dapat ${picked.item.name}! (Otomatis dipakai)`;
-    }
-    beep(880, 0.16, "triangle", 0.18, 250);
-  }
-  saveMeta(); renderShop(); renderProgress(); syncHud();
-}
-
-const MISSIONS = [
-  { id: "m_stars25", label: "Tangkap 25 bintang dalam 1 ronde", reward: 600, check: s => s.starsCaught >= 25 },
-  { id: "m_combo8",  label: "Capai combo x8 dalam 1 ronde",     reward: 700, check: s => s.maxCombo >= 8 },
-  { id: "m_score500",label: "Capai skor 500 dalam 1 ronde",     reward: 800, check: s => s.score >= 500 }
-];
-
-function evaluateMissions(stats) {
-  let bonus = 0;
-  for (const m of MISSIONS) {
-    if (!missionState.doneIds.includes(m.id) && m.check(stats)) {
-      missionState.doneIds.push(m.id);
-      crystalBank += m.reward;
-      bonus += m.reward;
-    }
-  }
-  return bonus;
-}
-
-function renderProgress() {
-  missionList.innerHTML = MISSIONS.map(m => {
-    const done = missionState.doneIds.includes(m.id);
-    return `<div class="row-item ${done ? "done" : ""}"><span>${done ? "✅" : "🎯"} ${m.label}</span><b>+${m.reward} 💎</b></div>`;
-  }).join("");
-
-  const achs = [
-    { name: "Penangkap 100 Bintang", ok: totalStarsCaught >= 100 },
-    { name: "Raja Combo x12",        ok: maxComboEver >= 12 },
-    { name: "Skor 1500+",          ok: bestScore >= 1500 },
-    { name: "Kolektor Toko (3+)",  ok: (ownedSkies.length + ownedCatchers.length) >= 4 }
-  ];
-  achList.innerHTML = achs.map(a => `
-    <div class="row-item ${a.ok ? "done" : ""}"><span>${a.ok ? "✅" : "🔒"} ${a.name}</span><b>${a.ok ? "SELESAI" : "BELUM"}</b></div>
-  `).join("");
-
-  if (!historyLog.length) {
-    histList.innerHTML = `<div class="row-item"><span>Belum ada riwayat ronde</span><b>-</b></div>`;
-  } else {
-    histList.innerHTML = historyLog.slice(0, 5).map((h, i) => `
-      <div class="row-item"><span>#${i + 1} (${h.mode}) • ⭐${h.stars} • Max x${h.maxCombo}</span><b>${h.score} pts</b></div>
-    `).join("");
-  }
-}
-
-let W = 0, H = 0, floorY = 0;
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = canvas.clientWidth; H = canvas.clientHeight;
-  canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  floorY = Math.round(H * 0.86);
-}
-window.addEventListener("resize", resize);
-resize();
-
-let state = "menu";
-let score = 0, crystals = 0, starsCaught = 0;
-let combo = 0, maxRunCombo = 0, comboTimer = 0;
-let spawnTimer = 0, shakeTimer = 0, flashTimer = 0;
-
-const player = {
-  x: 0, y: 0, w: 86, h: 24, vx: 0,
-  lives: 3, shield: 0, magnetTimer: 0, invulnTimer: 0
+let data={
+ best:get("best",0),games:get("games",0),total:get("total",0),
+ xp:get("xp",0),records:get("records",0),history:get("history",[]),
+ name:get("name","Star Player"),theme:get("theme",0),
+ coins:get("coins",0),ownedThemes:get("ownedThemes",[0]),
+ ownedBackgrounds:get("ownedBackgrounds",[0]),
+ activeIcon:get("activeIcon",0),activeBackground:get("activeBackground",0),
+ easterEgg:get("easterEgg",false),
+ music:get("music",true),sound:get("sound",true),
+ volume:get("volume",35),animation:get("animation",true),
+ totalTime:get("totalTime",0)
 };
 
-let falling = [], particles = [];
-let bgStars = Array.from({ length: 48 }, () => ({ x: Math.random(), y: Math.random() * 0.85, r: 0.9 + Math.random() * 1.8, tw: Math.random() * 6 }));
-let keys = { left: false, right: false };
-let touchMove = 0, pointerTargetX = null;
+const backgrounds=[
+ ["Original Galaxy","#32105b","#090014","#bd65ff",0],
+ ["Ocean Blue","#103b70","#041225","#53bfff",40],
+ ["Rose Nebula","#642044","#20091d","#ff75d1",55],
+ ["Emerald Space","#07513f","#031b18","#53ffd0",65],
+ ["Golden Orbit","#644716","#211400","#ffdc6e",75],
+ ["Crimson Void","#651b32","#210710","#ff658b",85],
+ ["Dreamcore","#4a3975","#17112d","#d7b6ff",95],
+ ["Cyberpunk","#153e55","#070d22","#55fff5",110],
+ ["Sunset Galaxy","#773d22","#210b19","#ffae72",125],
+ ["Pure Dark","#252525","#050505","#ffffff",140],
+ ["Secret Nebula","#173c66","#030816","#7df9ff",0,"egg"]
+];
+const iconThemes=[
+ ["Original ⭐","⭐",0],
+ ["Shiny 🌟","🌟",35],["Sparkle ✨","✨",45],["Purple 💜","💜",55],
+ ["Diamond 💎","💎",65],["Moon 🌙","🌙",75],["Comet ☄️","☄️",85],
+ ["Rainbow 🌈","🌈",95],["Crystal 🔮","🔮",110],["Galaxy 🌌","🌌",125],
+ ["Secret Planet 🪐","🪐",0,"egg"]
+];
 
-function resetRun() {
-  score = 0; crystals = 0; starsCaught = 0;
-  combo = 0; maxRunCombo = 0; comboTimer = 0;
-  spawnTimer = 0; shakeTimer = 0; flashTimer = 0;
+const achievements=[
+ ["First Star","Tangkap 1 bintang",()=>data.total>=1],
+ ["Beginner","Raih 10 skor",()=>data.best>=10],
+ ["Star Master","Raih 30 skor",()=>data.best>=30],
+ ["Star Legend","Raih 50 skor",()=>data.best>=50],
+ ["Collector","Tangkap 100 bintang",()=>data.total>=100],
+ ["Dedicated","Main 10 kali",()=>data.games>=10],
+ ["Veteran","Main 50 kali",()=>data.games>=50],
+ ["Champion","Buat rekor baru",()=>data.records>=1],
+ ["High Scorer","Raih skor 40",()=>data.best>=40],
+ ["Superstar","Raih skor 60",()=>data.best>=60],
+ ["Legend Forever","Raih skor 100",()=>data.best>=100],
+ ["Persistent","Main 100 kali",()=>data.games>=100],
+ ["Theme Hunter","Gunakan tema lain",()=>data.theme!==0]
+];
 
-  player.w = Math.min(98, Math.max(74, Math.round(W * 0.16)));
-  player.h = 24;
-  player.x = Math.round((W - player.w) / 2);
-  player.y = floorY - player.h - 10;
-  player.vx = 0;
-  player.lives = selectedMode === "eclipse" ? 2 : 3;
-  player.shield = 0; player.magnetTimer = 0; player.invulnTimer = 0;
+if(!Array.isArray(data.ownedThemes))data.ownedThemes=[0];
+if(!Array.isArray(data.ownedBackgrounds))data.ownedBackgrounds=[0];
+if(!Number.isFinite(data.coins))data.coins=0;
+let score=0,time=30,playing=false,paused=false;
+let timer=null,spawnTimer=null,audio=null,musicTimer=null;
+let toastTimer=null;
 
-  falling = []; particles = [];
-  syncHud();
+function save(){
+ Object.keys(data).forEach(k=>put(k,data[k]));
 }
-
-function syncHud() {
-  hudScore.textContent = Math.floor(score);
-  hudLives.textContent = player.lives;
-  hudCrystal.textContent = crystals;
-  hudBest.textContent = bestScore;
-
-  const tags = [];
-  if (selectedMode === "eclipse") tags.push(`<span class="tag boss">🌑 ECLIPSE</span>`);
-  else if (selectedMode === "storm") tags.push(`<span class="tag boss">☄ METEOR</span>`);
-  if (player.shield > 0) tags.push(`<span class="tag shield">🛡 SHIELD</span>`);
-  if (player.magnetTimer > 0) tags.push(`<span class="tag magnet">🧲 MAGNET ${player.magnetTimer.toFixed(1)}s</span>`);
-  if (combo >= 2) tags.push(`<span class="tag">🔥 x${combo}</span>`);
-  statusBar.innerHTML = tags.join("");
-
-  if (combo > 0 && comboTimer > 0) {
-    comboWrap.style.display = "block";
-    comboFill.style.width = Math.min(100, (comboTimer / 3.0) * 100) + "%";
-  } else {
-    comboWrap.style.display = "none";
-  }
+function toast(msg){
+ $("toast").textContent=msg;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800);
 }
-
-function spawnBurst(x, y, color, count = 12) {
-  for (let i = 0; i < count; i++) {
-    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const sp = 55 + Math.random() * 170;
-    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, maxLife: 0.45, color, size: 3 });
-  }
+function makeBg(){
+ for(let i=0;i<65;i++){
+  let d=document.createElement("i");
+  d.className="dot";
+  d.style.left=Math.random()*100+"%";
+  d.style.top=Math.random()*100+"%";
+  d.style.width=d.style.height=(Math.random()*3+1)+"px";
+  d.style.animationDelay=Math.random()*3+"s";
+  $("starsbg").appendChild(d);
+ }
 }
-
-function spawnEntity() {
-  const baseVy = (200 + Math.min(220, score * 0.14)) * speedMult;
-  const x = 32 + Math.random() * Math.max(40, W - 64);
-  const r = Math.random();
-  const meteorProb = selectedMode === "storm" ? 0.34 : 0.2;
-
-  if (r < meteorProb) {
-    falling.push({ kind: "meteor", x, y: 54, vy: baseVy * 1.15, rad: 14, color: "#f97316" });
-  } else if (r < meteorProb + 0.12) {
-    falling.push({ kind: Math.random() < 0.5 ? "magnet" : "shield", x, y: 54, vy: baseVy * 0.95, rad: 13, color: "#fff" });
-  } else {
-    const isGold = Math.random() < 0.25;
-    falling.push({ kind: "star", x, y: 54, vy: baseVy, rad: isGold ? 14 : 11, color: isGold ? "#fde047" : "#7dd3fc", gold: isGold });
-  }
+function applyTheme(){
+ let t=backgrounds[data.activeBackground]||backgrounds[0];
+ document.documentElement.style.setProperty("--b",t[1]);
+ document.documentElement.style.setProperty("--c",t[2]);
+ document.documentElement.style.setProperty("--a",t[3]);
 }
-
-function startGame() {
-  resetRun();
-  state = "playing";
-  menuOverlay.classList.add("hidden");
-  pauseOverlay.classList.add("hidden");
-  beep(587.33, 0.11, "triangle", 0.16, 180);
-  startBgm();
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+ $("home").style.display=id==="home"?"block":"none";
+ if(id!=="home")$(id).style.display="block";
+ if(id==="profile")renderProfile();
+ if(id==="stats")renderStats();
+ if(id==="themes")renderThemes();
+ if(id==="collection")renderCollection();
+ if(id==="achievements")renderAchievements();
+ if(id==="history")renderHistory();
+ if(id==="settings")renderSettings();
 }
-
-function togglePause() {
-  if (state === "playing") { state = "paused"; stopBgm(); pauseOverlay.classList.remove("hidden"); }
-  else if (state === "paused") { state = "playing"; startBgm(); pauseOverlay.classList.add("hidden"); }
+function renderProfile(){
+ $("playerName").value=data.name;
+ $("level").textContent=Math.floor(data.xp/100)+1;
+ $("xp").textContent=data.xp;
+ $("games").textContent=data.games;
+ $("totalStars").textContent=data.total;
 }
-
-function returnToMenu() {
-  stopBgm();
-  pauseOverlay.classList.add("hidden");
-  state = "menu";
-  menuTitle.textContent = "STAR CATCHER";
-  menuDesc.textContent = "Tangkap bintang jatuh dan hindari meteor sebelum nyawa habis!";
-  startBtn.textContent = "MULAI TANGKAP";
-  renderShop(); renderProgress(); syncHud();
-  menuOverlay.classList.remove("hidden");
+function renderStats(){
+ $("sBest").textContent=data.best;
+ $("sGames").textContent=data.games;
+ $("sStars").textContent=data.total;
+ $("average").textContent=data.games?(data.total/data.games).toFixed(1):0;
+ $("totalTime").textContent=data.totalTime;
+ $("records").textContent=data.records;
 }
-
-function gameOver(reason) {
-  if (state === "gameover") return;
-  state = "gameover"; stopBgm();
-  shakeTimer = 0.3; flashTimer = 0.25;
-  beep(190, 0.26, "sawtooth", 0.18, -110);
-
-  const finalScore = Math.floor(score);
-  const missionBonus = evaluateMissions({ starsCaught, maxCombo: maxRunCombo, score: finalScore });
-  crystalBank += crystals;
-  totalStarsCaught += starsCaught;
-  if (maxRunCombo > maxComboEver) maxComboEver = maxRunCombo;
-  if (finalScore > bestScore) bestScore = finalScore;
-
-  historyLog.unshift({ mode: selectedMode, score: finalScore, stars: starsCaught, maxCombo: maxRunCombo });
-  historyLog = historyLog.slice(0, 5);
-  saveMeta(); renderShop(); renderProgress();
-
-  hudBest.textContent = bestScore;
-  menuTitle.textContent = "GAME OVER";
-  const mTxt = missionBonus > 0 ? ` • Misi +<b>${missionBonus}</b> 💎` : "";
-  menuDesc.innerHTML = `${reason}<br>Skor: <b>${finalScore}</b> • Bintang: <b>${starsCaught}</b> • Max Combo: <b>x${maxRunCombo}</b><br>+<b>${crystals}</b> 💎${mTxt} (Bank: <b>${crystalBank}</b> 💎)`;
-  startBtn.textContent = "MAIN LAGI";
-  menuOverlay.classList.remove("hidden");
+function renderThemes(){
+ $("shopCoins").textContent=data.coins;
+ $("coins").textContent=data.coins;
+ $("backgroundList").innerHTML=backgrounds.map((b,i)=>{
+  const owned=data.ownedBackgrounds.includes(i),secret=b[5]==="egg";
+  const active=data.activeBackground===i;
+  const label=active?"DIPAKAI":owned?"PAKAI":secret?"🔒 EASTER EGG":`BELI ${b[4]} 🪙`;
+  return `<div class="item" style="border-color:${b[3]}"><span style="color:${b[3]}">● ${b[0]} ${secret?"🥚":""}</span><button onclick="chooseBackground(${i})" ${secret&&!owned?"disabled":""}>${label}</button></div>`;
+ }).join("");
+ $("themeList").innerHTML=iconThemes.map((t,i)=>{
+  const owned=data.ownedThemes.includes(i),secret=t[3]==="egg";
+  const active=data.activeIcon===i;
+  const label=active?"DIPAKAI":owned?"PAKAI":secret?"🔒 EASTER EGG":`BELI ${t[2]} 🪙`;
+  return `<div class="item"><span>${t[1]} ${t[0]} ${secret?"🥚":""}</span><button onclick="chooseIconTheme(${i})" ${secret&&!owned?"disabled":""}>${label}</button></div>`;
+ }).join("");
 }
-
-function damagePlayer(msg) {
-  if (player.invulnTimer > 0) return;
-  if (player.shield > 0) {
-    player.shield = 0;
-    player.invulnTimer = 0.85;
-    spawnBurst(player.x + player.w / 2, player.y, "#4ade80", 14);
-    beep(620, 0.12, "triangle", 0.16, -160);
-    return;
-  }
-  player.lives--;
-  combo = 0; comboTimer = 0;
-  player.invulnTimer = 0.9;
-  shakeTimer = 0.22; flashTimer = 0.18;
-  spawnBurst(player.x + player.w / 2, player.y, "#f43f5e", 14);
-  beep(240, 0.18, "sawtooth", 0.18, -100);
-  if (player.lives <= 0) gameOver(msg);
+function chooseBackground(i){
+ const item=backgrounds[i];if(!item)return;
+ if(!data.ownedBackgrounds.includes(i)){
+  if(item[5]==="egg"){toast("Temukan Easter Egg untuk membuka!");return}
+  if(data.coins<item[4]){toast("Koin belum cukup!");return}
+  data.coins-=item[4];data.ownedBackgrounds.push(i);
+ }
+ data.activeBackground=i;applyTheme();save();renderThemes();toast("Background dipakai!");
 }
-
-function update(dt) {
-  if (state !== "playing") return;
-
-  if (player.magnetTimer > 0) player.magnetTimer = Math.max(0, player.magnetTimer - dt);
-  if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
-  if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
-  if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - dt);
-
-  if (comboTimer > 0) {
-    comboTimer = Math.max(0, comboTimer - dt);
-    if (comboTimer === 0) combo = 0;
-  }
-
-  let dir = 0;
-  if (keys.left) dir -= 1;
-  if (keys.right) dir += 1;
-  if (touchMove !== 0) dir = touchMove;
-
-  if (pointerTargetX !== null) {
-    const diff = pointerTargetX - (player.x + player.w / 2);
-    player.x += Math.max(-520 * dt, Math.min(520 * dt, diff * 12));
-  } else {
-    player.vx = dir * 480;
-    player.x += player.vx * dt;
-  }
-  player.x = Math.max(10, Math.min(W - player.w - 10, player.x));
-
-  const interval = selectedMode === "storm" ? 0.52 : 0.65;
-  spawnTimer += dt;
-  if (spawnTimer >= interval) { spawnTimer = 0; spawnEntity(); }
-
-  const cx = player.x + player.w / 2;
-  const cy = player.y + player.h / 2;
-
-  for (const obj of falling) {
-    obj.y += obj.vy * dt;
-
-    if (player.magnetTimer > 0 && obj.kind !== "meteor") {
-      const dx = cx - obj.x, dy = cy - obj.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      if (dist < 220) {
-        obj.x += (dx / dist) * 320 * dt;
-        obj.y += (dy / dist) * 320 * dt;
-      }
-    }
-
-    const hitX = obj.x + obj.rad > player.x && obj.x - obj.rad < player.x + player.w;
-    const hitY = obj.y + obj.rad > player.y && obj.y - obj.rad < player.y + player.h;
-
-    if (hitX && hitY) {
-      if (obj.kind === "meteor") {
-        damagePlayer("Terkena meteor jatuh!");
-        obj.caught = true;
-      } else {
-        starsCaught++;
-        combo++;
-        if (combo > maxRunCombo) maxRunCombo = combo;
-        comboTimer = 3.0;
-        const pts = obj.gold ? 40 : 20;
-        score += pts * (1 + Math.min(combo, 10) * 0.08);
-        crystals += obj.gold ? 35 : 20;
-        spawnBurst(obj.x, obj.y, obj.color || "#fde047", 10);
-        if (obj.kind === "magnet") player.magnetTimer = 6.0;
-        else if (obj.kind === "shield") player.shield = 1;
-        beep(720 + Math.min(combo * 25, 300), 0.08, "sine", 0.14, 150);
-        obj.caught = true;
-      }
-    } else if (obj.y - obj.rad > H + 20) {
-      if (obj.kind === "star") {
-        combo = 0; comboTimer = 0;
-        if (selectedMode === "eclipse") damagePlayer("Bintang terlewat di mode Eclipse!");
-      }
-      obj.caught = true;
-    }
-  }
-  falling = falling.filter(o => !o.caught);
-
-  particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
-  particles = particles.filter(p => p.life > 0);
-  bgStars.forEach(s => { s.tw += dt * 3; });
-
-  syncHud();
+function chooseIconTheme(i){
+ const item=iconThemes[i];if(!item)return;
+ if(!data.ownedThemes.includes(i)){
+  if(item[3]==="egg"){toast("Temukan Easter Egg untuk membuka!");return}
+  if(data.coins<item[2]){toast("Koin belum cukup!");return}
+  data.coins-=item[2];data.ownedThemes.push(i);
+ }
+ data.activeIcon=i;save();renderThemes();toast("Tema ikon dipakai!");
 }
-
-function drawStarIcon(x, y, rad, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? rad : rad * 0.45;
-    const a = (i * Math.PI) / 5 - Math.PI / 2;
-    const px = x + Math.cos(a) * r;
-    const py = y + Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.fill();
+function renderCollection(){
+ let items=["⭐","🌟","✨","💜","💎","🌙","☄️","🌈","🔮","🌌"];
+ $("collectionList").innerHTML=items.map((x,i)=>
+ `<div class="item">${x} Koleksi ${i+1}
+ <span style="float:right">${data.total>=(i+1)*10?"TERBUKA":"🔒 "+((i+1)*10-data.total)+" lagi"}</span></div>`
+ ).join("");
 }
-
-function draw() {
-  const sky = SKY_SHOP.find(s => s.id === selectedSky) || SKY_SHOP[0];
-  const catcher = CATCHER_SHOP.find(c => c.id === selectedCatcher) || CATCHER_SHOP[0];
-
-  ctx.save();
-  if (shakeTimer > 0) {
-    ctx.translate((Math.random() - 0.5) * shakeTimer * 22, (Math.random() - 0.5) * shakeTimer * 22);
-  }
-
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, sky.top);
-  grad.addColorStop(0.6, sky.mid);
-  grad.addColorStop(1, sky.bot);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  if (selectedMode === "eclipse") {
-    ctx.fillStyle = "rgba(8, 5, 22, 0.35)";
-    ctx.fillRect(0, 0, W, H);
-  }
-
-  for (const s of bgStars) {
-    ctx.globalAlpha = 0.35 + 0.45 * Math.sin(s.tw);
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-
-  ctx.strokeStyle = sky.accent;
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(W, floorY); ctx.stroke();
-
-  for (const obj of falling) {
-    if (obj.kind === "meteor") {
-      ctx.fillStyle = "#f97316";
-      ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#fde047";
-      ctx.beginPath(); ctx.arc(obj.x - 3, obj.y - 3, obj.rad * 0.4, 0, Math.PI * 2); ctx.fill();
-    } else if (obj.kind === "star") {
-      drawStarIcon(obj.x, obj.y, obj.rad, obj.color);
-    } else {
-      ctx.fillStyle = obj.kind === "magnet" ? "#f472b6" : "#4ade80";
-      ctx.beginPath(); ctx.arc(obj.x, obj.y, obj.rad, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#060918"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(obj.kind === "magnet" ? "M" : "S", obj.x, obj.y + 1);
-    }
-  }
-
-  ctx.save();
-  if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) ctx.globalAlpha = 0.5;
-  ctx.shadowColor = catcher.glow;
-  ctx.shadowBlur = 16;
-  ctx.fillStyle = catcher.color;
-  ctx.beginPath();
-  ctx.roundRect(player.x, player.y, player.w, player.h, 12);
-  ctx.fill();
-
-  if (player.shield > 0) {
-    ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2.5;
-    ctx.strokeRect(player.x - 4, player.y - 4, player.w + 8, player.h + 8);
-  }
-  ctx.restore();
-
-  for (const p of particles) {
-    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-    ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size);
-  }
-  ctx.globalAlpha = 1;
-
-  if (flashTimer > 0) {
-    ctx.fillStyle = `rgba(244, 63, 94, ${flashTimer * 0.8})`;
-    ctx.fillRect(0, 0, W, H);
-  }
-  ctx.restore();
+function renderAchievements(){
+ $("achievementList").innerHTML=achievements.map(a=>{
+ let done=a[2]();
+ return `<div class="item">${done?"🏆":"🔒"} <b>${a[0]}</b><br><small>${a[1]}</small><span style="float:right">${done?"TERBUKA":"BELUM"}</span></div>`;
+ }).join("");
 }
-
-let lastTime = performance.now();
-function loop(now) {
-  const dt = Math.min(0.05, (now - lastTime) / 1000);
-  lastTime = now;
-  update(dt);
-  draw();
-  requestAnimationFrame(loop);
+function renderHistory(){
+ $("historyList").innerHTML=data.history.length?
+ data.history.map(h=>`<div class="item">⭐ ${h.score} poin <small style="float:right">${h.date}</small></div>`).join("") :
+ "<p>Belum ada riwayat permainan.</p>";
 }
-requestAnimationFrame(loop);
+function renderSettings(){
+ $("musicToggle").textContent=data.music?"ON":"OFF";
+ $("soundToggle").textContent=data.sound?"ON":"OFF";
+ $("volume").value=data.volume;
+}
+function saveName(){
+ data.name=$("playerName").value.trim()||"Star Player";
+ save();
+ $("welcome").textContent="Selamat datang, "+data.name+"!";
+ toast("Nama disimpan!");
+}
+function toggleMusic(){
+ data.music=!data.music;save();renderSettings();
+ if(data.music&&playing&&!paused)startMusic();
+ else stopMusic();
+}
+function toggleSound(){
+ data.sound=!data.sound;save();renderSettings();
+}
+function saveSettings(){
+ data.volume=Number($("volume").value);save();
+}
+function toggleAnimation(){
+ data.animation=!data.animation;save();
+ document.querySelectorAll(".dot").forEach(d=>d.style.animation=data.animation?"":"none");
+ toast("Pengaturan animasi diubah");
+}
+function initAudio(){
+ try{
+  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+ }catch(e){}
+}
+function beep(freq=650,duration=.09,type="sine"){
+ if(!data.sound)return;
+ initAudio();
+ if(!audio)return;
+ let o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(data.volume/100*.12,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.connect(g);g.connect(audio.destination);
+ o.start();o.stop(audio.currentTime+duration);
+}
+function startMusic(){
+ stopMusic();
+ if(!data.music||paused)return;
+ initAudio();
+ if(!audio)return;
+ let notes=[220,277,330,277,196,247,294,247],n=0;
+ musicTimer=setInterval(()=>{
+  if(!playing||paused||!data.music)return;
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.type="triangle";o.frequency.value=notes[n++%notes.length];
+  g.gain.value=data.volume/100*.025;
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.35);
+  o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+.36);
+ },400);
+}
+function stopMusic(){
+ if(musicTimer!==null){clearInterval(musicTimer);musicTimer=null}
+}
+function spawnStar(){
+ if(!playing||paused)return;
+ let s=document.createElement("button");
+ s.className="star";
+ s.textContent=iconThemes[data.activeIcon]?.[1]||"⭐";
+ s.setAttribute("aria-label","Tangkap bintang");
+ s.style.left=Math.random()*Math.max(0,arena.clientWidth-55)+"px";
+ s.style.top=Math.random()*Math.max(0,arena.clientHeight-65)+"px";
+ s.onclick=()=>{
+  if(!playing||paused)return;
+  score++;data.total++;data.coins++;
+  $("score").textContent=score;
+  $("coins").textContent=data.coins;
+  save();
+  beep(600+Math.random()*400,.08,"sine");
+  s.remove();
+  spawnStar();
+ };
+ arena.appendChild(s);
+ setTimeout(()=>{if(s.isConnected)s.remove()},1500);
+}
+function startGame(){
+ initAudio();
+ clearInterval(timer);clearInterval(spawnTimer);
+ score=0;time=30;playing=true;paused=false;
+ $("score").textContent=0;
+ $("time").textContent=30;
+ arena.innerHTML="";
+ $("menu").style.display="none";
+ $("pause").style.display="none";
+ $("pauseBtn").style.display="block";
+ $("hint").textContent="TAP BINTANG UNTUK MENDAPATKAN SKOR ⭐";
+ spawnStar();
+ spawnTimer=setInterval(spawnStar,650);
+ timer=setInterval(()=>{
+  if(!playing||paused)return;
+  time--;
+  $("time").textContent=time;
+  if(time<=0)finishGame();
+ },1000);
+ startMusic();
+}
+function pauseGame(){
+ if(!playing||paused)return;
+ paused=true;
+ $("pause").style.display="flex";
+ $("pauseBtn").style.display="none";
+ stopMusic();
+}
+function resumeGame(){
+ if(!playing||!paused)return;
+ paused=false;
+ $("pause").style.display="none";
+ $("pauseBtn").style.display="block";
+ startMusic();
+}
+function returnToMenu(){
+ if(!playing)return;
+ playing=false;paused=false;
+ clearInterval(timer);clearInterval(spawnTimer);
+ stopMusic();
+ arena.innerHTML="";
+ $("pause").style.display="none";
+ $("menu").style.display="flex";
+ $("pauseBtn").style.display="none";
+ $("hint").textContent="TAP BINTANG UNTUK MENDAPATKAN SKOR ⭐";
+ showPage("home");
+}
+function finishGame(){
+ if(!playing)return;
+ playing=false;paused=false;
+ clearInterval(timer);clearInterval(spawnTimer);
+ stopMusic();
+ arena.innerHTML="";
+ data.games++;
+ data.xp+=score;
+ data.totalTime+=30;
+ let record=score>data.best;
+ if(record){data.best=score;data.records++}
+ data.history.unshift({score,date:new Date().toLocaleString("id-ID")});
+ data.history=data.history.slice(0,20);
+ save();
+ $("best").textContent=data.best;
+ $("resultText").innerHTML=
+ `Pemain: <b>${data.name}</b><br>Skor kamu: <b>${score}</b><br>Rekor: <b>${data.best}</b><br><br>${record?"🏆 REKOR BARU!":"Terus berlatih dan pecahkan rekor!"}`;
+ $("pause").style.display="none";
+ $("pauseBtn").style.display="none";
+ showPage("result");
+ $("menu").style.display="flex";
+ $("hint").textContent="PERMAINAN SELESAI";
+ beep(300,.3,"triangle");
+}
+function resetStats(){
+ if(!confirm("Reset statistik?"))return;
+ data.games=0;data.total=0;data.xp=0;
+ data.records=0;data.totalTime=0;data.best=0;data.history=[];
+ save();renderStats();$("best").textContent=0;
+ toast("Statistik direset");
+}
+function resetAll(){
+ if(!confirm("Hapus seluruh data STAR CATCHER?"))return;
+ Object.keys(localStorage).filter(k=>k.startsWith("sc_")).forEach(k=>localStorage.removeItem(k));
+ location.reload();
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download="star-catcher-data.json";
+ a.click();URL.revokeObjectURL(url);
+ toast("Data diekspor");
+}
+function shareScore(){
+ let text=`Aku mendapat ${score} poin di STAR CATCHER! Rekor terbaikku ${data.best}!`;
+ if(navigator.share)navigator.share({title:"STAR CATCHER",text}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast("Skor disalin!")).catch(()=>toast(text));
+ else toast(text);
+}
+$("best").textContent=data.best;
+$("coins").textContent=data.coins;
+$("welcome").textContent="Selamat datang, "+data.name+"! Tangkap bintang sebanyak mungkin dalam 30 detik.";
+applyTheme();
+makeBg();
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const t = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    document.querySelectorAll(".tab-sec").forEach(s => s.classList.remove("active"));
-    const id = t === "play" ? "tabPlay" : t === "shop" ? "tabShop" : t === "gacha" ? "tabGacha" : "tabProg";
-    document.getElementById(id).classList.add("active");
-    if (t === "shop" || t === "gacha") renderShop();
-    if (t === "prog") renderProgress();
-  });
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&playing){
+  if(paused)resumeGame();else pauseGame();
+ }
 });
-
-document.querySelectorAll(".subtab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const s = btn.dataset.shop;
-    document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    document.querySelectorAll(".shop-sec").forEach(el => el.classList.remove("active"));
-    document.getElementById(s === "sky" ? "shopSkySec" : "shopCatcherSec").classList.add("active");
-  });
+let taps=0;
+$("gameTitle").addEventListener("click",()=>{
+ taps++;
+ if(taps>=7){
+  taps=0;
+  const bi=backgrounds.findIndex(x=>x[5]==="egg");
+  const ii=iconThemes.findIndex(x=>x[3]==="egg");
+  if(bi>=0&&!data.ownedBackgrounds.includes(bi))data.ownedBackgrounds.push(bi);
+  if(ii>=0&&!data.ownedThemes.includes(ii))data.ownedThemes.push(ii);
+  data.easterEgg=true;save();
+  toast("🥚 EASTER EGG! Background & ikon rahasia terbuka!");
+  beep(900,.3);
+ }
 });
-
-document.querySelectorAll("#modeGroup .opt-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    selectedMode = btn.dataset.mode;
-    document.querySelectorAll("#modeGroup .opt-btn").forEach(b => b.classList.toggle("active", b === btn));
-  });
-});
-
-document.querySelectorAll("#speedGroup .opt-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    speedMult = Number(btn.dataset.speed);
-    localStorage.setItem("scSpeedMult", String(speedMult));
-    document.querySelectorAll("#speedGroup .opt-btn").forEach(b => b.classList.toggle("active", b === btn));
-  });
-});
-
-gachaSpinBtn.addEventListener("click", doGachaSpin);
-
-resetProgBtn.addEventListener("click", () => {
-  if (!confirm("Yakin ingin mereset semua progres Star Catcher?")) return;
-  bestScore = 0; crystalBank = 0; totalStarsCaught = 0; maxComboEver = 0;
-  ownedSkies = ["deepspace"]; ownedCatchers = ["net"];
-  selectedSky = "deepspace"; selectedCatcher = "net";
-  historyLog = []; missionState = { date: todayKey, doneIds: [] };
-  gachaResult.textContent = "Tekan tombol di bawah untuk spin!";
-  saveMeta(); renderShop(); renderProgress(); syncHud();
-});
-
-startBtn.addEventListener("click", startGame);
-document.getElementById("shopStartBtn").addEventListener("click", startGame);
-document.getElementById("gachaStartBtn").addEventListener("click", startGame);
-document.getElementById("progStartBtn").addEventListener("click", startGame);
-pauseBtn.addEventListener("click", togglePause);
-resumeBtn.addEventListener("click", togglePause);
-restartBtn.addEventListener("click", startGame);
-toMenuBtn.addEventListener("click", returnToMenu);
-
-document.getElementById("btnLeft").addEventListener("pointerdown", e => { e.preventDefault(); pointerTargetX = null; touchMove = -1; });
-document.getElementById("btnLeft").addEventListener("pointerup", () => { if (touchMove === -1) touchMove = 0; });
-document.getElementById("btnLeft").addEventListener("pointercancel", () => { if (touchMove === -1) touchMove = 0; });
-
-document.getElementById("btnRight").addEventListener("pointerdown", e => { e.preventDefault(); pointerTargetX = null; touchMove = 1; });
-document.getElementById("btnRight").addEventListener("pointerup", () => { if (touchMove === 1) touchMove = 0; });
-document.getElementById("btnRight").addEventListener("pointercancel", () => { if (touchMove === 1) touchMove = 0; });
-
-canvas.addEventListener("pointerdown", e => {
-  if (state !== "playing") return;
-  pointerTargetX = e.clientX;
-});
-canvas.addEventListener("pointermove", e => {
-  if (state !== "playing" || pointerTargetX === null) return;
-  pointerTargetX = e.clientX;
-});
-canvas.addEventListener("pointerup", () => { pointerTargetX = null; });
-canvas.addEventListener("pointercancel", () => { pointerTargetX = null; });
-
-window.addEventListener("keydown", e => {
-  if (e.code === "KeyP" || e.code === "Escape") { togglePause(); return; }
-  pointerTargetX = null;
-  if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = true;
-  if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = true;
-});
-window.addEventListener("keyup", e => {
-  if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
-  if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = false;
-});
-
-renderShop();
-renderProgress();
-syncHud();
 </script>
 </body>
 </html>
+```[cite: 1]
